@@ -1,0 +1,524 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "d2697068-bf23-4f14-a19a-e584fa988117",
+  "prevIds": [
+    "1990f901-3ae9-4683-8178-cd2947b95bb4"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "UserQuota"
+      ],
+      "writes": [
+        "s|tbl|public.UserQuota",
+        "n|tbl|public.UserQuota",
+        "e|tbl|public.UserQuota",
+        "n|rel|public.UserQuota",
+        "n|type|public.UserQuota",
+        "n|rel|public.UserQuota_pkey",
+        "n|rel|public.UserQuota_userId_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "WorkspaceUsage"
+      ],
+      "writes": [
+        "s|tbl|public.WorkspaceUsage",
+        "n|tbl|public.WorkspaceUsage",
+        "e|tbl|public.WorkspaceUsage",
+        "n|rel|public.WorkspaceUsage",
+        "n|type|public.WorkspaceUsage"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "PlatformSetting",
+        "signupEmailTemplate"
+      ],
+      "writes": [
+        "s|col|public.PlatformSetting.signupEmailTemplate",
+        "n|col|public.PlatformSetting.signupEmailTemplate",
+        "e|col|public.PlatformSetting.signupEmailTemplate"
+      ],
+      "reads": [
+        "n|tbl|public.PlatformSetting",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "PlatformSetting",
+        "forgotPasswordEmailTemplate"
+      ],
+      "writes": [
+        "s|col|public.PlatformSetting.forgotPasswordEmailTemplate",
+        "n|col|public.PlatformSetting.forgotPasswordEmailTemplate",
+        "e|col|public.PlatformSetting.forgotPasswordEmailTemplate"
+      ],
+      "reads": [
+        "n|tbl|public.PlatformSetting",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "PlatformSetting",
+        "magicLinkEmailTemplate"
+      ],
+      "writes": [
+        "s|col|public.PlatformSetting.magicLinkEmailTemplate",
+        "n|col|public.PlatformSetting.magicLinkEmailTemplate",
+        "e|col|public.PlatformSetting.magicLinkEmailTemplate"
+      ],
+      "reads": [
+        "n|tbl|public.PlatformSetting",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "UserQuota"
+      ],
+      "writes": [
+        "s|fk|public.UserQuota.UserQuota_userId_User_id_fkey",
+        "n|fk|public.UserQuota.UserQuota_userId_User_id_fkey",
+        "e|fk|public.UserQuota.UserQuota_userId_User_id_fkey",
+        "n|con|public.UserQuota.UserQuota_userId_User_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.UserQuota",
+        "n|sch|public",
+        "n|tbl|public.User",
+        "n|sch|public",
+        "n|col|public.UserQuota.userId",
+        "n|col|public.User.id",
+        "e|uniqueness|public.User.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "UserQuota",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserQuota",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserQuota",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserQuota",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserQuota",
+        "name": "userId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserQuota",
+        "name": "contactsLimit",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserQuota",
+        "name": "contactsUsed",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserQuota",
+        "name": "workspacesLimit",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserQuota",
+        "name": "workspacesUsed",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserQuota",
+        "name": "channelsLimit",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserQuota",
+        "name": "channelsUsed",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserQuota",
+        "name": "teamMembersLimit",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserQuota",
+        "name": "teamMembersUsed",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserQuota",
+        "name": "whiteLabel",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserQuota",
+        "name": "ssoSaml",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserQuota",
+        "name": "saasMode",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserQuota",
+        "name": "periodStart",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserQuota",
+        "name": "periodEnd",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserQuota",
+        "name": "syncedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserQuota",
+        "name": "UserQuota_userId_User_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "userId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "User",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserQuota",
+        "name": "UserQuota_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserQuota",
+        "name": "UserQuota_userId_key",
+        "nameExplicit": false,
+        "columns": [
+          "userId"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"WorkspaceUsage\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"WorkspaceUsage\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"WorkspaceUsage\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"WorkspaceUsage\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"WorkspaceUsage\",\"contactsCount\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"WorkspaceUsage\",\"maxContacts\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"WorkspaceUsage\",\"workspaceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformSetting\",\"signupEmailTemplate\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformSetting\",\"forgotPasswordEmailTemplate\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformSetting\",\"magicLinkEmailTemplate\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"WorkspaceUsage_workspaceId_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"WorkspaceUsage\",\"WorkspaceUsage_workspaceId_Workspace_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"WorkspaceUsage\",\"WorkspaceUsage_pkey\"]"
+    }
+  ]
+}

@@ -1,0 +1,459 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "3b1ab705-2719-4e73-a21f-debc327e2199",
+  "prevIds": [
+    "19b748f8-da99-47c4-b34b-e658e38b45c1"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "WorkspaceUsage"
+      ],
+      "writes": [
+        "s|tbl|public.WorkspaceUsage",
+        "n|tbl|public.WorkspaceUsage",
+        "e|tbl|public.WorkspaceUsage",
+        "n|rel|public.WorkspaceUsage",
+        "n|type|public.WorkspaceUsage",
+        "n|rel|public.WorkspaceUsage_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "UserQuota"
+      ],
+      "writes": [
+        "s|tbl|public.UserQuota",
+        "n|tbl|public.UserQuota",
+        "e|tbl|public.UserQuota",
+        "n|rel|public.UserQuota",
+        "n|type|public.UserQuota"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "recreate_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Contact",
+        "fullName"
+      ],
+      "writes": [
+        "s|col|public.Contact.fullName",
+        "n|col|public.Contact.fullName",
+        "e|col|public.Contact.fullName"
+      ],
+      "reads": [
+        "n|tbl|public.Contact",
+        "n|sch|public"
+      ],
+      "sqlHash": "911a42c65dcf93cd"
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "PlatformSetting",
+        "storageUrl"
+      ],
+      "writes": [
+        "s|col|public.PlatformSetting.storageUrl",
+        "n|col|public.PlatformSetting.storageUrl",
+        "e|col|public.PlatformSetting.storageUrl"
+      ],
+      "reads": [
+        "n|tbl|public.PlatformSetting",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "PlatformSetting",
+        "signupEmailTemplate"
+      ],
+      "writes": [
+        "s|col|public.PlatformSetting.signupEmailTemplate",
+        "n|col|public.PlatformSetting.signupEmailTemplate",
+        "e|col|public.PlatformSetting.signupEmailTemplate"
+      ],
+      "reads": [
+        "n|tbl|public.PlatformSetting",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "PlatformSetting",
+        "forgotPasswordEmailTemplate"
+      ],
+      "writes": [
+        "s|col|public.PlatformSetting.forgotPasswordEmailTemplate",
+        "n|col|public.PlatformSetting.forgotPasswordEmailTemplate",
+        "e|col|public.PlatformSetting.forgotPasswordEmailTemplate"
+      ],
+      "reads": [
+        "n|tbl|public.PlatformSetting",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "PlatformSetting",
+        "magicLinkEmailTemplate"
+      ],
+      "writes": [
+        "s|col|public.PlatformSetting.magicLinkEmailTemplate",
+        "n|col|public.PlatformSetting.magicLinkEmailTemplate",
+        "e|col|public.PlatformSetting.magicLinkEmailTemplate"
+      ],
+      "reads": [
+        "n|tbl|public.PlatformSetting",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "WorkspaceUsage",
+        "WorkspaceUsage_workspaceId_key"
+      ],
+      "writes": [
+        "s|idx|public.WorkspaceUsage_workspaceId_key",
+        "n|idx|public.WorkspaceUsage_workspaceId_key",
+        "e|idx|public.WorkspaceUsage_workspaceId_key",
+        "n|rel|public.WorkspaceUsage_workspaceId_key"
+      ],
+      "reads": [
+        "n|tbl|public.WorkspaceUsage",
+        "n|sch|public",
+        "n|col|public.WorkspaceUsage.workspaceId"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "WorkspaceUsage"
+      ],
+      "writes": [
+        "s|fk|public.WorkspaceUsage.WorkspaceUsage_workspaceId_Workspace_id_fkey",
+        "n|fk|public.WorkspaceUsage.WorkspaceUsage_workspaceId_Workspace_id_fkey",
+        "e|fk|public.WorkspaceUsage.WorkspaceUsage_workspaceId_Workspace_id_fkey",
+        "n|con|public.WorkspaceUsage.WorkspaceUsage_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.WorkspaceUsage",
+        "n|sch|public",
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.WorkspaceUsage.workspaceId",
+        "n|col|public.Workspace.id",
+        "e|uniqueness|public.Workspace.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "WorkspaceUsage",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "WorkspaceUsage",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "WorkspaceUsage",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "WorkspaceUsage",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "WorkspaceUsage",
+        "name": "contactsCount",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "WorkspaceUsage",
+        "name": "maxContacts",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "WorkspaceUsage",
+        "name": "workspaceId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "WorkspaceUsage",
+        "name": "WorkspaceUsage_workspaceId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "WorkspaceUsage",
+        "name": "WorkspaceUsage_workspaceId_Workspace_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspaceId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Workspace",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "WorkspaceUsage",
+        "name": "WorkspaceUsage_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"UserQuota\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformSetting\",\"storageUrl\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformSetting\",\"signupEmailTemplate\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformSetting\",\"forgotPasswordEmailTemplate\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformSetting\",\"magicLinkEmailTemplate\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"UserQuota\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"UserQuota\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"UserQuota\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"UserQuota\",\"userId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"UserQuota\",\"contactsLimit\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"UserQuota\",\"contactsUsed\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"UserQuota\",\"workspacesLimit\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"UserQuota\",\"workspacesUsed\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"UserQuota\",\"channelsLimit\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"UserQuota\",\"channelsUsed\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"UserQuota\",\"teamMembersLimit\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"UserQuota\",\"teamMembersUsed\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"UserQuota\",\"whiteLabel\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"UserQuota\",\"ssoSaml\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"UserQuota\",\"saasMode\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"UserQuota\",\"periodStart\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"UserQuota\",\"periodEnd\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"UserQuota\",\"syncedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"UserQuota\",\"UserQuota_userId_User_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"UserQuota\",\"UserQuota_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "uniques\u0000[\"public\",\"UserQuota\",\"UserQuota_userId_key\"]"
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"Contact\",\"fullName\"]",
+      "set": {
+        "generated": {
+          "as": "CASE\n      WHEN \"firstName\" IS NULL AND \"lastName\" IS NULL THEN NULL\n      WHEN \"firstName\" IS NULL THEN \"lastName\"\n      WHEN \"lastName\" IS NULL THEN \"firstName\"\n      ELSE \"firstName\" || ' ' || \"lastName\"\n    END",
+          "type": "stored"
+        }
+      }
+    }
+  ]
+}

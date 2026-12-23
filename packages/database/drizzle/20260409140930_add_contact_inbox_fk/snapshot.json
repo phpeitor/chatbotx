@@ -1,0 +1,99 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "dea78692-0267-4821-8e8c-570df3fd3864",
+  "prevIds": [
+    "372eb9aa-5e5f-45fa-aed6-d92b96df32ae"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "ContactInbox"
+      ],
+      "writes": [
+        "s|fk|public.ContactInbox.ContactInbox_contactId_Contact_id_fkey",
+        "n|fk|public.ContactInbox.ContactInbox_contactId_Contact_id_fkey",
+        "e|fk|public.ContactInbox.ContactInbox_contactId_Contact_id_fkey",
+        "n|con|public.ContactInbox.ContactInbox_contactId_Contact_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public",
+        "n|tbl|public.Contact",
+        "n|sch|public",
+        "n|col|public.ContactInbox.contactId",
+        "n|col|public.Contact.id",
+        "e|uniqueness|public.Contact.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "ContactInbox"
+      ],
+      "writes": [
+        "s|fk|public.ContactInbox.ContactInbox_inboxId_Inbox_id_fkey",
+        "n|fk|public.ContactInbox.ContactInbox_inboxId_Inbox_id_fkey",
+        "e|fk|public.ContactInbox.ContactInbox_inboxId_Inbox_id_fkey",
+        "n|con|public.ContactInbox.ContactInbox_inboxId_Inbox_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public",
+        "n|tbl|public.Inbox",
+        "n|sch|public",
+        "n|col|public.ContactInbox.inboxId",
+        "n|col|public.Inbox.id",
+        "e|uniqueness|public.Inbox.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactInbox",
+        "name": "ContactInbox_contactId_Contact_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "contactId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Contact",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactInbox",
+        "name": "ContactInbox_inboxId_Inbox_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "inboxId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Inbox",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    }
+  ]
+}

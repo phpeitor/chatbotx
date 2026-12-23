@@ -1,0 +1,1214 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "fae765e5-363e-4100-8f13-c25da06cf6b7",
+  "prevIds": [
+    "38e4ca0b-16d8-452b-864f-49a9ba00eda0"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationActiveCampaign"
+      ],
+      "writes": [
+        "s|tbl|public.IntegrationActiveCampaign",
+        "n|tbl|public.IntegrationActiveCampaign",
+        "e|tbl|public.IntegrationActiveCampaign",
+        "n|rel|public.IntegrationActiveCampaign",
+        "n|type|public.IntegrationActiveCampaign",
+        "n|rel|public.IntegrationActiveCampaign_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationGetResponse"
+      ],
+      "writes": [
+        "s|tbl|public.IntegrationGetResponse",
+        "n|tbl|public.IntegrationGetResponse",
+        "e|tbl|public.IntegrationGetResponse",
+        "n|rel|public.IntegrationGetResponse",
+        "n|type|public.IntegrationGetResponse",
+        "n|rel|public.IntegrationGetResponse_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationOpenrouter"
+      ],
+      "writes": [
+        "s|tbl|public.IntegrationOpenrouter",
+        "n|tbl|public.IntegrationOpenrouter",
+        "e|tbl|public.IntegrationOpenrouter",
+        "n|rel|public.IntegrationOpenrouter",
+        "n|type|public.IntegrationOpenrouter",
+        "n|rel|public.IntegrationOpenrouter_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "UserPersistentMenu"
+      ],
+      "writes": [
+        "s|tbl|public.UserPersistentMenu",
+        "n|tbl|public.UserPersistentMenu",
+        "e|tbl|public.UserPersistentMenu",
+        "n|rel|public.UserPersistentMenu",
+        "n|type|public.UserPersistentMenu"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Account",
+        "tenantId"
+      ],
+      "writes": [
+        "s|col|public.Account.tenantId",
+        "n|col|public.Account.tenantId",
+        "e|col|public.Account.tenantId"
+      ],
+      "reads": [
+        "n|tbl|public.Account",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Account",
+        "Account_providerId_accountId_tenantId_idx"
+      ],
+      "writes": [
+        "s|idx|public.Account_providerId_accountId_tenantId_idx",
+        "n|idx|public.Account_providerId_accountId_tenantId_idx",
+        "e|idx|public.Account_providerId_accountId_tenantId_idx",
+        "n|rel|public.Account_providerId_accountId_tenantId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.Account",
+        "n|sch|public",
+        "n|col|public.Account.providerId",
+        "n|col|public.Account.accountId",
+        "n|col|public.Account.tenantId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "IntegrationActiveCampaign",
+        "IntegrationActiveCampaign_integrationId_key"
+      ],
+      "writes": [
+        "s|idx|public.IntegrationActiveCampaign_integrationId_key",
+        "n|idx|public.IntegrationActiveCampaign_integrationId_key",
+        "e|idx|public.IntegrationActiveCampaign_integrationId_key",
+        "n|rel|public.IntegrationActiveCampaign_integrationId_key"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationActiveCampaign",
+        "n|sch|public",
+        "n|col|public.IntegrationActiveCampaign.integrationId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "IntegrationActiveCampaign",
+        "IntegrationActiveCampaign_workspaceId_key"
+      ],
+      "writes": [
+        "s|idx|public.IntegrationActiveCampaign_workspaceId_key",
+        "n|idx|public.IntegrationActiveCampaign_workspaceId_key",
+        "e|idx|public.IntegrationActiveCampaign_workspaceId_key",
+        "n|rel|public.IntegrationActiveCampaign_workspaceId_key"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationActiveCampaign",
+        "n|sch|public",
+        "n|col|public.IntegrationActiveCampaign.workspaceId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "IntegrationGetResponse",
+        "IntegrationGetResponse_integrationId_key"
+      ],
+      "writes": [
+        "s|idx|public.IntegrationGetResponse_integrationId_key",
+        "n|idx|public.IntegrationGetResponse_integrationId_key",
+        "e|idx|public.IntegrationGetResponse_integrationId_key",
+        "n|rel|public.IntegrationGetResponse_integrationId_key"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationGetResponse",
+        "n|sch|public",
+        "n|col|public.IntegrationGetResponse.integrationId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "IntegrationGetResponse",
+        "IntegrationGetResponse_workspaceId_key"
+      ],
+      "writes": [
+        "s|idx|public.IntegrationGetResponse_workspaceId_key",
+        "n|idx|public.IntegrationGetResponse_workspaceId_key",
+        "e|idx|public.IntegrationGetResponse_workspaceId_key",
+        "n|rel|public.IntegrationGetResponse_workspaceId_key"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationGetResponse",
+        "n|sch|public",
+        "n|col|public.IntegrationGetResponse.workspaceId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "IntegrationOpenrouter",
+        "IntegrationOpenrouter_workspaceId_key"
+      ],
+      "writes": [
+        "s|idx|public.IntegrationOpenrouter_workspaceId_key",
+        "n|idx|public.IntegrationOpenrouter_workspaceId_key",
+        "e|idx|public.IntegrationOpenrouter_workspaceId_key",
+        "n|rel|public.IntegrationOpenrouter_workspaceId_key"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationOpenrouter",
+        "n|sch|public",
+        "n|col|public.IntegrationOpenrouter.workspaceId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "IntegrationOpenrouter",
+        "IntegrationOpenrouter_integrationId_key"
+      ],
+      "writes": [
+        "s|idx|public.IntegrationOpenrouter_integrationId_key",
+        "n|idx|public.IntegrationOpenrouter_integrationId_key",
+        "e|idx|public.IntegrationOpenrouter_integrationId_key",
+        "n|rel|public.IntegrationOpenrouter_integrationId_key"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationOpenrouter",
+        "n|sch|public",
+        "n|col|public.IntegrationOpenrouter.integrationId"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Account"
+      ],
+      "writes": [
+        "s|fk|public.Account.Account_tenantId_Tenant_id_fkey",
+        "n|fk|public.Account.Account_tenantId_Tenant_id_fkey",
+        "e|fk|public.Account.Account_tenantId_Tenant_id_fkey",
+        "n|con|public.Account.Account_tenantId_Tenant_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.Account",
+        "n|sch|public",
+        "n|tbl|public.Tenant",
+        "n|sch|public",
+        "n|col|public.Account.tenantId",
+        "n|col|public.Tenant.id",
+        "e|uniqueness|public.Tenant.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationActiveCampaign"
+      ],
+      "writes": [
+        "s|fk|public.IntegrationActiveCampaign.IntegrationActiveCampaign_workspaceId_Workspace_id_fkey",
+        "n|fk|public.IntegrationActiveCampaign.IntegrationActiveCampaign_workspaceId_Workspace_id_fkey",
+        "e|fk|public.IntegrationActiveCampaign.IntegrationActiveCampaign_workspaceId_Workspace_id_fkey",
+        "n|con|public.IntegrationActiveCampaign.IntegrationActiveCampaign_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationActiveCampaign",
+        "n|sch|public",
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.IntegrationActiveCampaign.workspaceId",
+        "n|col|public.Workspace.id",
+        "e|uniqueness|public.Workspace.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationActiveCampaign"
+      ],
+      "writes": [
+        "s|fk|public.IntegrationActiveCampaign.IntegrationActiveCampaign_integrationId_Integration_id_fkey",
+        "n|fk|public.IntegrationActiveCampaign.IntegrationActiveCampaign_integrationId_Integration_id_fkey",
+        "e|fk|public.IntegrationActiveCampaign.IntegrationActiveCampaign_integrationId_Integration_id_fkey",
+        "n|con|public.IntegrationActiveCampaign.IntegrationActiveCampaign_integrationId_Integration_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationActiveCampaign",
+        "n|sch|public",
+        "n|tbl|public.Integration",
+        "n|sch|public",
+        "n|col|public.IntegrationActiveCampaign.integrationId",
+        "n|col|public.Integration.id",
+        "e|uniqueness|public.Integration.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationGetResponse"
+      ],
+      "writes": [
+        "s|fk|public.IntegrationGetResponse.IntegrationGetResponse_workspaceId_Workspace_id_fkey",
+        "n|fk|public.IntegrationGetResponse.IntegrationGetResponse_workspaceId_Workspace_id_fkey",
+        "e|fk|public.IntegrationGetResponse.IntegrationGetResponse_workspaceId_Workspace_id_fkey",
+        "n|con|public.IntegrationGetResponse.IntegrationGetResponse_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationGetResponse",
+        "n|sch|public",
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.IntegrationGetResponse.workspaceId",
+        "n|col|public.Workspace.id",
+        "e|uniqueness|public.Workspace.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationGetResponse"
+      ],
+      "writes": [
+        "s|fk|public.IntegrationGetResponse.IntegrationGetResponse_integrationId_Integration_id_fkey",
+        "n|fk|public.IntegrationGetResponse.IntegrationGetResponse_integrationId_Integration_id_fkey",
+        "e|fk|public.IntegrationGetResponse.IntegrationGetResponse_integrationId_Integration_id_fkey",
+        "n|con|public.IntegrationGetResponse.IntegrationGetResponse_integrationId_Integration_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationGetResponse",
+        "n|sch|public",
+        "n|tbl|public.Integration",
+        "n|sch|public",
+        "n|col|public.IntegrationGetResponse.integrationId",
+        "n|col|public.Integration.id",
+        "e|uniqueness|public.Integration.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationOpenrouter"
+      ],
+      "writes": [
+        "s|fk|public.IntegrationOpenrouter.IntegrationOpenrouter_workspaceId_Workspace_id_fkey",
+        "n|fk|public.IntegrationOpenrouter.IntegrationOpenrouter_workspaceId_Workspace_id_fkey",
+        "e|fk|public.IntegrationOpenrouter.IntegrationOpenrouter_workspaceId_Workspace_id_fkey",
+        "n|con|public.IntegrationOpenrouter.IntegrationOpenrouter_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationOpenrouter",
+        "n|sch|public",
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.IntegrationOpenrouter.workspaceId",
+        "n|col|public.Workspace.id",
+        "e|uniqueness|public.Workspace.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationOpenrouter"
+      ],
+      "writes": [
+        "s|fk|public.IntegrationOpenrouter.IntegrationOpenrouter_integrationId_Integration_id_fkey",
+        "n|fk|public.IntegrationOpenrouter.IntegrationOpenrouter_integrationId_Integration_id_fkey",
+        "e|fk|public.IntegrationOpenrouter.IntegrationOpenrouter_integrationId_Integration_id_fkey",
+        "n|con|public.IntegrationOpenrouter.IntegrationOpenrouter_integrationId_Integration_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationOpenrouter",
+        "n|sch|public",
+        "n|tbl|public.Integration",
+        "n|sch|public",
+        "n|col|public.IntegrationOpenrouter.integrationId",
+        "n|col|public.Integration.id",
+        "e|uniqueness|public.Integration.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "IntegrationActiveCampaign",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "IntegrationGetResponse",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "IntegrationOpenrouter",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Account",
+        "name": "tenantId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationActiveCampaign",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationActiveCampaign",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationActiveCampaign",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationActiveCampaign",
+        "name": "workspaceId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationActiveCampaign",
+        "name": "integrationId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationActiveCampaign",
+        "name": "auth",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationGetResponse",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationGetResponse",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationGetResponse",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationGetResponse",
+        "name": "workspaceId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationGetResponse",
+        "name": "integrationId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationGetResponse",
+        "name": "auth",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOpenrouter",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOpenrouter",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOpenrouter",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOpenrouter",
+        "name": "auth",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOpenrouter",
+        "name": "autoReply",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOpenrouter",
+        "name": "workspaceId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOpenrouter",
+        "name": "integrationId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOpenrouter",
+        "name": "maxOutputTokens",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOpenrouter",
+        "name": "model",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOpenrouter",
+        "name": "prompt",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOpenrouter",
+        "name": "temperature",
+        "type": "double precision",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Account",
+        "name": "Account_providerId_accountId_tenantId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "providerId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "accountId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "tenantId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationActiveCampaign",
+        "name": "IntegrationActiveCampaign_integrationId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "integrationId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationActiveCampaign",
+        "name": "IntegrationActiveCampaign_workspaceId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationGetResponse",
+        "name": "IntegrationGetResponse_integrationId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "integrationId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationGetResponse",
+        "name": "IntegrationGetResponse_workspaceId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOpenrouter",
+        "name": "IntegrationOpenrouter_workspaceId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOpenrouter",
+        "name": "IntegrationOpenrouter_integrationId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "integrationId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Account",
+        "name": "Account_tenantId_Tenant_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "tenantId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Tenant",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationActiveCampaign",
+        "name": "IntegrationActiveCampaign_workspaceId_Workspace_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspaceId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Workspace",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationActiveCampaign",
+        "name": "IntegrationActiveCampaign_integrationId_Integration_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "integrationId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Integration",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationGetResponse",
+        "name": "IntegrationGetResponse_workspaceId_Workspace_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspaceId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Workspace",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationGetResponse",
+        "name": "IntegrationGetResponse_integrationId_Integration_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "integrationId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Integration",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOpenrouter",
+        "name": "IntegrationOpenrouter_workspaceId_Workspace_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspaceId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Workspace",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOpenrouter",
+        "name": "IntegrationOpenrouter_integrationId_Integration_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "integrationId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Integration",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationActiveCampaign",
+        "name": "IntegrationActiveCampaign_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationGetResponse",
+        "name": "IntegrationGetResponse_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOpenrouter",
+        "name": "IntegrationOpenrouter_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"UserPersistentMenu\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"UserPersistentMenu\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"UserPersistentMenu\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"UserPersistentMenu\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"UserPersistentMenu\",\"name\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"UserPersistentMenu\",\"menus\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"UserPersistentMenu\",\"workspaceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"UserPersistentMenu_workspaceId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"UserPersistentMenu\",\"UserPersistentMenu_workspaceId_Workspace_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"UserPersistentMenu\",\"UserPersistentMenu_pkey\"]"
+    }
+  ]
+}

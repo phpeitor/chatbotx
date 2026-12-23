@@ -1,0 +1,76 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "99d9a533-3a4e-4afd-a2a0-b68c5ec5bc82",
+  "prevIds": [
+    "8457ab74-080b-4664-b62f-1853951154d8"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "SystemFieldType"
+      ],
+      "writes": [
+        "s|enum|public.SystemFieldType",
+        "n|enum|public.SystemFieldType",
+        "e|enum|public.SystemFieldType",
+        "n|type|public.SystemFieldType"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "SystemField",
+        "type"
+      ],
+      "writes": [
+        "s|col|public.SystemField.type",
+        "n|col|public.SystemField.type",
+        "e|col|public.SystemField.type"
+      ],
+      "reads": [
+        "n|tbl|public.SystemField",
+        "n|sch|public",
+        "n|enum|public.SystemFieldType"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "SystemFieldType",
+        "values": [
+          "me"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "SystemField",
+        "name": "type",
+        "type": "SystemFieldType",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1724 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "55e6f433-e771-4e4e-9389-397aef35c874",
+  "prevIds": [
+    "cfb750d5-ff35-4d42-8715-9a715a67cddb"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "fileContextType"
+      ],
+      "writes": [
+        "s|enum|public.fileContextType",
+        "n|enum|public.fileContextType",
+        "e|enum|public.fileContextType",
+        "n|type|public.fileContextType"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "fileStatus"
+      ],
+      "writes": [
+        "s|enum|public.fileStatus",
+        "n|enum|public.fileStatus",
+        "e|enum|public.fileStatus",
+        "n|type|public.fileStatus"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "importFormat"
+      ],
+      "writes": [
+        "s|enum|public.importFormat",
+        "n|enum|public.importFormat",
+        "e|enum|public.importFormat",
+        "n|type|public.importFormat"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "importStatus"
+      ],
+      "writes": [
+        "s|enum|public.importStatus",
+        "n|enum|public.importStatus",
+        "e|enum|public.importStatus",
+        "n|type|public.importStatus"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "importType"
+      ],
+      "writes": [
+        "s|enum|public.importType",
+        "n|enum|public.importType",
+        "e|enum|public.importType",
+        "n|type|public.importType"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "File"
+      ],
+      "writes": [
+        "s|tbl|public.File",
+        "n|tbl|public.File",
+        "e|tbl|public.File",
+        "n|rel|public.File",
+        "n|type|public.File",
+        "n|rel|public.File_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.fileContextType",
+        "n|enum|public.fileStatus"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "Import"
+      ],
+      "writes": [
+        "s|tbl|public.Import",
+        "n|tbl|public.Import",
+        "e|tbl|public.Import",
+        "n|rel|public.Import",
+        "n|type|public.Import",
+        "n|rel|public.Import_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.importType",
+        "n|enum|public.importFormat",
+        "n|enum|public.importStatus"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "OrganizationCredential"
+      ],
+      "writes": [
+        "s|tbl|public.OrganizationCredential",
+        "n|tbl|public.OrganizationCredential",
+        "e|tbl|public.OrganizationCredential",
+        "n|rel|public.OrganizationCredential",
+        "n|type|public.OrganizationCredential",
+        "n|rel|public.OrganizationCredential_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "PlatformCredential"
+      ],
+      "writes": [
+        "s|tbl|public.PlatformCredential",
+        "n|tbl|public.PlatformCredential",
+        "e|tbl|public.PlatformCredential",
+        "n|rel|public.PlatformCredential",
+        "n|type|public.PlatformCredential"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "File",
+        "File_path_key"
+      ],
+      "writes": [
+        "s|idx|public.File_path_key",
+        "n|idx|public.File_path_key",
+        "e|idx|public.File_path_key",
+        "n|rel|public.File_path_key"
+      ],
+      "reads": [
+        "n|tbl|public.File",
+        "n|sch|public",
+        "n|col|public.File.path"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "File",
+        "File_workspaceId_contextType_idx"
+      ],
+      "writes": [
+        "s|idx|public.File_workspaceId_contextType_idx",
+        "n|idx|public.File_workspaceId_contextType_idx",
+        "e|idx|public.File_workspaceId_contextType_idx",
+        "n|rel|public.File_workspaceId_contextType_idx"
+      ],
+      "reads": [
+        "n|tbl|public.File",
+        "n|sch|public",
+        "n|col|public.File.workspaceId",
+        "n|col|public.File.contextType"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "File",
+        "File_workspaceId_subType_idx"
+      ],
+      "writes": [
+        "s|idx|public.File_workspaceId_subType_idx",
+        "n|idx|public.File_workspaceId_subType_idx",
+        "e|idx|public.File_workspaceId_subType_idx",
+        "n|rel|public.File_workspaceId_subType_idx"
+      ],
+      "reads": [
+        "n|tbl|public.File",
+        "n|sch|public",
+        "n|col|public.File.workspaceId",
+        "n|col|public.File.subType"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Import",
+        "Import_workspaceId_status_idx"
+      ],
+      "writes": [
+        "s|idx|public.Import_workspaceId_status_idx",
+        "n|idx|public.Import_workspaceId_status_idx",
+        "e|idx|public.Import_workspaceId_status_idx",
+        "n|rel|public.Import_workspaceId_status_idx"
+      ],
+      "reads": [
+        "n|tbl|public.Import",
+        "n|sch|public",
+        "n|col|public.Import.workspaceId",
+        "n|col|public.Import.status"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Import",
+        "Import_workspaceId_type_idx"
+      ],
+      "writes": [
+        "s|idx|public.Import_workspaceId_type_idx",
+        "n|idx|public.Import_workspaceId_type_idx",
+        "e|idx|public.Import_workspaceId_type_idx",
+        "n|rel|public.Import_workspaceId_type_idx"
+      ],
+      "reads": [
+        "n|tbl|public.Import",
+        "n|sch|public",
+        "n|col|public.Import.workspaceId",
+        "n|col|public.Import.type"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Import",
+        "Import_inboxId_type_idx"
+      ],
+      "writes": [
+        "s|idx|public.Import_inboxId_type_idx",
+        "n|idx|public.Import_inboxId_type_idx",
+        "e|idx|public.Import_inboxId_type_idx",
+        "n|rel|public.Import_inboxId_type_idx"
+      ],
+      "reads": [
+        "n|tbl|public.Import",
+        "n|sch|public",
+        "n|col|public.Import.inboxId",
+        "n|col|public.Import.type"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Import",
+        "Import_fileId_idx"
+      ],
+      "writes": [
+        "s|idx|public.Import_fileId_idx",
+        "n|idx|public.Import_fileId_idx",
+        "e|idx|public.Import_fileId_idx",
+        "n|rel|public.Import_fileId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.Import",
+        "n|sch|public",
+        "n|col|public.Import.fileId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "OrganizationCredential",
+        "OrganizationCredential_organizationId_type_key"
+      ],
+      "writes": [
+        "s|idx|public.OrganizationCredential_organizationId_type_key",
+        "n|idx|public.OrganizationCredential_organizationId_type_key",
+        "e|idx|public.OrganizationCredential_organizationId_type_key",
+        "n|rel|public.OrganizationCredential_organizationId_type_key"
+      ],
+      "reads": [
+        "n|tbl|public.OrganizationCredential",
+        "n|sch|public",
+        "n|col|public.OrganizationCredential.organizationId",
+        "n|col|public.OrganizationCredential.type"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "OrganizationCredential",
+        "OrganizationCredential_organizationId_idx"
+      ],
+      "writes": [
+        "s|idx|public.OrganizationCredential_organizationId_idx",
+        "n|idx|public.OrganizationCredential_organizationId_idx",
+        "e|idx|public.OrganizationCredential_organizationId_idx",
+        "n|rel|public.OrganizationCredential_organizationId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.OrganizationCredential",
+        "n|sch|public",
+        "n|col|public.OrganizationCredential.organizationId"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "File"
+      ],
+      "writes": [
+        "s|fk|public.File.File_workspaceId_Workspace_id_fkey",
+        "n|fk|public.File.File_workspaceId_Workspace_id_fkey",
+        "e|fk|public.File.File_workspaceId_Workspace_id_fkey",
+        "n|con|public.File.File_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.File",
+        "n|sch|public",
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.File.workspaceId",
+        "n|col|public.Workspace.id",
+        "e|uniqueness|public.Workspace.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "File"
+      ],
+      "writes": [
+        "s|fk|public.File.File_userId_User_id_fkey",
+        "n|fk|public.File.File_userId_User_id_fkey",
+        "e|fk|public.File.File_userId_User_id_fkey",
+        "n|con|public.File.File_userId_User_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.File",
+        "n|sch|public",
+        "n|tbl|public.User",
+        "n|sch|public",
+        "n|col|public.File.userId",
+        "n|col|public.User.id",
+        "e|uniqueness|public.User.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Import"
+      ],
+      "writes": [
+        "s|fk|public.Import.Import_workspaceId_Workspace_id_fkey",
+        "n|fk|public.Import.Import_workspaceId_Workspace_id_fkey",
+        "e|fk|public.Import.Import_workspaceId_Workspace_id_fkey",
+        "n|con|public.Import.Import_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.Import",
+        "n|sch|public",
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.Import.workspaceId",
+        "n|col|public.Workspace.id",
+        "e|uniqueness|public.Workspace.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Import"
+      ],
+      "writes": [
+        "s|fk|public.Import.Import_inboxId_Inbox_id_fkey",
+        "n|fk|public.Import.Import_inboxId_Inbox_id_fkey",
+        "e|fk|public.Import.Import_inboxId_Inbox_id_fkey",
+        "n|con|public.Import.Import_inboxId_Inbox_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.Import",
+        "n|sch|public",
+        "n|tbl|public.Inbox",
+        "n|sch|public",
+        "n|col|public.Import.inboxId",
+        "n|col|public.Inbox.id",
+        "e|uniqueness|public.Inbox.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Import"
+      ],
+      "writes": [
+        "s|fk|public.Import.Import_userId_User_id_fkey",
+        "n|fk|public.Import.Import_userId_User_id_fkey",
+        "e|fk|public.Import.Import_userId_User_id_fkey",
+        "n|con|public.Import.Import_userId_User_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.Import",
+        "n|sch|public",
+        "n|tbl|public.User",
+        "n|sch|public",
+        "n|col|public.Import.userId",
+        "n|col|public.User.id",
+        "e|uniqueness|public.User.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Import"
+      ],
+      "writes": [
+        "s|fk|public.Import.Import_fileId_File_id_fkey",
+        "n|fk|public.Import.Import_fileId_File_id_fkey",
+        "e|fk|public.Import.Import_fileId_File_id_fkey",
+        "n|con|public.Import.Import_fileId_File_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.Import",
+        "n|sch|public",
+        "n|tbl|public.File",
+        "n|sch|public",
+        "n|col|public.Import.fileId",
+        "n|col|public.File.id",
+        "e|uniqueness|public.File.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "OrganizationCredential"
+      ],
+      "writes": [
+        "s|fk|public.OrganizationCredential.OrganizationCredential_organizationId_Organization_id_fkey",
+        "n|fk|public.OrganizationCredential.OrganizationCredential_organizationId_Organization_id_fkey",
+        "e|fk|public.OrganizationCredential.OrganizationCredential_organizationId_Organization_id_fkey",
+        "n|con|public.OrganizationCredential.OrganizationCredential_organizationId_Organization_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.OrganizationCredential",
+        "n|sch|public",
+        "n|tbl|public.Organization",
+        "n|sch|public",
+        "n|col|public.OrganizationCredential.organizationId",
+        "n|col|public.Organization.id",
+        "e|uniqueness|public.Organization.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "File",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "Import",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "OrganizationCredential",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "fileContextType",
+        "values": [
+          "import",
+          "generic",
+          "export"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "fileStatus",
+        "values": [
+          "pending",
+          "uploaded",
+          "failed"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "importFormat",
+        "values": [
+          "csv",
+          "xlsx",
+          "xls"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "importStatus",
+        "values": [
+          "pending",
+          "processing",
+          "completed",
+          "failed"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "importType",
+        "values": [
+          "contacts"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "File",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "File",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "File",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "File",
+        "name": "workspaceId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "File",
+        "name": "userId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "File",
+        "name": "contextType",
+        "type": "fileContextType",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "File",
+        "name": "subType",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "File",
+        "name": "path",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "File",
+        "name": "fileName",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "File",
+        "name": "mimeType",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "File",
+        "name": "fileSize",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "File",
+        "name": "status",
+        "type": "fileStatus",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'pending'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "File",
+        "name": "meta",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "File",
+        "name": "uploadedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Import",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Import",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Import",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Import",
+        "name": "workspaceId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Import",
+        "name": "inboxId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Import",
+        "name": "userId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Import",
+        "name": "fileId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Import",
+        "name": "type",
+        "type": "importType",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Import",
+        "name": "format",
+        "type": "importFormat",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Import",
+        "name": "status",
+        "type": "importStatus",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Import",
+        "name": "meta",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Import",
+        "name": "totalCount",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Import",
+        "name": "processedCount",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Import",
+        "name": "successCount",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Import",
+        "name": "failedCount",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Import",
+        "name": "errorMessage",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Import",
+        "name": "completedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "OrganizationCredential",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "OrganizationCredential",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "OrganizationCredential",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "OrganizationCredential",
+        "name": "organizationId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "OrganizationCredential",
+        "name": "type",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "OrganizationCredential",
+        "name": "publicConfig",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "OrganizationCredential",
+        "name": "value",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "File",
+        "name": "File_path_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "path",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "File",
+        "name": "File_workspaceId_contextType_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "contextType",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "File",
+        "name": "File_workspaceId_subType_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "subType",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Import",
+        "name": "Import_workspaceId_status_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Import",
+        "name": "Import_workspaceId_type_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "type",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Import",
+        "name": "Import_inboxId_type_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "inboxId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "type",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Import",
+        "name": "Import_fileId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "fileId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "OrganizationCredential",
+        "name": "OrganizationCredential_organizationId_type_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "organizationId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "type",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "OrganizationCredential",
+        "name": "OrganizationCredential_organizationId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "organizationId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "File",
+        "name": "File_workspaceId_Workspace_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspaceId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Workspace",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "File",
+        "name": "File_userId_User_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "userId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "User",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Import",
+        "name": "Import_workspaceId_Workspace_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspaceId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Workspace",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Import",
+        "name": "Import_inboxId_Inbox_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "inboxId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Inbox",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Import",
+        "name": "Import_userId_User_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "userId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "User",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Import",
+        "name": "Import_fileId_File_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "fileId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "File",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "OrganizationCredential",
+        "name": "OrganizationCredential_organizationId_Organization_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "organizationId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Organization",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "File",
+        "name": "File_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Import",
+        "name": "Import_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "OrganizationCredential",
+        "name": "OrganizationCredential_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"PlatformCredential\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformCredential\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformCredential\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformCredential\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformCredential\",\"userId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformCredential\",\"type\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformCredential\",\"publicConfig\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformCredential\",\"value\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformCredential\",\"livemode\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformCredential\",\"usePlatformCredential\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformCredential\",\"isVerified\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformCredential\",\"verifiedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformCredential\",\"lastUsedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"PlatformCredential_user_type_livemode_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"PlatformCredential_platform_type_livemode_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"PlatformCredential_userId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"PlatformCredential\",\"Credential_userId_User_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"PlatformCredential\",\"Credential_pkey\"]"
+    }
+  ]
+}

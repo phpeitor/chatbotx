@@ -1,0 +1,2088 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "97b85b04-2745-4f90-bde9-54c43794a33d",
+  "prevIds": [
+    "c9c695f6-c505-4f14-a843-c9dfd41b3c23"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "couponTopicStatus"
+      ],
+      "writes": [
+        "s|enum|public.couponTopicStatus",
+        "n|enum|public.couponTopicStatus",
+        "e|enum|public.couponTopicStatus",
+        "n|type|public.couponTopicStatus"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "folderType"
+      ],
+      "writes": [
+        "s|enum|public.folderType"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "importType"
+      ],
+      "writes": [
+        "s|enum|public.importType"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "fbCommentAutomationType"
+      ],
+      "writes": [
+        "s|enum|public.fbCommentAutomationType"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "Coupon"
+      ],
+      "writes": [
+        "s|tbl|public.Coupon",
+        "n|tbl|public.Coupon",
+        "e|tbl|public.Coupon",
+        "n|rel|public.Coupon",
+        "n|type|public.Coupon",
+        "n|rel|public.Coupon_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "CouponTopic"
+      ],
+      "writes": [
+        "s|tbl|public.CouponTopic",
+        "n|tbl|public.CouponTopic",
+        "e|tbl|public.CouponTopic",
+        "n|rel|public.CouponTopic",
+        "n|type|public.CouponTopic",
+        "n|rel|public.CouponTopic_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.couponTopicStatus"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "FacebookLeadAdsAutomation"
+      ],
+      "writes": [
+        "s|tbl|public.FacebookLeadAdsAutomation",
+        "n|tbl|public.FacebookLeadAdsAutomation",
+        "e|tbl|public.FacebookLeadAdsAutomation",
+        "n|rel|public.FacebookLeadAdsAutomation",
+        "n|type|public.FacebookLeadAdsAutomation",
+        "n|rel|public.FacebookLeadAdsAutomation_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "FacebookLeadAdsLead"
+      ],
+      "writes": [
+        "s|tbl|public.FacebookLeadAdsLead",
+        "n|tbl|public.FacebookLeadAdsLead",
+        "e|tbl|public.FacebookLeadAdsLead",
+        "n|rel|public.FacebookLeadAdsLead",
+        "n|type|public.FacebookLeadAdsLead",
+        "n|rel|public.FacebookLeadAdsLead_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Import",
+        "inboxId"
+      ],
+      "writes": [
+        "s|colprop|public.Import.inboxId.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.Import",
+        "n|sch|public",
+        "n|col|public.Import.inboxId"
+      ],
+      "sqlHash": "c54fe5a5375f1b84"
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Coupon",
+        "Coupon_workspaceId_code_key"
+      ],
+      "writes": [
+        "s|idx|public.Coupon_workspaceId_code_key",
+        "n|idx|public.Coupon_workspaceId_code_key",
+        "e|idx|public.Coupon_workspaceId_code_key",
+        "n|rel|public.Coupon_workspaceId_code_key"
+      ],
+      "reads": [
+        "n|tbl|public.Coupon",
+        "n|sch|public",
+        "n|col|public.Coupon.workspaceId",
+        "n|col|public.Coupon.code"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Coupon",
+        "Coupon_workspaceId_topicId_issuedContactId_key"
+      ],
+      "writes": [
+        "s|idx|public.Coupon_workspaceId_topicId_issuedContactId_key",
+        "n|idx|public.Coupon_workspaceId_topicId_issuedContactId_key",
+        "e|idx|public.Coupon_workspaceId_topicId_issuedContactId_key",
+        "n|rel|public.Coupon_workspaceId_topicId_issuedContactId_key"
+      ],
+      "reads": [
+        "n|tbl|public.Coupon",
+        "n|sch|public",
+        "n|col|public.Coupon.workspaceId",
+        "n|col|public.Coupon.topicId",
+        "n|col|public.Coupon.issuedContactId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Coupon",
+        "Coupon_workspaceId_topicId_idx"
+      ],
+      "writes": [
+        "s|idx|public.Coupon_workspaceId_topicId_idx",
+        "n|idx|public.Coupon_workspaceId_topicId_idx",
+        "e|idx|public.Coupon_workspaceId_topicId_idx",
+        "n|rel|public.Coupon_workspaceId_topicId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.Coupon",
+        "n|sch|public",
+        "n|col|public.Coupon.workspaceId",
+        "n|col|public.Coupon.topicId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Coupon",
+        "Coupon_workspaceId_topicId_issuedContactId_idx"
+      ],
+      "writes": [
+        "s|idx|public.Coupon_workspaceId_topicId_issuedContactId_idx",
+        "n|idx|public.Coupon_workspaceId_topicId_issuedContactId_idx",
+        "e|idx|public.Coupon_workspaceId_topicId_issuedContactId_idx",
+        "n|rel|public.Coupon_workspaceId_topicId_issuedContactId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.Coupon",
+        "n|sch|public",
+        "n|col|public.Coupon.workspaceId",
+        "n|col|public.Coupon.topicId",
+        "n|col|public.Coupon.issuedContactId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Coupon",
+        "Coupon_issuedContactId_idx"
+      ],
+      "writes": [
+        "s|idx|public.Coupon_issuedContactId_idx",
+        "n|idx|public.Coupon_issuedContactId_idx",
+        "e|idx|public.Coupon_issuedContactId_idx",
+        "n|rel|public.Coupon_issuedContactId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.Coupon",
+        "n|sch|public",
+        "n|col|public.Coupon.issuedContactId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Coupon",
+        "Coupon_issuedAt_idx"
+      ],
+      "writes": [
+        "s|idx|public.Coupon_issuedAt_idx",
+        "n|idx|public.Coupon_issuedAt_idx",
+        "e|idx|public.Coupon_issuedAt_idx",
+        "n|rel|public.Coupon_issuedAt_idx"
+      ],
+      "reads": [
+        "n|tbl|public.Coupon",
+        "n|sch|public",
+        "n|col|public.Coupon.issuedAt"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Coupon",
+        "Coupon_usedAt_idx"
+      ],
+      "writes": [
+        "s|idx|public.Coupon_usedAt_idx",
+        "n|idx|public.Coupon_usedAt_idx",
+        "e|idx|public.Coupon_usedAt_idx",
+        "n|rel|public.Coupon_usedAt_idx"
+      ],
+      "reads": [
+        "n|tbl|public.Coupon",
+        "n|sch|public",
+        "n|col|public.Coupon.usedAt"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Coupon",
+        "Coupon_workspaceId_code_idx"
+      ],
+      "writes": [
+        "s|idx|public.Coupon_workspaceId_code_idx",
+        "n|idx|public.Coupon_workspaceId_code_idx",
+        "e|idx|public.Coupon_workspaceId_code_idx",
+        "n|rel|public.Coupon_workspaceId_code_idx"
+      ],
+      "reads": [
+        "n|tbl|public.Coupon",
+        "n|sch|public",
+        "n|col|public.Coupon.workspaceId",
+        "n|col|public.Coupon.code"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Coupon",
+        "Coupon_workspaceId_topicId_issuedContactId_usedAt_idx"
+      ],
+      "writes": [
+        "s|idx|public.Coupon_workspaceId_topicId_issuedContactId_usedAt_idx",
+        "n|idx|public.Coupon_workspaceId_topicId_issuedContactId_usedAt_idx",
+        "e|idx|public.Coupon_workspaceId_topicId_issuedContactId_usedAt_idx",
+        "n|rel|public.Coupon_workspaceId_topicId_issuedContactId_usedAt_idx"
+      ],
+      "reads": [
+        "n|tbl|public.Coupon",
+        "n|sch|public",
+        "n|col|public.Coupon.workspaceId",
+        "n|col|public.Coupon.topicId",
+        "n|col|public.Coupon.issuedContactId",
+        "n|col|public.Coupon.usedAt"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "CouponTopic",
+        "CouponTopic_workspaceId_status_deletedAt_idx"
+      ],
+      "writes": [
+        "s|idx|public.CouponTopic_workspaceId_status_deletedAt_idx",
+        "n|idx|public.CouponTopic_workspaceId_status_deletedAt_idx",
+        "e|idx|public.CouponTopic_workspaceId_status_deletedAt_idx",
+        "n|rel|public.CouponTopic_workspaceId_status_deletedAt_idx"
+      ],
+      "reads": [
+        "n|tbl|public.CouponTopic",
+        "n|sch|public",
+        "n|col|public.CouponTopic.workspaceId",
+        "n|col|public.CouponTopic.status",
+        "n|col|public.CouponTopic.deletedAt"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "CouponTopic",
+        "CouponTopic_workspaceId_expiresAt_idx"
+      ],
+      "writes": [
+        "s|idx|public.CouponTopic_workspaceId_expiresAt_idx",
+        "n|idx|public.CouponTopic_workspaceId_expiresAt_idx",
+        "e|idx|public.CouponTopic_workspaceId_expiresAt_idx",
+        "n|rel|public.CouponTopic_workspaceId_expiresAt_idx"
+      ],
+      "reads": [
+        "n|tbl|public.CouponTopic",
+        "n|sch|public",
+        "n|col|public.CouponTopic.workspaceId",
+        "n|col|public.CouponTopic.expiresAt"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "CouponTopic",
+        "CouponTopic_workspaceId_name_idx"
+      ],
+      "writes": [
+        "s|idx|public.CouponTopic_workspaceId_name_idx",
+        "n|idx|public.CouponTopic_workspaceId_name_idx",
+        "e|idx|public.CouponTopic_workspaceId_name_idx",
+        "n|rel|public.CouponTopic_workspaceId_name_idx"
+      ],
+      "reads": [
+        "n|tbl|public.CouponTopic",
+        "n|sch|public",
+        "n|col|public.CouponTopic.workspaceId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "FacebookLeadAdsAutomation",
+        "FacebookLeadAdsAutomation_workspaceId_pageId_formId_key"
+      ],
+      "writes": [
+        "s|idx|public.FacebookLeadAdsAutomation_workspaceId_pageId_formId_key",
+        "n|idx|public.FacebookLeadAdsAutomation_workspaceId_pageId_formId_key",
+        "e|idx|public.FacebookLeadAdsAutomation_workspaceId_pageId_formId_key",
+        "n|rel|public.FacebookLeadAdsAutomation_workspaceId_pageId_formId_key"
+      ],
+      "reads": [
+        "n|tbl|public.FacebookLeadAdsAutomation",
+        "n|sch|public",
+        "n|col|public.FacebookLeadAdsAutomation.workspaceId",
+        "n|col|public.FacebookLeadAdsAutomation.pageId",
+        "n|col|public.FacebookLeadAdsAutomation.formId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "FacebookLeadAdsLead",
+        "FacebookLeadAdsLead_automationId_leadgenId_key"
+      ],
+      "writes": [
+        "s|idx|public.FacebookLeadAdsLead_automationId_leadgenId_key",
+        "n|idx|public.FacebookLeadAdsLead_automationId_leadgenId_key",
+        "e|idx|public.FacebookLeadAdsLead_automationId_leadgenId_key",
+        "n|rel|public.FacebookLeadAdsLead_automationId_leadgenId_key"
+      ],
+      "reads": [
+        "n|tbl|public.FacebookLeadAdsLead",
+        "n|sch|public",
+        "n|col|public.FacebookLeadAdsLead.automationId",
+        "n|col|public.FacebookLeadAdsLead.leadgenId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "FacebookLeadAdsLead",
+        "FacebookLeadAdsLead_leadgenId_idx"
+      ],
+      "writes": [
+        "s|idx|public.FacebookLeadAdsLead_leadgenId_idx",
+        "n|idx|public.FacebookLeadAdsLead_leadgenId_idx",
+        "e|idx|public.FacebookLeadAdsLead_leadgenId_idx",
+        "n|rel|public.FacebookLeadAdsLead_leadgenId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.FacebookLeadAdsLead",
+        "n|sch|public",
+        "n|col|public.FacebookLeadAdsLead.leadgenId"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Coupon"
+      ],
+      "writes": [
+        "s|fk|public.Coupon.Coupon_workspaceId_Workspace_id_fkey",
+        "n|fk|public.Coupon.Coupon_workspaceId_Workspace_id_fkey",
+        "e|fk|public.Coupon.Coupon_workspaceId_Workspace_id_fkey",
+        "n|con|public.Coupon.Coupon_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.Coupon",
+        "n|sch|public",
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.Coupon.workspaceId",
+        "n|col|public.Workspace.id",
+        "e|uniqueness|public.Workspace.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Coupon"
+      ],
+      "writes": [
+        "s|fk|public.Coupon.Coupon_topicId_CouponTopic_id_fkey",
+        "n|fk|public.Coupon.Coupon_topicId_CouponTopic_id_fkey",
+        "e|fk|public.Coupon.Coupon_topicId_CouponTopic_id_fkey",
+        "n|con|public.Coupon.Coupon_topicId_CouponTopic_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.Coupon",
+        "n|sch|public",
+        "n|tbl|public.CouponTopic",
+        "n|sch|public",
+        "n|col|public.Coupon.topicId",
+        "n|col|public.CouponTopic.id",
+        "e|uniqueness|public.CouponTopic.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Coupon"
+      ],
+      "writes": [
+        "s|fk|public.Coupon.Coupon_issuedContactId_Contact_id_fkey",
+        "n|fk|public.Coupon.Coupon_issuedContactId_Contact_id_fkey",
+        "e|fk|public.Coupon.Coupon_issuedContactId_Contact_id_fkey",
+        "n|con|public.Coupon.Coupon_issuedContactId_Contact_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.Coupon",
+        "n|sch|public",
+        "n|tbl|public.Contact",
+        "n|sch|public",
+        "n|col|public.Coupon.issuedContactId",
+        "n|col|public.Contact.id",
+        "e|uniqueness|public.Contact.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "CouponTopic"
+      ],
+      "writes": [
+        "s|fk|public.CouponTopic.CouponTopic_workspaceId_Workspace_id_fkey",
+        "n|fk|public.CouponTopic.CouponTopic_workspaceId_Workspace_id_fkey",
+        "e|fk|public.CouponTopic.CouponTopic_workspaceId_Workspace_id_fkey",
+        "n|con|public.CouponTopic.CouponTopic_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.CouponTopic",
+        "n|sch|public",
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.CouponTopic.workspaceId",
+        "n|col|public.Workspace.id",
+        "e|uniqueness|public.Workspace.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "CouponTopic"
+      ],
+      "writes": [
+        "s|fk|public.CouponTopic.CouponTopic_createdById_User_id_fkey",
+        "n|fk|public.CouponTopic.CouponTopic_createdById_User_id_fkey",
+        "e|fk|public.CouponTopic.CouponTopic_createdById_User_id_fkey",
+        "n|con|public.CouponTopic.CouponTopic_createdById_User_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.CouponTopic",
+        "n|sch|public",
+        "n|tbl|public.User",
+        "n|sch|public",
+        "n|col|public.CouponTopic.createdById",
+        "n|col|public.User.id",
+        "e|uniqueness|public.User.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "FacebookLeadAdsAutomation"
+      ],
+      "writes": [
+        "s|fk|public.FacebookLeadAdsAutomation.FacebookLeadAdsAutomation_workspaceId_Workspace_id_fkey",
+        "n|fk|public.FacebookLeadAdsAutomation.FacebookLeadAdsAutomation_workspaceId_Workspace_id_fkey",
+        "e|fk|public.FacebookLeadAdsAutomation.FacebookLeadAdsAutomation_workspaceId_Workspace_id_fkey",
+        "n|con|public.FacebookLeadAdsAutomation.FacebookLeadAdsAutomation_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.FacebookLeadAdsAutomation",
+        "n|sch|public",
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.FacebookLeadAdsAutomation.workspaceId",
+        "n|col|public.Workspace.id",
+        "e|uniqueness|public.Workspace.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "FacebookLeadAdsAutomation"
+      ],
+      "writes": [
+        "s|fk|public.FacebookLeadAdsAutomation.FacebookLeadAdsAutomation_flowId_Flow_id_fkey",
+        "n|fk|public.FacebookLeadAdsAutomation.FacebookLeadAdsAutomation_flowId_Flow_id_fkey",
+        "e|fk|public.FacebookLeadAdsAutomation.FacebookLeadAdsAutomation_flowId_Flow_id_fkey",
+        "n|con|public.FacebookLeadAdsAutomation.FacebookLeadAdsAutomation_flowId_Flow_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.FacebookLeadAdsAutomation",
+        "n|sch|public",
+        "n|tbl|public.Flow",
+        "n|sch|public",
+        "n|col|public.FacebookLeadAdsAutomation.flowId",
+        "n|col|public.Flow.id",
+        "e|uniqueness|public.Flow.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "FacebookLeadAdsLead"
+      ],
+      "writes": [
+        "s|fk|public.FacebookLeadAdsLead.FacebookLeadAdsLead_n8swD949nr3L_fkey",
+        "n|fk|public.FacebookLeadAdsLead.FacebookLeadAdsLead_n8swD949nr3L_fkey",
+        "e|fk|public.FacebookLeadAdsLead.FacebookLeadAdsLead_n8swD949nr3L_fkey",
+        "n|con|public.FacebookLeadAdsLead.FacebookLeadAdsLead_n8swD949nr3L_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.FacebookLeadAdsLead",
+        "n|sch|public",
+        "n|tbl|public.FacebookLeadAdsAutomation",
+        "n|sch|public",
+        "n|col|public.FacebookLeadAdsLead.automationId",
+        "n|col|public.FacebookLeadAdsAutomation.id",
+        "e|uniqueness|public.FacebookLeadAdsAutomation.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "FacebookLeadAdsLead"
+      ],
+      "writes": [
+        "s|fk|public.FacebookLeadAdsLead.FacebookLeadAdsLead_contactId_Contact_id_fkey",
+        "n|fk|public.FacebookLeadAdsLead.FacebookLeadAdsLead_contactId_Contact_id_fkey",
+        "e|fk|public.FacebookLeadAdsLead.FacebookLeadAdsLead_contactId_Contact_id_fkey",
+        "n|con|public.FacebookLeadAdsLead.FacebookLeadAdsLead_contactId_Contact_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.FacebookLeadAdsLead",
+        "n|sch|public",
+        "n|tbl|public.Contact",
+        "n|sch|public",
+        "n|col|public.FacebookLeadAdsLead.contactId",
+        "n|col|public.Contact.id",
+        "e|uniqueness|public.Contact.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "Coupon",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "CouponTopic",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "FacebookLeadAdsAutomation",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "FacebookLeadAdsLead",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "couponTopicStatus",
+        "values": [
+          "active",
+          "archived"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Coupon",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Coupon",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Coupon",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Coupon",
+        "name": "workspaceId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Coupon",
+        "name": "topicId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Coupon",
+        "name": "code",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Coupon",
+        "name": "issuedContactId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Coupon",
+        "name": "issuedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Coupon",
+        "name": "usedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "CouponTopic",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "CouponTopic",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "CouponTopic",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "CouponTopic",
+        "name": "workspaceId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "CouponTopic",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "CouponTopic",
+        "name": "description",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "CouponTopic",
+        "name": "expiresAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "CouponTopic",
+        "name": "status",
+        "type": "couponTopicStatus",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'active'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "CouponTopic",
+        "name": "deletedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "CouponTopic",
+        "name": "hasEverHadCoupon",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "CouponTopic",
+        "name": "createdById",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "FacebookLeadAdsAutomation",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "FacebookLeadAdsAutomation",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "FacebookLeadAdsAutomation",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "FacebookLeadAdsAutomation",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "FacebookLeadAdsAutomation",
+        "name": "workspaceId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "FacebookLeadAdsAutomation",
+        "name": "pageId",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "FacebookLeadAdsAutomation",
+        "name": "pageName",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "FacebookLeadAdsAutomation",
+        "name": "formId",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "FacebookLeadAdsAutomation",
+        "name": "formName",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "FacebookLeadAdsAutomation",
+        "name": "fieldMapping",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'[]'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "FacebookLeadAdsAutomation",
+        "name": "flowId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "FacebookLeadAdsAutomation",
+        "name": "leadsHandledCount",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "FacebookLeadAdsLead",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "FacebookLeadAdsLead",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "FacebookLeadAdsLead",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "FacebookLeadAdsLead",
+        "name": "automationId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "FacebookLeadAdsLead",
+        "name": "leadgenId",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "FacebookLeadAdsLead",
+        "name": "contactId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Coupon",
+        "name": "Coupon_workspaceId_code_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "code",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Coupon",
+        "name": "Coupon_workspaceId_topicId_issuedContactId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "topicId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "issuedContactId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "\"issuedContactId\" IS NOT NULL",
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Coupon",
+        "name": "Coupon_workspaceId_topicId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "topicId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Coupon",
+        "name": "Coupon_workspaceId_topicId_issuedContactId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "topicId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "issuedContactId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Coupon",
+        "name": "Coupon_issuedContactId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "issuedContactId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Coupon",
+        "name": "Coupon_issuedAt_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "issuedAt",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Coupon",
+        "name": "Coupon_usedAt_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "usedAt",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Coupon",
+        "name": "Coupon_workspaceId_code_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "code",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Coupon",
+        "name": "Coupon_workspaceId_topicId_issuedContactId_usedAt_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "topicId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "issuedContactId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "usedAt",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "CouponTopic",
+        "name": "CouponTopic_workspaceId_status_deletedAt_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "deletedAt",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "CouponTopic",
+        "name": "CouponTopic_workspaceId_expiresAt_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "expiresAt",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "CouponTopic",
+        "name": "CouponTopic_workspaceId_name_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "lower(\"name\")",
+            "isExpression": true,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "\"deletedAt\" IS NULL",
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "FacebookLeadAdsAutomation",
+        "name": "FacebookLeadAdsAutomation_workspaceId_pageId_formId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "pageId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "formId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "FacebookLeadAdsLead",
+        "name": "FacebookLeadAdsLead_automationId_leadgenId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "automationId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "leadgenId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "FacebookLeadAdsLead",
+        "name": "FacebookLeadAdsLead_leadgenId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "leadgenId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Coupon",
+        "name": "Coupon_workspaceId_Workspace_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspaceId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Workspace",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Coupon",
+        "name": "Coupon_topicId_CouponTopic_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "topicId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "CouponTopic",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Coupon",
+        "name": "Coupon_issuedContactId_Contact_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "issuedContactId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Contact",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "CouponTopic",
+        "name": "CouponTopic_workspaceId_Workspace_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspaceId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Workspace",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "CouponTopic",
+        "name": "CouponTopic_createdById_User_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "createdById"
+        ],
+        "schemaTo": "public",
+        "tableTo": "User",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "FacebookLeadAdsAutomation",
+        "name": "FacebookLeadAdsAutomation_workspaceId_Workspace_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspaceId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Workspace",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "FacebookLeadAdsAutomation",
+        "name": "FacebookLeadAdsAutomation_flowId_Flow_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "flowId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Flow",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "FacebookLeadAdsLead",
+        "name": "FacebookLeadAdsLead_n8swD949nr3L_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "automationId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "FacebookLeadAdsAutomation",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "FacebookLeadAdsLead",
+        "name": "FacebookLeadAdsLead_contactId_Contact_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "contactId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Contact",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Coupon",
+        "name": "Coupon_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "CouponTopic",
+        "name": "CouponTopic_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "FacebookLeadAdsAutomation",
+        "name": "FacebookLeadAdsAutomation_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "FacebookLeadAdsLead",
+        "name": "FacebookLeadAdsLead_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"public\",\"folderType\"]",
+      "set": {
+        "values": [
+          "tag",
+          "flow",
+          "customField",
+          "automatedResponse",
+          "trigger",
+          "webhook",
+          "sequence",
+          "emailTopic",
+          "fbComment",
+          "igComment"
+        ]
+      }
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"public\",\"importType\"]",
+      "set": {
+        "values": [
+          "contacts",
+          "coupons"
+        ]
+      }
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"public\",\"fbCommentAutomationType\"]",
+      "set": {
+        "values": [
+          "messenger",
+          "instagram",
+          "instagramFacebook"
+        ]
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"Import\",\"inboxId\"]",
+      "set": {
+        "notNull": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "261fead2-dff1-424f-a823-f1fc04b2b426",
+  "prevIds": [
+    "d0788174-e0ba-42f0-ad95-a4bebc1022d5"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "TenantQuotaUsage"
+      ],
+      "writes": [
+        "s|tbl|public.TenantQuotaUsage",
+        "n|tbl|public.TenantQuotaUsage",
+        "e|tbl|public.TenantQuotaUsage",
+        "n|rel|public.TenantQuotaUsage",
+        "n|type|public.TenantQuotaUsage"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "UserPersistentMenu"
+      ],
+      "writes": [
+        "s|tbl|public.UserPersistentMenu",
+        "n|tbl|public.UserPersistentMenu",
+        "e|tbl|public.UserPersistentMenu",
+        "n|rel|public.UserPersistentMenu",
+        "n|type|public.UserPersistentMenu"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "AIAgent",
+        "isRichResponse"
+      ],
+      "writes": [
+        "s|col|public.AIAgent.isRichResponse",
+        "n|col|public.AIAgent.isRichResponse",
+        "e|col|public.AIAgent.isRichResponse"
+      ],
+      "reads": [
+        "n|tbl|public.AIAgent",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "User",
+        "mustChangePassword"
+      ],
+      "writes": [
+        "s|col|public.User.mustChangePassword",
+        "n|col|public.User.mustChangePassword",
+        "e|col|public.User.mustChangePassword"
+      ],
+      "reads": [
+        "n|tbl|public.User",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"TenantQuotaUsage\"]"
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"UserPersistentMenu\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TenantQuotaUsage\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TenantQuotaUsage\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TenantQuotaUsage\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TenantQuotaUsage\",\"tenantId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TenantQuotaUsage\",\"contactsUsed\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TenantQuotaUsage\",\"workspacesUsed\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TenantQuotaUsage\",\"channelsUsed\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TenantQuotaUsage\",\"teamMembersUsed\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TenantQuotaUsage\",\"macUsed\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TenantQuotaUsage\",\"syncedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"AIAgent\",\"isRichResponse\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"User\",\"mustChangePassword\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"UserPersistentMenu\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"UserPersistentMenu\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"UserPersistentMenu\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"UserPersistentMenu\",\"name\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"UserPersistentMenu\",\"menus\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"UserPersistentMenu\",\"workspaceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"UserPersistentMenu_workspaceId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"TenantQuotaUsage\",\"TenantQuotaUsage_tenantId_Tenant_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"UserPersistentMenu\",\"UserPersistentMenu_workspaceId_Workspace_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"TenantQuotaUsage\",\"TenantQuotaUsage_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"UserPersistentMenu\",\"UserPersistentMenu_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "uniques\u0000[\"public\",\"TenantQuotaUsage\",\"TenantQuotaUsage_tenantId_key\"]"
+    }
+  ]
+}

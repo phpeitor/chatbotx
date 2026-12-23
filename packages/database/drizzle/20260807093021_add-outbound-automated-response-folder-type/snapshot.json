@@ -1,0 +1,234 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "92fa1eef-bd97-4879-bf43-a3c2e605ca87",
+  "prevIds": [
+    "9976c2d4-70d6-4228-8165-9ca20823699d"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "automatedResponseType"
+      ],
+      "writes": [
+        "s|enum|public.automatedResponseType",
+        "n|enum|public.automatedResponseType",
+        "e|enum|public.automatedResponseType",
+        "n|type|public.automatedResponseType"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "folderType"
+      ],
+      "writes": [
+        "s|enum|public.folderType"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "AutomatedResponse",
+        "type"
+      ],
+      "writes": [
+        "s|col|public.AutomatedResponse.type",
+        "n|col|public.AutomatedResponse.type",
+        "e|col|public.AutomatedResponse.type"
+      ],
+      "reads": [
+        "n|tbl|public.AutomatedResponse",
+        "n|sch|public",
+        "n|enum|public.automatedResponseType"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "UserQuota",
+        "monthlyBotMessagesPeriodStart"
+      ],
+      "writes": [
+        "s|col|public.UserQuota.monthlyBotMessagesPeriodStart",
+        "n|col|public.UserQuota.monthlyBotMessagesPeriodStart",
+        "e|col|public.UserQuota.monthlyBotMessagesPeriodStart"
+      ],
+      "reads": [
+        "n|tbl|public.UserQuota",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "UserQuota",
+        "botMessagesTopUpGranted"
+      ],
+      "writes": [
+        "s|col|public.UserQuota.botMessagesTopUpGranted",
+        "n|col|public.UserQuota.botMessagesTopUpGranted",
+        "e|col|public.UserQuota.botMessagesTopUpGranted"
+      ],
+      "reads": [
+        "n|tbl|public.UserQuota",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "recreate_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "coexistChannel"
+      ],
+      "writes": [
+        "s|enum|public.coexistChannel",
+        "n|enum|public.coexistChannel",
+        "e|enum|public.coexistChannel",
+        "n|type|public.coexistChannel",
+        "s|colprop|public.CoexistSyncRun.channel.type",
+        "s|colprop|public.CoexistSyncRun.channel.default"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|tbl|public.CoexistSyncRun",
+        "n|sch|public",
+        "n|col|public.CoexistSyncRun.channel"
+      ],
+      "sqlHash": "a3cd9905986383b7"
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "IntegrationInstagram",
+        "coexistEnabled"
+      ],
+      "writes": [
+        "s|col|public.IntegrationInstagram.coexistEnabled",
+        "n|col|public.IntegrationInstagram.coexistEnabled",
+        "e|col|public.IntegrationInstagram.coexistEnabled"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationInstagram",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "automatedResponseType",
+        "values": [
+          "inbound",
+          "outbound"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AutomatedResponse",
+        "name": "type",
+        "type": "automatedResponseType",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'inbound'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserQuota",
+        "name": "monthlyBotMessagesPeriodStart",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserQuota",
+        "name": "botMessagesTopUpGranted",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationInstagram\",\"coexistEnabled\"]"
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"public\",\"folderType\"]",
+      "set": {
+        "values": [
+          "tag",
+          "flow",
+          "customField",
+          "automatedResponse",
+          "trigger",
+          "webhook",
+          "sequence",
+          "emailTopic",
+          "fbComment",
+          "igComment",
+          "igStory",
+          "outboundAutomatedResponse"
+        ]
+      }
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"public\",\"coexistChannel\"]",
+      "set": {
+        "values": [
+          "whatsapp",
+          "messenger"
+        ]
+      }
+    }
+  ]
+}

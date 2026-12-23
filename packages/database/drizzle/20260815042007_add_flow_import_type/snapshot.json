@@ -1,0 +1,3592 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "c6c81c93-f885-4d75-a258-b2279580dd1e",
+  "prevIds": [
+    "ad27243e-6a6d-422e-b212-b386b4ae3440"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "appointmentExternalSyncStatus"
+      ],
+      "writes": [
+        "s|enum|public.appointmentExternalSyncStatus",
+        "n|enum|public.appointmentExternalSyncStatus",
+        "e|enum|public.appointmentExternalSyncStatus",
+        "n|type|public.appointmentExternalSyncStatus"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "appointmentLocationTypeSnapshot"
+      ],
+      "writes": [
+        "s|enum|public.appointmentLocationTypeSnapshot",
+        "n|enum|public.appointmentLocationTypeSnapshot",
+        "e|enum|public.appointmentLocationTypeSnapshot",
+        "n|type|public.appointmentLocationTypeSnapshot"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "appointmentStatus"
+      ],
+      "writes": [
+        "s|enum|public.appointmentStatus",
+        "n|enum|public.appointmentStatus",
+        "e|enum|public.appointmentStatus",
+        "n|type|public.appointmentStatus"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "appointmentLocationType"
+      ],
+      "writes": [
+        "s|enum|public.appointmentLocationType",
+        "n|enum|public.appointmentLocationType",
+        "e|enum|public.appointmentLocationType",
+        "n|type|public.appointmentLocationType"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "appointmentScheduleWindowType"
+      ],
+      "writes": [
+        "s|enum|public.appointmentScheduleWindowType",
+        "n|enum|public.appointmentScheduleWindowType",
+        "e|enum|public.appointmentScheduleWindowType",
+        "n|type|public.appointmentScheduleWindowType"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "appointmentReminderTimingUnit"
+      ],
+      "writes": [
+        "s|enum|public.appointmentReminderTimingUnit",
+        "n|enum|public.appointmentReminderTimingUnit",
+        "e|enum|public.appointmentReminderTimingUnit",
+        "n|type|public.appointmentReminderTimingUnit"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "appointmentReminderDispatchStatus"
+      ],
+      "writes": [
+        "s|enum|public.appointmentReminderDispatchStatus",
+        "n|enum|public.appointmentReminderDispatchStatus",
+        "e|enum|public.appointmentReminderDispatchStatus",
+        "n|type|public.appointmentReminderDispatchStatus"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "importFormat"
+      ],
+      "writes": [
+        "s|enum|public.importFormat"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "importType"
+      ],
+      "writes": [
+        "s|enum|public.importType"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "Appointment"
+      ],
+      "writes": [
+        "s|tbl|public.Appointment",
+        "n|tbl|public.Appointment",
+        "e|tbl|public.Appointment",
+        "n|rel|public.Appointment",
+        "n|type|public.Appointment",
+        "n|rel|public.Appointment_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.appointmentStatus",
+        "n|enum|public.appointmentLocationTypeSnapshot",
+        "n|enum|public.appointmentExternalSyncStatus"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "AppointmentCalendar"
+      ],
+      "writes": [
+        "s|tbl|public.AppointmentCalendar",
+        "n|tbl|public.AppointmentCalendar",
+        "e|tbl|public.AppointmentCalendar",
+        "n|rel|public.AppointmentCalendar",
+        "n|type|public.AppointmentCalendar",
+        "n|rel|public.AppointmentCalendar_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.appointmentLocationType",
+        "n|enum|public.appointmentScheduleWindowType"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "AppointmentCalendarAvailability"
+      ],
+      "writes": [
+        "s|tbl|public.AppointmentCalendarAvailability",
+        "n|tbl|public.AppointmentCalendarAvailability",
+        "e|tbl|public.AppointmentCalendarAvailability",
+        "n|rel|public.AppointmentCalendarAvailability",
+        "n|type|public.AppointmentCalendarAvailability",
+        "n|rel|public.AppointmentCalendarAvailability_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "AppointmentCalendarReminder"
+      ],
+      "writes": [
+        "s|tbl|public.AppointmentCalendarReminder",
+        "n|tbl|public.AppointmentCalendarReminder",
+        "e|tbl|public.AppointmentCalendarReminder",
+        "n|rel|public.AppointmentCalendarReminder",
+        "n|type|public.AppointmentCalendarReminder",
+        "n|rel|public.AppointmentCalendarReminder_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.appointmentReminderTimingUnit"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "AppointmentReminderDispatch"
+      ],
+      "writes": [
+        "s|tbl|public.AppointmentReminderDispatch",
+        "n|tbl|public.AppointmentReminderDispatch",
+        "e|tbl|public.AppointmentReminderDispatch",
+        "n|rel|public.AppointmentReminderDispatch",
+        "n|type|public.AppointmentReminderDispatch",
+        "n|rel|public.AppointmentReminderDispatch_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.appointmentReminderDispatchStatus"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationGoogleCalendar"
+      ],
+      "writes": [
+        "s|tbl|public.IntegrationGoogleCalendar",
+        "n|tbl|public.IntegrationGoogleCalendar",
+        "e|tbl|public.IntegrationGoogleCalendar",
+        "n|rel|public.IntegrationGoogleCalendar",
+        "n|type|public.IntegrationGoogleCalendar",
+        "n|rel|public.IntegrationGoogleCalendar_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationOutlookCalendar"
+      ],
+      "writes": [
+        "s|tbl|public.IntegrationOutlookCalendar",
+        "n|tbl|public.IntegrationOutlookCalendar",
+        "e|tbl|public.IntegrationOutlookCalendar",
+        "n|rel|public.IntegrationOutlookCalendar",
+        "n|type|public.IntegrationOutlookCalendar",
+        "n|rel|public.IntegrationOutlookCalendar_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactOnSmartDelay",
+        "appointmentId"
+      ],
+      "writes": [
+        "s|col|public.ContactOnSmartDelay.appointmentId",
+        "n|col|public.ContactOnSmartDelay.appointmentId",
+        "e|col|public.ContactOnSmartDelay.appointmentId"
+      ],
+      "reads": [
+        "n|tbl|public.ContactOnSmartDelay",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Appointment",
+        "Appointment_workspaceId_idx"
+      ],
+      "writes": [
+        "s|idx|public.Appointment_workspaceId_idx",
+        "n|idx|public.Appointment_workspaceId_idx",
+        "e|idx|public.Appointment_workspaceId_idx",
+        "n|rel|public.Appointment_workspaceId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.Appointment",
+        "n|sch|public",
+        "n|col|public.Appointment.workspaceId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Appointment",
+        "Appointment_workspaceId_startAt_idx"
+      ],
+      "writes": [
+        "s|idx|public.Appointment_workspaceId_startAt_idx",
+        "n|idx|public.Appointment_workspaceId_startAt_idx",
+        "e|idx|public.Appointment_workspaceId_startAt_idx",
+        "n|rel|public.Appointment_workspaceId_startAt_idx"
+      ],
+      "reads": [
+        "n|tbl|public.Appointment",
+        "n|sch|public",
+        "n|col|public.Appointment.workspaceId",
+        "n|col|public.Appointment.startAt"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Appointment",
+        "Appointment_calendarId_status_startAt_idx"
+      ],
+      "writes": [
+        "s|idx|public.Appointment_calendarId_status_startAt_idx",
+        "n|idx|public.Appointment_calendarId_status_startAt_idx",
+        "e|idx|public.Appointment_calendarId_status_startAt_idx",
+        "n|rel|public.Appointment_calendarId_status_startAt_idx"
+      ],
+      "reads": [
+        "n|tbl|public.Appointment",
+        "n|sch|public",
+        "n|col|public.Appointment.calendarId",
+        "n|col|public.Appointment.status",
+        "n|col|public.Appointment.startAt"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Appointment",
+        "Appointment_contactId_calendarId_status_idx"
+      ],
+      "writes": [
+        "s|idx|public.Appointment_contactId_calendarId_status_idx",
+        "n|idx|public.Appointment_contactId_calendarId_status_idx",
+        "e|idx|public.Appointment_contactId_calendarId_status_idx",
+        "n|rel|public.Appointment_contactId_calendarId_status_idx"
+      ],
+      "reads": [
+        "n|tbl|public.Appointment",
+        "n|sch|public",
+        "n|col|public.Appointment.contactId",
+        "n|col|public.Appointment.calendarId",
+        "n|col|public.Appointment.status"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "AppointmentCalendar",
+        "AppointmentCalendar_workspaceId_idx"
+      ],
+      "writes": [
+        "s|idx|public.AppointmentCalendar_workspaceId_idx",
+        "n|idx|public.AppointmentCalendar_workspaceId_idx",
+        "e|idx|public.AppointmentCalendar_workspaceId_idx",
+        "n|rel|public.AppointmentCalendar_workspaceId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.AppointmentCalendar",
+        "n|sch|public",
+        "n|col|public.AppointmentCalendar.workspaceId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "AppointmentCalendar",
+        "AppointmentCalendar_workspaceId_name_key"
+      ],
+      "writes": [
+        "s|idx|public.AppointmentCalendar_workspaceId_name_key",
+        "n|idx|public.AppointmentCalendar_workspaceId_name_key",
+        "e|idx|public.AppointmentCalendar_workspaceId_name_key",
+        "n|rel|public.AppointmentCalendar_workspaceId_name_key"
+      ],
+      "reads": [
+        "n|tbl|public.AppointmentCalendar",
+        "n|sch|public",
+        "n|col|public.AppointmentCalendar.workspaceId",
+        "n|col|public.AppointmentCalendar.name"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "AppointmentCalendar",
+        "AppointmentCalendar_publicLinkSlug_key"
+      ],
+      "writes": [
+        "s|idx|public.AppointmentCalendar_publicLinkSlug_key",
+        "n|idx|public.AppointmentCalendar_publicLinkSlug_key",
+        "e|idx|public.AppointmentCalendar_publicLinkSlug_key",
+        "n|rel|public.AppointmentCalendar_publicLinkSlug_key"
+      ],
+      "reads": [
+        "n|tbl|public.AppointmentCalendar",
+        "n|sch|public",
+        "n|col|public.AppointmentCalendar.publicLinkSlug"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "AppointmentCalendarAvailability",
+        "AppointmentCalendarAvailability_calendarId_idx"
+      ],
+      "writes": [
+        "s|idx|public.AppointmentCalendarAvailability_calendarId_idx",
+        "n|idx|public.AppointmentCalendarAvailability_calendarId_idx",
+        "e|idx|public.AppointmentCalendarAvailability_calendarId_idx",
+        "n|rel|public.AppointmentCalendarAvailability_calendarId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.AppointmentCalendarAvailability",
+        "n|sch|public",
+        "n|col|public.AppointmentCalendarAvailability.calendarId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "AppointmentCalendarReminder",
+        "AppointmentCalendarReminder_dedupe_key"
+      ],
+      "writes": [
+        "s|idx|public.AppointmentCalendarReminder_dedupe_key",
+        "n|idx|public.AppointmentCalendarReminder_dedupe_key",
+        "e|idx|public.AppointmentCalendarReminder_dedupe_key",
+        "n|rel|public.AppointmentCalendarReminder_dedupe_key"
+      ],
+      "reads": [
+        "n|tbl|public.AppointmentCalendarReminder",
+        "n|sch|public",
+        "n|col|public.AppointmentCalendarReminder.calendarId",
+        "n|col|public.AppointmentCalendarReminder.flowId",
+        "n|col|public.AppointmentCalendarReminder.timingValue",
+        "n|col|public.AppointmentCalendarReminder.timingUnit"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "AppointmentReminderDispatch",
+        "AppointmentReminderDispatch_jobId_key"
+      ],
+      "writes": [
+        "s|idx|public.AppointmentReminderDispatch_jobId_key",
+        "n|idx|public.AppointmentReminderDispatch_jobId_key",
+        "e|idx|public.AppointmentReminderDispatch_jobId_key",
+        "n|rel|public.AppointmentReminderDispatch_jobId_key"
+      ],
+      "reads": [
+        "n|tbl|public.AppointmentReminderDispatch",
+        "n|sch|public",
+        "n|col|public.AppointmentReminderDispatch.jobId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "AppointmentReminderDispatch",
+        "AppointmentReminderDispatch_status_sendAt_idx"
+      ],
+      "writes": [
+        "s|idx|public.AppointmentReminderDispatch_status_sendAt_idx",
+        "n|idx|public.AppointmentReminderDispatch_status_sendAt_idx",
+        "e|idx|public.AppointmentReminderDispatch_status_sendAt_idx",
+        "n|rel|public.AppointmentReminderDispatch_status_sendAt_idx"
+      ],
+      "reads": [
+        "n|tbl|public.AppointmentReminderDispatch",
+        "n|sch|public",
+        "n|col|public.AppointmentReminderDispatch.status",
+        "n|col|public.AppointmentReminderDispatch.sendAt"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "AppointmentReminderDispatch",
+        "AppointmentReminderDispatch_appointmentId_idx"
+      ],
+      "writes": [
+        "s|idx|public.AppointmentReminderDispatch_appointmentId_idx",
+        "n|idx|public.AppointmentReminderDispatch_appointmentId_idx",
+        "e|idx|public.AppointmentReminderDispatch_appointmentId_idx",
+        "n|rel|public.AppointmentReminderDispatch_appointmentId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.AppointmentReminderDispatch",
+        "n|sch|public",
+        "n|col|public.AppointmentReminderDispatch.appointmentId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "AppointmentReminderDispatch",
+        "AppointmentReminderDispatch_contactInboxId_idx"
+      ],
+      "writes": [
+        "s|idx|public.AppointmentReminderDispatch_contactInboxId_idx",
+        "n|idx|public.AppointmentReminderDispatch_contactInboxId_idx",
+        "e|idx|public.AppointmentReminderDispatch_contactInboxId_idx",
+        "n|rel|public.AppointmentReminderDispatch_contactInboxId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.AppointmentReminderDispatch",
+        "n|sch|public",
+        "n|col|public.AppointmentReminderDispatch.contactInboxId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "ContactOnSmartDelay",
+        "ContactOnSmartDelay_appointmentId_idx"
+      ],
+      "writes": [
+        "s|idx|public.ContactOnSmartDelay_appointmentId_idx",
+        "n|idx|public.ContactOnSmartDelay_appointmentId_idx",
+        "e|idx|public.ContactOnSmartDelay_appointmentId_idx",
+        "n|rel|public.ContactOnSmartDelay_appointmentId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.ContactOnSmartDelay",
+        "n|sch|public",
+        "n|col|public.ContactOnSmartDelay.appointmentId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "IntegrationGoogleCalendar",
+        "IntegrationGoogleCalendar_integrationId_key"
+      ],
+      "writes": [
+        "s|idx|public.IntegrationGoogleCalendar_integrationId_key",
+        "n|idx|public.IntegrationGoogleCalendar_integrationId_key",
+        "e|idx|public.IntegrationGoogleCalendar_integrationId_key",
+        "n|rel|public.IntegrationGoogleCalendar_integrationId_key"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationGoogleCalendar",
+        "n|sch|public",
+        "n|col|public.IntegrationGoogleCalendar.integrationId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "IntegrationOutlookCalendar",
+        "IntegrationOutlookCalendar_integrationId_key"
+      ],
+      "writes": [
+        "s|idx|public.IntegrationOutlookCalendar_integrationId_key",
+        "n|idx|public.IntegrationOutlookCalendar_integrationId_key",
+        "e|idx|public.IntegrationOutlookCalendar_integrationId_key",
+        "n|rel|public.IntegrationOutlookCalendar_integrationId_key"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationOutlookCalendar",
+        "n|sch|public",
+        "n|col|public.IntegrationOutlookCalendar.integrationId"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Appointment"
+      ],
+      "writes": [
+        "s|fk|public.Appointment.Appointment_workspaceId_Workspace_id_fkey",
+        "n|fk|public.Appointment.Appointment_workspaceId_Workspace_id_fkey",
+        "e|fk|public.Appointment.Appointment_workspaceId_Workspace_id_fkey",
+        "n|con|public.Appointment.Appointment_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.Appointment",
+        "n|sch|public",
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.Appointment.workspaceId",
+        "n|col|public.Workspace.id",
+        "e|uniqueness|public.Workspace.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Appointment"
+      ],
+      "writes": [
+        "s|fk|public.Appointment.Appointment_calendarId_AppointmentCalendar_id_fkey",
+        "n|fk|public.Appointment.Appointment_calendarId_AppointmentCalendar_id_fkey",
+        "e|fk|public.Appointment.Appointment_calendarId_AppointmentCalendar_id_fkey",
+        "n|con|public.Appointment.Appointment_calendarId_AppointmentCalendar_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.Appointment",
+        "n|sch|public",
+        "n|tbl|public.AppointmentCalendar",
+        "n|sch|public",
+        "n|col|public.Appointment.calendarId",
+        "n|col|public.AppointmentCalendar.id",
+        "e|uniqueness|public.AppointmentCalendar.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Appointment"
+      ],
+      "writes": [
+        "s|fk|public.Appointment.Appointment_contactId_Contact_id_fkey",
+        "n|fk|public.Appointment.Appointment_contactId_Contact_id_fkey",
+        "e|fk|public.Appointment.Appointment_contactId_Contact_id_fkey",
+        "n|con|public.Appointment.Appointment_contactId_Contact_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.Appointment",
+        "n|sch|public",
+        "n|tbl|public.Contact",
+        "n|sch|public",
+        "n|col|public.Appointment.contactId",
+        "n|col|public.Contact.id",
+        "e|uniqueness|public.Contact.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Appointment"
+      ],
+      "writes": [
+        "s|fk|public.Appointment.Appointment_conversationId_Conversation_id_fkey",
+        "n|fk|public.Appointment.Appointment_conversationId_Conversation_id_fkey",
+        "e|fk|public.Appointment.Appointment_conversationId_Conversation_id_fkey",
+        "n|con|public.Appointment.Appointment_conversationId_Conversation_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.Appointment",
+        "n|sch|public",
+        "n|tbl|public.Conversation",
+        "n|sch|public",
+        "n|col|public.Appointment.conversationId",
+        "n|col|public.Conversation.id",
+        "e|uniqueness|public.Conversation.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "AppointmentCalendar"
+      ],
+      "writes": [
+        "s|fk|public.AppointmentCalendar.AppointmentCalendar_workspaceId_Workspace_id_fkey",
+        "n|fk|public.AppointmentCalendar.AppointmentCalendar_workspaceId_Workspace_id_fkey",
+        "e|fk|public.AppointmentCalendar.AppointmentCalendar_workspaceId_Workspace_id_fkey",
+        "n|con|public.AppointmentCalendar.AppointmentCalendar_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.AppointmentCalendar",
+        "n|sch|public",
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.AppointmentCalendar.workspaceId",
+        "n|col|public.Workspace.id",
+        "e|uniqueness|public.Workspace.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "AppointmentCalendar"
+      ],
+      "writes": [
+        "s|fk|public.AppointmentCalendar.AppointmentCalendar_confirmationFlowId_Flow_id_fkey",
+        "n|fk|public.AppointmentCalendar.AppointmentCalendar_confirmationFlowId_Flow_id_fkey",
+        "e|fk|public.AppointmentCalendar.AppointmentCalendar_confirmationFlowId_Flow_id_fkey",
+        "n|con|public.AppointmentCalendar.AppointmentCalendar_confirmationFlowId_Flow_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.AppointmentCalendar",
+        "n|sch|public",
+        "n|tbl|public.Flow",
+        "n|sch|public",
+        "n|col|public.AppointmentCalendar.confirmationFlowId",
+        "n|col|public.Flow.id",
+        "e|uniqueness|public.Flow.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "AppointmentCalendar"
+      ],
+      "writes": [
+        "s|fk|public.AppointmentCalendar.AppointmentCalendar_cancellationFlowId_Flow_id_fkey",
+        "n|fk|public.AppointmentCalendar.AppointmentCalendar_cancellationFlowId_Flow_id_fkey",
+        "e|fk|public.AppointmentCalendar.AppointmentCalendar_cancellationFlowId_Flow_id_fkey",
+        "n|con|public.AppointmentCalendar.AppointmentCalendar_cancellationFlowId_Flow_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.AppointmentCalendar",
+        "n|sch|public",
+        "n|tbl|public.Flow",
+        "n|sch|public",
+        "n|col|public.AppointmentCalendar.cancellationFlowId",
+        "n|col|public.Flow.id",
+        "e|uniqueness|public.Flow.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "AppointmentCalendar"
+      ],
+      "writes": [
+        "s|fk|public.AppointmentCalendar.AppointmentCalendar_externalConnectionId_Integration_id_fkey",
+        "n|fk|public.AppointmentCalendar.AppointmentCalendar_externalConnectionId_Integration_id_fkey",
+        "e|fk|public.AppointmentCalendar.AppointmentCalendar_externalConnectionId_Integration_id_fkey",
+        "n|con|public.AppointmentCalendar.AppointmentCalendar_externalConnectionId_Integration_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.AppointmentCalendar",
+        "n|sch|public",
+        "n|tbl|public.Integration",
+        "n|sch|public",
+        "n|col|public.AppointmentCalendar.externalConnectionId",
+        "n|col|public.Integration.id",
+        "e|uniqueness|public.Integration.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "AppointmentCalendarAvailability"
+      ],
+      "writes": [
+        "s|fk|public.AppointmentCalendarAvailability.AppointmentCalendarAvailability_QfahoIQAX592_fkey",
+        "n|fk|public.AppointmentCalendarAvailability.AppointmentCalendarAvailability_QfahoIQAX592_fkey",
+        "e|fk|public.AppointmentCalendarAvailability.AppointmentCalendarAvailability_QfahoIQAX592_fkey",
+        "n|con|public.AppointmentCalendarAvailability.AppointmentCalendarAvailability_QfahoIQAX592_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.AppointmentCalendarAvailability",
+        "n|sch|public",
+        "n|tbl|public.AppointmentCalendar",
+        "n|sch|public",
+        "n|col|public.AppointmentCalendarAvailability.calendarId",
+        "n|col|public.AppointmentCalendar.id",
+        "e|uniqueness|public.AppointmentCalendar.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "AppointmentCalendarReminder"
+      ],
+      "writes": [
+        "s|fk|public.AppointmentCalendarReminder.AppointmentCalendarReminder_5O4INfYC3dY3_fkey",
+        "n|fk|public.AppointmentCalendarReminder.AppointmentCalendarReminder_5O4INfYC3dY3_fkey",
+        "e|fk|public.AppointmentCalendarReminder.AppointmentCalendarReminder_5O4INfYC3dY3_fkey",
+        "n|con|public.AppointmentCalendarReminder.AppointmentCalendarReminder_5O4INfYC3dY3_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.AppointmentCalendarReminder",
+        "n|sch|public",
+        "n|tbl|public.AppointmentCalendar",
+        "n|sch|public",
+        "n|col|public.AppointmentCalendarReminder.calendarId",
+        "n|col|public.AppointmentCalendar.id",
+        "e|uniqueness|public.AppointmentCalendar.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "AppointmentCalendarReminder"
+      ],
+      "writes": [
+        "s|fk|public.AppointmentCalendarReminder.AppointmentCalendarReminder_flowId_Flow_id_fkey",
+        "n|fk|public.AppointmentCalendarReminder.AppointmentCalendarReminder_flowId_Flow_id_fkey",
+        "e|fk|public.AppointmentCalendarReminder.AppointmentCalendarReminder_flowId_Flow_id_fkey",
+        "n|con|public.AppointmentCalendarReminder.AppointmentCalendarReminder_flowId_Flow_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.AppointmentCalendarReminder",
+        "n|sch|public",
+        "n|tbl|public.Flow",
+        "n|sch|public",
+        "n|col|public.AppointmentCalendarReminder.flowId",
+        "n|col|public.Flow.id",
+        "e|uniqueness|public.Flow.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "AppointmentReminderDispatch"
+      ],
+      "writes": [
+        "s|fk|public.AppointmentReminderDispatch.AppointmentReminderDispatch_workspaceId_Workspace_id_fkey",
+        "n|fk|public.AppointmentReminderDispatch.AppointmentReminderDispatch_workspaceId_Workspace_id_fkey",
+        "e|fk|public.AppointmentReminderDispatch.AppointmentReminderDispatch_workspaceId_Workspace_id_fkey",
+        "n|con|public.AppointmentReminderDispatch.AppointmentReminderDispatch_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.AppointmentReminderDispatch",
+        "n|sch|public",
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.AppointmentReminderDispatch.workspaceId",
+        "n|col|public.Workspace.id",
+        "e|uniqueness|public.Workspace.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "AppointmentReminderDispatch"
+      ],
+      "writes": [
+        "s|fk|public.AppointmentReminderDispatch.AppointmentReminderDispatch_appointmentId_Appointment_id_fkey",
+        "n|fk|public.AppointmentReminderDispatch.AppointmentReminderDispatch_appointmentId_Appointment_id_fkey",
+        "e|fk|public.AppointmentReminderDispatch.AppointmentReminderDispatch_appointmentId_Appointment_id_fkey",
+        "n|con|public.AppointmentReminderDispatch.AppointmentReminderDispatch_appointmentId_Appointment_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.AppointmentReminderDispatch",
+        "n|sch|public",
+        "n|tbl|public.Appointment",
+        "n|sch|public",
+        "n|col|public.AppointmentReminderDispatch.appointmentId",
+        "n|col|public.Appointment.id",
+        "e|uniqueness|public.Appointment.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "AppointmentReminderDispatch"
+      ],
+      "writes": [
+        "s|fk|public.AppointmentReminderDispatch.AppointmentReminderDispatch_a526jJM55OD7_fkey",
+        "n|fk|public.AppointmentReminderDispatch.AppointmentReminderDispatch_a526jJM55OD7_fkey",
+        "e|fk|public.AppointmentReminderDispatch.AppointmentReminderDispatch_a526jJM55OD7_fkey",
+        "n|con|public.AppointmentReminderDispatch.AppointmentReminderDispatch_a526jJM55OD7_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.AppointmentReminderDispatch",
+        "n|sch|public",
+        "n|tbl|public.AppointmentCalendarReminder",
+        "n|sch|public",
+        "n|col|public.AppointmentReminderDispatch.reminderConfigId",
+        "n|col|public.AppointmentCalendarReminder.id",
+        "e|uniqueness|public.AppointmentCalendarReminder.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "AppointmentReminderDispatch"
+      ],
+      "writes": [
+        "s|fk|public.AppointmentReminderDispatch.AppointmentReminderDispatch_contactInboxId_ContactInbox_id_fkey",
+        "n|fk|public.AppointmentReminderDispatch.AppointmentReminderDispatch_contactInboxId_ContactInbox_id_fkey",
+        "e|fk|public.AppointmentReminderDispatch.AppointmentReminderDispatch_contactInboxId_ContactInbox_id_fkey",
+        "n|con|public.AppointmentReminderDispatch.AppointmentReminderDispatch_contactInboxId_ContactInbox_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.AppointmentReminderDispatch",
+        "n|sch|public",
+        "n|tbl|public.ContactInbox",
+        "n|sch|public",
+        "n|col|public.AppointmentReminderDispatch.contactInboxId",
+        "n|col|public.ContactInbox.id",
+        "e|uniqueness|public.ContactInbox.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "ContactOnSmartDelay"
+      ],
+      "writes": [
+        "s|fk|public.ContactOnSmartDelay.ContactOnSmartDelay_appointmentId_Appointment_id_fkey",
+        "n|fk|public.ContactOnSmartDelay.ContactOnSmartDelay_appointmentId_Appointment_id_fkey",
+        "e|fk|public.ContactOnSmartDelay.ContactOnSmartDelay_appointmentId_Appointment_id_fkey",
+        "n|con|public.ContactOnSmartDelay.ContactOnSmartDelay_appointmentId_Appointment_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.ContactOnSmartDelay",
+        "n|sch|public",
+        "n|tbl|public.Appointment",
+        "n|sch|public",
+        "n|col|public.ContactOnSmartDelay.appointmentId",
+        "n|col|public.Appointment.id",
+        "e|uniqueness|public.Appointment.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationGoogleCalendar"
+      ],
+      "writes": [
+        "s|fk|public.IntegrationGoogleCalendar.IntegrationGoogleCalendar_workspaceId_Workspace_id_fkey",
+        "n|fk|public.IntegrationGoogleCalendar.IntegrationGoogleCalendar_workspaceId_Workspace_id_fkey",
+        "e|fk|public.IntegrationGoogleCalendar.IntegrationGoogleCalendar_workspaceId_Workspace_id_fkey",
+        "n|con|public.IntegrationGoogleCalendar.IntegrationGoogleCalendar_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationGoogleCalendar",
+        "n|sch|public",
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.IntegrationGoogleCalendar.workspaceId",
+        "n|col|public.Workspace.id",
+        "e|uniqueness|public.Workspace.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationGoogleCalendar"
+      ],
+      "writes": [
+        "s|fk|public.IntegrationGoogleCalendar.IntegrationGoogleCalendar_integrationId_Integration_id_fkey",
+        "n|fk|public.IntegrationGoogleCalendar.IntegrationGoogleCalendar_integrationId_Integration_id_fkey",
+        "e|fk|public.IntegrationGoogleCalendar.IntegrationGoogleCalendar_integrationId_Integration_id_fkey",
+        "n|con|public.IntegrationGoogleCalendar.IntegrationGoogleCalendar_integrationId_Integration_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationGoogleCalendar",
+        "n|sch|public",
+        "n|tbl|public.Integration",
+        "n|sch|public",
+        "n|col|public.IntegrationGoogleCalendar.integrationId",
+        "n|col|public.Integration.id",
+        "e|uniqueness|public.Integration.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationOutlookCalendar"
+      ],
+      "writes": [
+        "s|fk|public.IntegrationOutlookCalendar.IntegrationOutlookCalendar_workspaceId_Workspace_id_fkey",
+        "n|fk|public.IntegrationOutlookCalendar.IntegrationOutlookCalendar_workspaceId_Workspace_id_fkey",
+        "e|fk|public.IntegrationOutlookCalendar.IntegrationOutlookCalendar_workspaceId_Workspace_id_fkey",
+        "n|con|public.IntegrationOutlookCalendar.IntegrationOutlookCalendar_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationOutlookCalendar",
+        "n|sch|public",
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.IntegrationOutlookCalendar.workspaceId",
+        "n|col|public.Workspace.id",
+        "e|uniqueness|public.Workspace.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationOutlookCalendar"
+      ],
+      "writes": [
+        "s|fk|public.IntegrationOutlookCalendar.IntegrationOutlookCalendar_integrationId_Integration_id_fkey",
+        "n|fk|public.IntegrationOutlookCalendar.IntegrationOutlookCalendar_integrationId_Integration_id_fkey",
+        "e|fk|public.IntegrationOutlookCalendar.IntegrationOutlookCalendar_integrationId_Integration_id_fkey",
+        "n|con|public.IntegrationOutlookCalendar.IntegrationOutlookCalendar_integrationId_Integration_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationOutlookCalendar",
+        "n|sch|public",
+        "n|tbl|public.Integration",
+        "n|sch|public",
+        "n|col|public.IntegrationOutlookCalendar.integrationId",
+        "n|col|public.Integration.id",
+        "e|uniqueness|public.Integration.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "Appointment",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "AppointmentCalendar",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "AppointmentCalendarAvailability",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "AppointmentCalendarReminder",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "AppointmentReminderDispatch",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "IntegrationGoogleCalendar",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "IntegrationOutlookCalendar",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "appointmentExternalSyncStatus",
+        "values": [
+          "pending",
+          "synced",
+          "failed"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "appointmentLocationTypeSnapshot",
+        "values": [
+          "inPerson",
+          "phoneCall",
+          "onlineMeeting"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "appointmentStatus",
+        "values": [
+          "scheduled",
+          "cancelled"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "appointmentLocationType",
+        "values": [
+          "inPerson",
+          "phoneCall",
+          "onlineMeeting"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "appointmentScheduleWindowType",
+        "values": [
+          "rollingDays",
+          "dateRange",
+          "specificDay",
+          "anyFutureDate"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "appointmentReminderTimingUnit",
+        "values": [
+          "minutes",
+          "hours",
+          "days"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "appointmentReminderDispatchStatus",
+        "values": [
+          "pending",
+          "sent",
+          "cancelled",
+          "failed"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Appointment",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Appointment",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Appointment",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Appointment",
+        "name": "workspaceId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Appointment",
+        "name": "calendarId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Appointment",
+        "name": "contactId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Appointment",
+        "name": "conversationId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Appointment",
+        "name": "startAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Appointment",
+        "name": "endAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Appointment",
+        "name": "inviteeTimezone",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Appointment",
+        "name": "status",
+        "type": "appointmentStatus",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'scheduled'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Appointment",
+        "name": "locationType",
+        "type": "appointmentLocationTypeSnapshot",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Appointment",
+        "name": "locationDetail",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Appointment",
+        "name": "externalEventId",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Appointment",
+        "name": "externalSyncStatus",
+        "type": "appointmentExternalSyncStatus",
+        "typeSchema": "public",
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Appointment",
+        "name": "cancelledAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Appointment",
+        "name": "deletedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendar",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendar",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendar",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendar",
+        "name": "workspaceId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendar",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendar",
+        "name": "description",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendar",
+        "name": "active",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendar",
+        "name": "timezone",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendar",
+        "name": "durationMinutes",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "30",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendar",
+        "name": "bufferAfterMinutes",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendar",
+        "name": "locationType",
+        "type": "appointmentLocationType",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendar",
+        "name": "locationDetail",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendar",
+        "name": "scheduleWindowType",
+        "type": "appointmentScheduleWindowType",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'rollingDays'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendar",
+        "name": "scheduleWindowConfig",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'{}'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendar",
+        "name": "maxAppointmentsPerUser",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendar",
+        "name": "dailyLimitEnabled",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendar",
+        "name": "maxPerDay",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendar",
+        "name": "allowGroupMeeting",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendar",
+        "name": "maxPerSlot",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendar",
+        "name": "confirmationMessage",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendar",
+        "name": "confirmationFlowId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendar",
+        "name": "cancellationFlowId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendar",
+        "name": "externalConnectionId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendar",
+        "name": "publicLinkSlug",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendar",
+        "name": "deletedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendarAvailability",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendarAvailability",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendarAvailability",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendarAvailability",
+        "name": "calendarId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendarAvailability",
+        "name": "weekday",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendarAvailability",
+        "name": "startMinute",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendarAvailability",
+        "name": "endMinute",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendarReminder",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendarReminder",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendarReminder",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendarReminder",
+        "name": "calendarId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendarReminder",
+        "name": "flowId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendarReminder",
+        "name": "timingValue",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendarReminder",
+        "name": "timingUnit",
+        "type": "appointmentReminderTimingUnit",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentReminderDispatch",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentReminderDispatch",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentReminderDispatch",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentReminderDispatch",
+        "name": "workspaceId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentReminderDispatch",
+        "name": "appointmentId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentReminderDispatch",
+        "name": "reminderConfigId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentReminderDispatch",
+        "name": "contactInboxId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentReminderDispatch",
+        "name": "sendAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentReminderDispatch",
+        "name": "status",
+        "type": "appointmentReminderDispatchStatus",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'pending'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentReminderDispatch",
+        "name": "jobId",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentReminderDispatch",
+        "name": "sentAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentReminderDispatch",
+        "name": "cancelledAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentReminderDispatch",
+        "name": "failedReason",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactOnSmartDelay",
+        "name": "appointmentId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationGoogleCalendar",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationGoogleCalendar",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationGoogleCalendar",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationGoogleCalendar",
+        "name": "workspaceId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationGoogleCalendar",
+        "name": "integrationId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationGoogleCalendar",
+        "name": "auth",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationGoogleCalendar",
+        "name": "providerCalendarId",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'primary'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationGoogleCalendar",
+        "name": "email",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOutlookCalendar",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOutlookCalendar",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOutlookCalendar",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOutlookCalendar",
+        "name": "workspaceId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOutlookCalendar",
+        "name": "integrationId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOutlookCalendar",
+        "name": "auth",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOutlookCalendar",
+        "name": "providerCalendarId",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'primary'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOutlookCalendar",
+        "name": "email",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Appointment",
+        "name": "Appointment_workspaceId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Appointment",
+        "name": "Appointment_workspaceId_startAt_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "startAt",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Appointment",
+        "name": "Appointment_calendarId_status_startAt_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "calendarId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "startAt",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Appointment",
+        "name": "Appointment_contactId_calendarId_status_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "contactId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "calendarId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendar",
+        "name": "AppointmentCalendar_workspaceId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendar",
+        "name": "AppointmentCalendar_workspaceId_name_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "name",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "(\"deletedAt\" is null)",
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendar",
+        "name": "AppointmentCalendar_publicLinkSlug_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "publicLinkSlug",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendarAvailability",
+        "name": "AppointmentCalendarAvailability_calendarId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "calendarId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendarReminder",
+        "name": "AppointmentCalendarReminder_dedupe_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "calendarId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "flowId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "timingValue",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "timingUnit",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentReminderDispatch",
+        "name": "AppointmentReminderDispatch_jobId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "jobId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentReminderDispatch",
+        "name": "AppointmentReminderDispatch_status_sendAt_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "sendAt",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentReminderDispatch",
+        "name": "AppointmentReminderDispatch_appointmentId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "appointmentId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentReminderDispatch",
+        "name": "AppointmentReminderDispatch_contactInboxId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "contactInboxId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactOnSmartDelay",
+        "name": "ContactOnSmartDelay_appointmentId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "appointmentId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationGoogleCalendar",
+        "name": "IntegrationGoogleCalendar_integrationId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "integrationId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOutlookCalendar",
+        "name": "IntegrationOutlookCalendar_integrationId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "integrationId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Appointment",
+        "name": "Appointment_workspaceId_Workspace_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspaceId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Workspace",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Appointment",
+        "name": "Appointment_calendarId_AppointmentCalendar_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "calendarId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "AppointmentCalendar",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Appointment",
+        "name": "Appointment_contactId_Contact_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "contactId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Contact",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Appointment",
+        "name": "Appointment_conversationId_Conversation_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "conversationId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Conversation",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendar",
+        "name": "AppointmentCalendar_workspaceId_Workspace_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspaceId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Workspace",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendar",
+        "name": "AppointmentCalendar_confirmationFlowId_Flow_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "confirmationFlowId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Flow",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendar",
+        "name": "AppointmentCalendar_cancellationFlowId_Flow_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "cancellationFlowId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Flow",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendar",
+        "name": "AppointmentCalendar_externalConnectionId_Integration_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "externalConnectionId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Integration",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendarAvailability",
+        "name": "AppointmentCalendarAvailability_QfahoIQAX592_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "calendarId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "AppointmentCalendar",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendarReminder",
+        "name": "AppointmentCalendarReminder_5O4INfYC3dY3_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "calendarId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "AppointmentCalendar",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendarReminder",
+        "name": "AppointmentCalendarReminder_flowId_Flow_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "flowId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Flow",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentReminderDispatch",
+        "name": "AppointmentReminderDispatch_workspaceId_Workspace_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspaceId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Workspace",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentReminderDispatch",
+        "name": "AppointmentReminderDispatch_appointmentId_Appointment_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "appointmentId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Appointment",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentReminderDispatch",
+        "name": "AppointmentReminderDispatch_a526jJM55OD7_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "reminderConfigId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "AppointmentCalendarReminder",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentReminderDispatch",
+        "name": "AppointmentReminderDispatch_contactInboxId_ContactInbox_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "contactInboxId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "ContactInbox",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactOnSmartDelay",
+        "name": "ContactOnSmartDelay_appointmentId_Appointment_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "appointmentId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Appointment",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationGoogleCalendar",
+        "name": "IntegrationGoogleCalendar_workspaceId_Workspace_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspaceId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Workspace",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationGoogleCalendar",
+        "name": "IntegrationGoogleCalendar_integrationId_Integration_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "integrationId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Integration",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOutlookCalendar",
+        "name": "IntegrationOutlookCalendar_workspaceId_Workspace_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspaceId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Workspace",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOutlookCalendar",
+        "name": "IntegrationOutlookCalendar_integrationId_Integration_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "integrationId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Integration",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Appointment",
+        "name": "Appointment_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendar",
+        "name": "AppointmentCalendar_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendarAvailability",
+        "name": "AppointmentCalendarAvailability_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentCalendarReminder",
+        "name": "AppointmentCalendarReminder_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AppointmentReminderDispatch",
+        "name": "AppointmentReminderDispatch_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationGoogleCalendar",
+        "name": "IntegrationGoogleCalendar_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOutlookCalendar",
+        "name": "IntegrationOutlookCalendar_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"public\",\"importFormat\"]",
+      "set": {
+        "values": [
+          "csv",
+          "xlsx",
+          "xls",
+          "json"
+        ]
+      }
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"public\",\"importType\"]",
+      "set": {
+        "values": [
+          "contacts",
+          "coupons",
+          "products",
+          "flow"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1554 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "dda25e5b-fdcc-4bc5-9919-93c61bc97e2e",
+  "prevIds": [
+    "1ffed4d9-b68f-49d7-923d-b43c480f4ba0"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "adsConversionCapiStatus"
+      ],
+      "writes": [
+        "s|enum|public.adsConversionCapiStatus",
+        "n|enum|public.adsConversionCapiStatus",
+        "e|enum|public.adsConversionCapiStatus",
+        "n|type|public.adsConversionCapiStatus"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "adsConversionEventSource"
+      ],
+      "writes": [
+        "s|enum|public.adsConversionEventSource",
+        "n|enum|public.adsConversionEventSource",
+        "e|enum|public.adsConversionEventSource",
+        "n|type|public.adsConversionEventSource"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "adsConversionChannel"
+      ],
+      "writes": [
+        "s|enum|public.adsConversionChannel",
+        "n|enum|public.adsConversionChannel",
+        "e|enum|public.adsConversionChannel",
+        "n|type|public.adsConversionChannel"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "adsConversionEventType"
+      ],
+      "writes": [
+        "s|enum|public.adsConversionEventType",
+        "n|enum|public.adsConversionEventType",
+        "e|enum|public.adsConversionEventType",
+        "n|type|public.adsConversionEventType"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "AdsConversionEvent"
+      ],
+      "writes": [
+        "s|tbl|public.AdsConversionEvent",
+        "n|tbl|public.AdsConversionEvent",
+        "e|tbl|public.AdsConversionEvent",
+        "n|rel|public.AdsConversionEvent",
+        "n|type|public.AdsConversionEvent",
+        "n|rel|public.AdsConversionEvent_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.adsConversionEventSource",
+        "n|enum|public.adsConversionEventType",
+        "n|enum|public.adsConversionCapiStatus"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "AdsConversionRule"
+      ],
+      "writes": [
+        "s|tbl|public.AdsConversionRule",
+        "n|tbl|public.AdsConversionRule",
+        "e|tbl|public.AdsConversionRule",
+        "n|rel|public.AdsConversionRule",
+        "n|type|public.AdsConversionRule",
+        "n|rel|public.AdsConversionRule_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.adsConversionChannel",
+        "n|enum|public.adsConversionEventType"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "IntegrationWhatsapp",
+        "hasCapiScope"
+      ],
+      "writes": [
+        "s|col|public.IntegrationWhatsapp.hasCapiScope",
+        "n|col|public.IntegrationWhatsapp.hasCapiScope",
+        "e|col|public.IntegrationWhatsapp.hasCapiScope"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationWhatsapp",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "IntegrationWhatsapp",
+        "capiScopeCheckedAt"
+      ],
+      "writes": [
+        "s|col|public.IntegrationWhatsapp.capiScopeCheckedAt",
+        "n|col|public.IntegrationWhatsapp.capiScopeCheckedAt",
+        "e|col|public.IntegrationWhatsapp.capiScopeCheckedAt"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationWhatsapp",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "IntegrationWhatsapp",
+        "datasetId"
+      ],
+      "writes": [
+        "s|col|public.IntegrationWhatsapp.datasetId",
+        "n|col|public.IntegrationWhatsapp.datasetId",
+        "e|col|public.IntegrationWhatsapp.datasetId"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationWhatsapp",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "IntegrationInstagram",
+        "tokenRefreshError"
+      ],
+      "writes": [
+        "s|col|public.IntegrationInstagram.tokenRefreshError",
+        "n|col|public.IntegrationInstagram.tokenRefreshError",
+        "e|col|public.IntegrationInstagram.tokenRefreshError"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationInstagram",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "IntegrationMessenger",
+        "tokenRefreshError"
+      ],
+      "writes": [
+        "s|col|public.IntegrationMessenger.tokenRefreshError",
+        "n|col|public.IntegrationMessenger.tokenRefreshError",
+        "e|col|public.IntegrationMessenger.tokenRefreshError"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationMessenger",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "IntegrationTiktok",
+        "tokenRefreshError"
+      ],
+      "writes": [
+        "s|col|public.IntegrationTiktok.tokenRefreshError",
+        "n|col|public.IntegrationTiktok.tokenRefreshError",
+        "e|col|public.IntegrationTiktok.tokenRefreshError"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationTiktok",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "IntegrationZalo",
+        "tokenRefreshError"
+      ],
+      "writes": [
+        "s|col|public.IntegrationZalo.tokenRefreshError",
+        "n|col|public.IntegrationZalo.tokenRefreshError",
+        "e|col|public.IntegrationZalo.tokenRefreshError"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationZalo",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "AdsConversionEvent",
+        "AdsConversionEvent_workspace_integration_source_sourceEventId_key"
+      ],
+      "writes": [
+        "s|idx|public.AdsConversionEvent_workspace_integration_source_sourceEventId_key",
+        "n|idx|public.AdsConversionEvent_workspace_integration_source_sourceEventId_key",
+        "e|idx|public.AdsConversionEvent_workspace_integration_source_sourceEventId_key",
+        "n|rel|public.AdsConversionEvent_workspace_integration_source_sourceEventId_key"
+      ],
+      "reads": [
+        "n|tbl|public.AdsConversionEvent",
+        "n|sch|public",
+        "n|col|public.AdsConversionEvent.workspaceId",
+        "n|col|public.AdsConversionEvent.integrationWhatsappId",
+        "n|col|public.AdsConversionEvent.source",
+        "n|col|public.AdsConversionEvent.sourceEventId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "AdsConversionEvent",
+        "AdsConversionEvent_workspaceId_eventType_occurredAt_idx"
+      ],
+      "writes": [
+        "s|idx|public.AdsConversionEvent_workspaceId_eventType_occurredAt_idx",
+        "n|idx|public.AdsConversionEvent_workspaceId_eventType_occurredAt_idx",
+        "e|idx|public.AdsConversionEvent_workspaceId_eventType_occurredAt_idx",
+        "n|rel|public.AdsConversionEvent_workspaceId_eventType_occurredAt_idx"
+      ],
+      "reads": [
+        "n|tbl|public.AdsConversionEvent",
+        "n|sch|public",
+        "n|col|public.AdsConversionEvent.workspaceId",
+        "n|col|public.AdsConversionEvent.eventType",
+        "n|col|public.AdsConversionEvent.occurredAt"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "AdsConversionEvent",
+        "AdsConversionEvent_contactInboxId_idx"
+      ],
+      "writes": [
+        "s|idx|public.AdsConversionEvent_contactInboxId_idx",
+        "n|idx|public.AdsConversionEvent_contactInboxId_idx",
+        "e|idx|public.AdsConversionEvent_contactInboxId_idx",
+        "n|rel|public.AdsConversionEvent_contactInboxId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.AdsConversionEvent",
+        "n|sch|public",
+        "n|col|public.AdsConversionEvent.contactInboxId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "AdsConversionEvent",
+        "AdsConversionEvent_workspaceId_occurredAt_idx"
+      ],
+      "writes": [
+        "s|idx|public.AdsConversionEvent_workspaceId_occurredAt_idx",
+        "n|idx|public.AdsConversionEvent_workspaceId_occurredAt_idx",
+        "e|idx|public.AdsConversionEvent_workspaceId_occurredAt_idx",
+        "n|rel|public.AdsConversionEvent_workspaceId_occurredAt_idx"
+      ],
+      "reads": [
+        "n|tbl|public.AdsConversionEvent",
+        "n|sch|public",
+        "n|col|public.AdsConversionEvent.workspaceId",
+        "n|col|public.AdsConversionEvent.occurredAt"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "AdsConversionEvent",
+        "AdsConversionEvent_workspaceId_adId_occurredAt_idx"
+      ],
+      "writes": [
+        "s|idx|public.AdsConversionEvent_workspaceId_adId_occurredAt_idx",
+        "n|idx|public.AdsConversionEvent_workspaceId_adId_occurredAt_idx",
+        "e|idx|public.AdsConversionEvent_workspaceId_adId_occurredAt_idx",
+        "n|rel|public.AdsConversionEvent_workspaceId_adId_occurredAt_idx"
+      ],
+      "reads": [
+        "n|tbl|public.AdsConversionEvent",
+        "n|sch|public",
+        "n|col|public.AdsConversionEvent.workspaceId",
+        "n|col|public.AdsConversionEvent.adId",
+        "n|col|public.AdsConversionEvent.occurredAt"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "AdsConversionRule",
+        "AdsConversionRule_workspaceId_channel_enabled_idx"
+      ],
+      "writes": [
+        "s|idx|public.AdsConversionRule_workspaceId_channel_enabled_idx",
+        "n|idx|public.AdsConversionRule_workspaceId_channel_enabled_idx",
+        "e|idx|public.AdsConversionRule_workspaceId_channel_enabled_idx",
+        "n|rel|public.AdsConversionRule_workspaceId_channel_enabled_idx"
+      ],
+      "reads": [
+        "n|tbl|public.AdsConversionRule",
+        "n|sch|public",
+        "n|col|public.AdsConversionRule.workspaceId",
+        "n|col|public.AdsConversionRule.channel",
+        "n|col|public.AdsConversionRule.enabled"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "ContactInbox",
+        "ContactInbox_referral_ctwaClid_idx"
+      ],
+      "writes": [
+        "s|idx|public.ContactInbox_referral_ctwaClid_idx",
+        "n|idx|public.ContactInbox_referral_ctwaClid_idx",
+        "e|idx|public.ContactInbox_referral_ctwaClid_idx",
+        "n|rel|public.ContactInbox_referral_ctwaClid_idx"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "IntegrationWhatsapp",
+        "IntegrationWhatsapp_workspaceId_idx"
+      ],
+      "writes": [
+        "s|idx|public.IntegrationWhatsapp_workspaceId_idx",
+        "n|idx|public.IntegrationWhatsapp_workspaceId_idx",
+        "e|idx|public.IntegrationWhatsapp_workspaceId_idx",
+        "n|rel|public.IntegrationWhatsapp_workspaceId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationWhatsapp",
+        "n|sch|public",
+        "n|col|public.IntegrationWhatsapp.workspaceId"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "AdsConversionEvent"
+      ],
+      "writes": [
+        "s|fk|public.AdsConversionEvent.AdsConversionEvent_workspaceId_Workspace_id_fkey",
+        "n|fk|public.AdsConversionEvent.AdsConversionEvent_workspaceId_Workspace_id_fkey",
+        "e|fk|public.AdsConversionEvent.AdsConversionEvent_workspaceId_Workspace_id_fkey",
+        "n|con|public.AdsConversionEvent.AdsConversionEvent_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.AdsConversionEvent",
+        "n|sch|public",
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.AdsConversionEvent.workspaceId",
+        "n|col|public.Workspace.id",
+        "e|uniqueness|public.Workspace.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "AdsConversionEvent"
+      ],
+      "writes": [
+        "s|fk|public.AdsConversionEvent.AdsConversionEvent_IENNsXLBb1k1_fkey",
+        "n|fk|public.AdsConversionEvent.AdsConversionEvent_IENNsXLBb1k1_fkey",
+        "e|fk|public.AdsConversionEvent.AdsConversionEvent_IENNsXLBb1k1_fkey",
+        "n|con|public.AdsConversionEvent.AdsConversionEvent_IENNsXLBb1k1_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.AdsConversionEvent",
+        "n|sch|public",
+        "n|tbl|public.IntegrationWhatsapp",
+        "n|sch|public",
+        "n|col|public.AdsConversionEvent.integrationWhatsappId",
+        "n|col|public.IntegrationWhatsapp.id",
+        "e|uniqueness|public.IntegrationWhatsapp.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "AdsConversionEvent"
+      ],
+      "writes": [
+        "s|fk|public.AdsConversionEvent.AdsConversionEvent_contactInboxId_ContactInbox_id_fkey",
+        "n|fk|public.AdsConversionEvent.AdsConversionEvent_contactInboxId_ContactInbox_id_fkey",
+        "e|fk|public.AdsConversionEvent.AdsConversionEvent_contactInboxId_ContactInbox_id_fkey",
+        "n|con|public.AdsConversionEvent.AdsConversionEvent_contactInboxId_ContactInbox_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.AdsConversionEvent",
+        "n|sch|public",
+        "n|tbl|public.ContactInbox",
+        "n|sch|public",
+        "n|col|public.AdsConversionEvent.contactInboxId",
+        "n|col|public.ContactInbox.id",
+        "e|uniqueness|public.ContactInbox.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "AdsConversionRule"
+      ],
+      "writes": [
+        "s|fk|public.AdsConversionRule.AdsConversionRule_workspaceId_Workspace_id_fkey",
+        "n|fk|public.AdsConversionRule.AdsConversionRule_workspaceId_Workspace_id_fkey",
+        "e|fk|public.AdsConversionRule.AdsConversionRule_workspaceId_Workspace_id_fkey",
+        "n|con|public.AdsConversionRule.AdsConversionRule_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.AdsConversionRule",
+        "n|sch|public",
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.AdsConversionRule.workspaceId",
+        "n|col|public.Workspace.id",
+        "e|uniqueness|public.Workspace.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "AdsConversionRule"
+      ],
+      "writes": [
+        "s|fk|public.AdsConversionRule.AdsConversionRule_k99JXbMObQIn_fkey",
+        "n|fk|public.AdsConversionRule.AdsConversionRule_k99JXbMObQIn_fkey",
+        "e|fk|public.AdsConversionRule.AdsConversionRule_k99JXbMObQIn_fkey",
+        "n|con|public.AdsConversionRule.AdsConversionRule_k99JXbMObQIn_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.AdsConversionRule",
+        "n|sch|public",
+        "n|tbl|public.IntegrationWhatsapp",
+        "n|sch|public",
+        "n|col|public.AdsConversionRule.integrationWhatsappId",
+        "n|col|public.IntegrationWhatsapp.id",
+        "e|uniqueness|public.IntegrationWhatsapp.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "AdsConversionRule"
+      ],
+      "writes": [
+        "s|fk|public.AdsConversionRule.AdsConversionRule_fBmu8W26Mw5R_fkey",
+        "n|fk|public.AdsConversionRule.AdsConversionRule_fBmu8W26Mw5R_fkey",
+        "e|fk|public.AdsConversionRule.AdsConversionRule_fBmu8W26Mw5R_fkey",
+        "n|con|public.AdsConversionRule.AdsConversionRule_fBmu8W26Mw5R_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.AdsConversionRule",
+        "n|sch|public",
+        "n|tbl|public.IntegrationFacebookAds",
+        "n|sch|public",
+        "n|col|public.AdsConversionRule.integrationFacebookAdsId",
+        "n|col|public.IntegrationFacebookAds.id",
+        "e|uniqueness|public.IntegrationFacebookAds.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "AdsConversionEvent",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "AdsConversionRule",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "adsConversionCapiStatus",
+        "values": [
+          "pending",
+          "sent",
+          "failed",
+          "skipped_no_scope",
+          "skipped_region"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "adsConversionEventSource",
+        "values": [
+          "automatic",
+          "rule"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "adsConversionChannel",
+        "values": [
+          "whatsapp",
+          "facebook"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "adsConversionEventType",
+        "values": [
+          "lead",
+          "purchase"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionEvent",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionEvent",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionEvent",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionEvent",
+        "name": "workspaceId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionEvent",
+        "name": "integrationWhatsappId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionEvent",
+        "name": "wabaId",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionEvent",
+        "name": "source",
+        "type": "adsConversionEventSource",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionEvent",
+        "name": "eventType",
+        "type": "adsConversionEventType",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionEvent",
+        "name": "ctwaClid",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionEvent",
+        "name": "adId",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionEvent",
+        "name": "contactInboxId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionEvent",
+        "name": "currency",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionEvent",
+        "name": "value",
+        "type": "numeric",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionEvent",
+        "name": "occurredAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionEvent",
+        "name": "sourceEventId",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionEvent",
+        "name": "capiStatus",
+        "type": "adsConversionCapiStatus",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'pending'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionEvent",
+        "name": "capiSentAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionRule",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionRule",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionRule",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionRule",
+        "name": "workspaceId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionRule",
+        "name": "channel",
+        "type": "adsConversionChannel",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionRule",
+        "name": "integrationWhatsappId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionRule",
+        "name": "integrationFacebookAdsId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionRule",
+        "name": "adAccountId",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionRule",
+        "name": "eventType",
+        "type": "adsConversionEventType",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionRule",
+        "name": "trigger",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionRule",
+        "name": "markAs",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionRule",
+        "name": "enabled",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationWhatsapp",
+        "name": "hasCapiScope",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationWhatsapp",
+        "name": "capiScopeCheckedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationWhatsapp",
+        "name": "datasetId",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionEvent",
+        "name": "AdsConversionEvent_workspace_integration_source_sourceEventId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "integrationWhatsappId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "source",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "sourceEventId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionEvent",
+        "name": "AdsConversionEvent_workspaceId_eventType_occurredAt_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "eventType",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "occurredAt",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionEvent",
+        "name": "AdsConversionEvent_contactInboxId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "contactInboxId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionEvent",
+        "name": "AdsConversionEvent_workspaceId_occurredAt_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "occurredAt",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionEvent",
+        "name": "AdsConversionEvent_workspaceId_adId_occurredAt_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "adId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "occurredAt",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionRule",
+        "name": "AdsConversionRule_workspaceId_channel_enabled_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "channel",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "enabled",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactInbox",
+        "name": "ContactInbox_referral_ctwaClid_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "(\"referral\"->>'ctwaClid')",
+            "isExpression": true,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": "\"referral\"->>'ctwaClid' IS NOT NULL",
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationWhatsapp",
+        "name": "IntegrationWhatsapp_workspaceId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionEvent",
+        "name": "AdsConversionEvent_workspaceId_Workspace_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspaceId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Workspace",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionEvent",
+        "name": "AdsConversionEvent_IENNsXLBb1k1_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "integrationWhatsappId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "IntegrationWhatsapp",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionEvent",
+        "name": "AdsConversionEvent_contactInboxId_ContactInbox_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "contactInboxId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "ContactInbox",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionRule",
+        "name": "AdsConversionRule_workspaceId_Workspace_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspaceId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Workspace",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionRule",
+        "name": "AdsConversionRule_k99JXbMObQIn_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "integrationWhatsappId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "IntegrationWhatsapp",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionRule",
+        "name": "AdsConversionRule_fBmu8W26Mw5R_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "integrationFacebookAdsId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "IntegrationFacebookAds",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionEvent",
+        "name": "AdsConversionEvent_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AdsConversionRule",
+        "name": "AdsConversionRule_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationInstagram\",\"tokenRefreshError\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationMessenger\",\"tokenRefreshError\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationTiktok\",\"tokenRefreshError\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationZalo\",\"tokenRefreshError\"]"
+    }
+  ]
+}

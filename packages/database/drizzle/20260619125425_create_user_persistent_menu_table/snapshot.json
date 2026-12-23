@@ -1,0 +1,558 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "38e4ca0b-16d8-452b-864f-49a9ba00eda0",
+  "prevIds": [
+    "7d6beb75-5765-49bb-814d-8f2e30c80c05"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "UserPersistentMenu"
+      ],
+      "writes": [
+        "s|tbl|public.UserPersistentMenu",
+        "n|tbl|public.UserPersistentMenu",
+        "e|tbl|public.UserPersistentMenu",
+        "n|rel|public.UserPersistentMenu",
+        "n|type|public.UserPersistentMenu",
+        "n|rel|public.UserPersistentMenu_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Account"
+      ],
+      "writes": [
+        "s|fk|public.Account.Account_tenantId_Tenant_id_fkey",
+        "n|fk|public.Account.Account_tenantId_Tenant_id_fkey",
+        "e|fk|public.Account.Account_tenantId_Tenant_id_fkey",
+        "n|con|public.Account.Account_tenantId_Tenant_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.Account",
+        "n|sch|public",
+        "e|col|public.Account.tenantId"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationActiveCampaign"
+      ],
+      "writes": [
+        "s|tbl|public.IntegrationActiveCampaign",
+        "n|tbl|public.IntegrationActiveCampaign",
+        "e|tbl|public.IntegrationActiveCampaign",
+        "n|rel|public.IntegrationActiveCampaign",
+        "n|type|public.IntegrationActiveCampaign"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationGetResponse"
+      ],
+      "writes": [
+        "s|tbl|public.IntegrationGetResponse",
+        "n|tbl|public.IntegrationGetResponse",
+        "e|tbl|public.IntegrationGetResponse",
+        "n|rel|public.IntegrationGetResponse",
+        "n|type|public.IntegrationGetResponse"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "TenantQuotaUsage"
+      ],
+      "writes": [
+        "s|tbl|public.TenantQuotaUsage",
+        "n|tbl|public.TenantQuotaUsage",
+        "e|tbl|public.TenantQuotaUsage",
+        "n|rel|public.TenantQuotaUsage",
+        "n|type|public.TenantQuotaUsage"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Account",
+        "Account_providerId_accountId_tenantId_idx"
+      ],
+      "writes": [
+        "s|idx|public.Account_providerId_accountId_tenantId_idx",
+        "n|idx|public.Account_providerId_accountId_tenantId_idx",
+        "e|idx|public.Account_providerId_accountId_tenantId_idx",
+        "n|rel|public.Account_providerId_accountId_tenantId_idx"
+      ],
+      "reads": [
+        "e|tbl|public.Account",
+        "n|sch|public",
+        "e|col|public.Account.providerId",
+        "e|col|public.Account.accountId",
+        "e|col|public.Account.tenantId"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Account",
+        "tenantId"
+      ],
+      "writes": [
+        "s|col|public.Account.tenantId",
+        "n|col|public.Account.tenantId",
+        "e|col|public.Account.tenantId"
+      ],
+      "reads": [
+        "n|tbl|public.Account",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "UserQuota",
+        "planName"
+      ],
+      "writes": [
+        "s|col|public.UserQuota.planName",
+        "n|col|public.UserQuota.planName",
+        "e|col|public.UserQuota.planName"
+      ],
+      "reads": [
+        "n|tbl|public.UserQuota",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "UserQuota",
+        "planStatus"
+      ],
+      "writes": [
+        "s|col|public.UserQuota.planStatus",
+        "n|col|public.UserQuota.planStatus",
+        "e|col|public.UserQuota.planStatus"
+      ],
+      "reads": [
+        "n|tbl|public.UserQuota",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "UserPersistentMenu",
+        "UserPersistentMenu_workspaceId_idx"
+      ],
+      "writes": [
+        "s|idx|public.UserPersistentMenu_workspaceId_idx",
+        "n|idx|public.UserPersistentMenu_workspaceId_idx",
+        "e|idx|public.UserPersistentMenu_workspaceId_idx",
+        "n|rel|public.UserPersistentMenu_workspaceId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.UserPersistentMenu",
+        "n|sch|public",
+        "n|col|public.UserPersistentMenu.workspaceId"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "UserPersistentMenu"
+      ],
+      "writes": [
+        "s|fk|public.UserPersistentMenu.UserPersistentMenu_workspaceId_Workspace_id_fkey",
+        "n|fk|public.UserPersistentMenu.UserPersistentMenu_workspaceId_Workspace_id_fkey",
+        "e|fk|public.UserPersistentMenu.UserPersistentMenu_workspaceId_Workspace_id_fkey",
+        "n|con|public.UserPersistentMenu.UserPersistentMenu_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.UserPersistentMenu",
+        "n|sch|public",
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.UserPersistentMenu.workspaceId",
+        "n|col|public.Workspace.id",
+        "e|uniqueness|public.Workspace.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "UserPersistentMenu",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserPersistentMenu",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserPersistentMenu",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserPersistentMenu",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserPersistentMenu",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserPersistentMenu",
+        "name": "menus",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserPersistentMenu",
+        "name": "workspaceId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserPersistentMenu",
+        "name": "UserPersistentMenu_workspaceId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserPersistentMenu",
+        "name": "UserPersistentMenu_workspaceId_Workspace_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspaceId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Workspace",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserPersistentMenu",
+        "name": "UserPersistentMenu_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"IntegrationActiveCampaign\"]"
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"IntegrationGetResponse\"]"
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"TenantQuotaUsage\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationActiveCampaign\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationActiveCampaign\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationActiveCampaign\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationActiveCampaign\",\"workspaceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationActiveCampaign\",\"integrationId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationActiveCampaign\",\"auth\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationGetResponse\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationGetResponse\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationGetResponse\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationGetResponse\",\"workspaceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationGetResponse\",\"integrationId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationGetResponse\",\"auth\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Account\",\"tenantId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"UserQuota\",\"planName\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"UserQuota\",\"planStatus\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TenantQuotaUsage\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TenantQuotaUsage\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TenantQuotaUsage\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TenantQuotaUsage\",\"tenantId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TenantQuotaUsage\",\"contactsUsed\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TenantQuotaUsage\",\"workspacesUsed\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TenantQuotaUsage\",\"channelsUsed\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TenantQuotaUsage\",\"teamMembersUsed\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TenantQuotaUsage\",\"macUsed\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TenantQuotaUsage\",\"syncedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"IntegrationActiveCampaign_integrationId_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"IntegrationActiveCampaign_workspaceId_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"IntegrationGetResponse_integrationId_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"IntegrationGetResponse_workspaceId_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"Account_providerId_accountId_tenantId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"IntegrationActiveCampaign\",\"IntegrationActiveCampaign_workspaceId_Workspace_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"IntegrationActiveCampaign\",\"IntegrationActiveCampaign_integrationId_Integration_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"IntegrationGetResponse\",\"IntegrationGetResponse_workspaceId_Workspace_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"IntegrationGetResponse\",\"IntegrationGetResponse_integrationId_Integration_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"Account\",\"Account_tenantId_Tenant_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"TenantQuotaUsage\",\"TenantQuotaUsage_tenantId_Tenant_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"IntegrationActiveCampaign\",\"IntegrationActiveCampaign_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"IntegrationGetResponse\",\"IntegrationGetResponse_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"TenantQuotaUsage\",\"TenantQuotaUsage_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "uniques\u0000[\"public\",\"TenantQuotaUsage\",\"TenantQuotaUsage_tenantId_key\"]"
+    }
+  ]
+}

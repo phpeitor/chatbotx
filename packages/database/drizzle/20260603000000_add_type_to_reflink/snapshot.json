@@ -1,0 +1,191 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "f6082132-84ad-4180-a454-d4593da9b0b1",
+  "prevIds": [
+    "e816f408-d2af-4e69-a9fa-f0cec92dd2f3"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "MessengerMessageTemplate"
+      ],
+      "writes": [
+        "s|tbl|public.MessengerMessageTemplate",
+        "n|tbl|public.MessengerMessageTemplate",
+        "e|tbl|public.MessengerMessageTemplate",
+        "n|rel|public.MessengerMessageTemplate",
+        "n|type|public.MessengerMessageTemplate"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Reflink",
+        "qrStyles"
+      ],
+      "writes": [
+        "s|col|public.Reflink.qrStyles",
+        "n|col|public.Reflink.qrStyles",
+        "e|col|public.Reflink.qrStyles"
+      ],
+      "reads": [
+        "n|tbl|public.Reflink",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Tag",
+        "deletedAt"
+      ],
+      "writes": [
+        "s|col|public.Tag.deletedAt",
+        "n|col|public.Tag.deletedAt",
+        "e|col|public.Tag.deletedAt"
+      ],
+      "reads": [
+        "n|tbl|public.Tag",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "recreate_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Tag",
+        "Tag_workspaceId_name_key"
+      ],
+      "writes": [
+        "s|idx|public.Tag_workspaceId_name_key",
+        "n|idx|public.Tag_workspaceId_name_key",
+        "e|idx|public.Tag_workspaceId_name_key",
+        "n|rel|public.Tag_workspaceId_name_key"
+      ],
+      "reads": [
+        "n|tbl|public.Tag",
+        "n|sch|public",
+        "n|col|public.Tag.workspaceId",
+        "n|col|public.Tag.name"
+      ],
+      "sharedWrites": [
+        "e|uniqueness|public.Tag.name.workspaceId"
+      ],
+      "sqlHash": "d635622e519250c7"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Reflink",
+        "name": "qrStyles",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Tag",
+        "name": "deletedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"MessengerMessageTemplate\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessengerMessageTemplate\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessengerMessageTemplate\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessengerMessageTemplate\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessengerMessageTemplate\",\"name\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessengerMessageTemplate\",\"integrationMessengerId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessengerMessageTemplate\",\"sourceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessengerMessageTemplate\",\"language\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessengerMessageTemplate\",\"category\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessengerMessageTemplate\",\"status\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessengerMessageTemplate\",\"parameterFormat\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessengerMessageTemplate\",\"components\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"MessengerMessageTemplate_integrationMessengerId_sourceId_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"MessengerMessageTemplate\",\"MessengerMessageTemplate_x0Vv1d8cvLYN_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"MessengerMessageTemplate\",\"MessengerMessageTemplate_pkey\"]"
+    },
+    {
+      "op": "alter",
+      "key": "indexes\u0000[\"public\",\"Tag_workspaceId_name_key\"]",
+      "set": {
+        "where": "\"deletedAt\" IS NULL"
+      }
+    }
+  ]
+}

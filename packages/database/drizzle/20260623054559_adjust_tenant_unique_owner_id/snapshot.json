@@ -1,0 +1,731 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "13ba6137-27ed-4c91-9966-e6f3ad34d64d",
+  "prevIds": [
+    "64f2a0f5-1a52-42ea-81fb-9836996b3302"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "TenantQuotaUsage"
+      ],
+      "writes": [
+        "s|tbl|public.TenantQuotaUsage",
+        "n|tbl|public.TenantQuotaUsage",
+        "e|tbl|public.TenantQuotaUsage",
+        "n|rel|public.TenantQuotaUsage",
+        "n|type|public.TenantQuotaUsage",
+        "n|rel|public.TenantQuotaUsage_pkey",
+        "n|rel|public.TenantQuotaUsage_tenantId_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Conversation",
+        "Conversation_contactId_sourceId_key"
+      ],
+      "writes": [
+        "s|idx|public.Conversation_contactId_sourceId_key",
+        "n|idx|public.Conversation_contactId_sourceId_key",
+        "e|idx|public.Conversation_contactId_sourceId_key",
+        "n|rel|public.Conversation_contactId_sourceId_key"
+      ],
+      "reads": [
+        "e|tbl|public.Conversation",
+        "n|sch|public",
+        "e|col|public.Conversation.contactId",
+        "e|col|public.Conversation.sourceId"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Conversation",
+        "Conversation_contactId_dm_key"
+      ],
+      "writes": [
+        "s|idx|public.Conversation_contactId_dm_key",
+        "n|idx|public.Conversation_contactId_dm_key",
+        "e|idx|public.Conversation_contactId_dm_key",
+        "n|rel|public.Conversation_contactId_dm_key"
+      ],
+      "reads": [
+        "e|tbl|public.Conversation",
+        "n|sch|public",
+        "e|col|public.Conversation.contactId"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Tenant",
+        "Tenant_slug_key"
+      ],
+      "writes": [
+        "s|idx|public.Tenant_slug_key",
+        "n|idx|public.Tenant_slug_key",
+        "e|idx|public.Tenant_slug_key",
+        "n|rel|public.Tenant_slug_key"
+      ],
+      "reads": [
+        "e|tbl|public.Tenant",
+        "n|sch|public",
+        "e|col|public.Tenant.slug"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Message",
+        "Message_conversationId_type_idx"
+      ],
+      "writes": [
+        "s|idx|public.Message_conversationId_type_idx",
+        "n|idx|public.Message_conversationId_type_idx",
+        "e|idx|public.Message_conversationId_type_idx",
+        "n|rel|public.Message_conversationId_type_idx"
+      ],
+      "reads": [
+        "e|tbl|public.Message",
+        "n|sch|public",
+        "e|col|public.Message.workspaceId",
+        "e|col|public.Message.conversationId",
+        "e|col|public.Message.type",
+        "e|col|public.Message.createdAt"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Message",
+        "Message_parentId_idx"
+      ],
+      "writes": [
+        "s|idx|public.Message_parentId_idx",
+        "n|idx|public.Message_parentId_idx",
+        "e|idx|public.Message_parentId_idx",
+        "n|rel|public.Message_parentId_idx"
+      ],
+      "reads": [
+        "e|tbl|public.Message",
+        "n|sch|public",
+        "e|col|public.Message.workspaceId",
+        "e|col|public.Message.parentId",
+        "e|col|public.Message.type",
+        "e|col|public.Message.createdAt"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactInbox",
+        "sourceConversationId"
+      ],
+      "writes": [
+        "s|col|public.ContactInbox.sourceConversationId",
+        "n|col|public.ContactInbox.sourceConversationId",
+        "e|col|public.ContactInbox.sourceConversationId"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "UserQuota",
+        "planName"
+      ],
+      "writes": [
+        "s|col|public.UserQuota.planName",
+        "n|col|public.UserQuota.planName",
+        "e|col|public.UserQuota.planName"
+      ],
+      "reads": [
+        "n|tbl|public.UserQuota",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "UserQuota",
+        "planStatus"
+      ],
+      "writes": [
+        "s|col|public.UserQuota.planStatus",
+        "n|col|public.UserQuota.planStatus",
+        "e|col|public.UserQuota.planStatus"
+      ],
+      "reads": [
+        "n|tbl|public.UserQuota",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Tenant",
+        "slug"
+      ],
+      "writes": [
+        "s|col|public.Tenant.slug",
+        "n|col|public.Tenant.slug",
+        "e|col|public.Tenant.slug"
+      ],
+      "reads": [
+        "n|tbl|public.Tenant",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Conversation",
+        "sourceId"
+      ],
+      "writes": [
+        "s|col|public.Conversation.sourceId",
+        "n|col|public.Conversation.sourceId",
+        "e|col|public.Conversation.sourceId"
+      ],
+      "reads": [
+        "n|tbl|public.Conversation",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Message",
+        "deletedAt"
+      ],
+      "writes": [
+        "s|col|public.Message.deletedAt",
+        "n|col|public.Message.deletedAt",
+        "e|col|public.Message.deletedAt"
+      ],
+      "reads": [
+        "n|tbl|public.Message",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Message",
+        "type"
+      ],
+      "writes": [
+        "s|col|public.Message.type",
+        "n|col|public.Message.type",
+        "e|col|public.Message.type"
+      ],
+      "reads": [
+        "n|tbl|public.Message",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Message",
+        "parentId"
+      ],
+      "writes": [
+        "s|col|public.Message.parentId",
+        "n|col|public.Message.parentId",
+        "e|col|public.Message.parentId"
+      ],
+      "reads": [
+        "n|tbl|public.Message",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Message",
+        "attributes"
+      ],
+      "writes": [
+        "s|col|public.Message.attributes",
+        "n|col|public.Message.attributes",
+        "e|col|public.Message.attributes"
+      ],
+      "reads": [
+        "n|tbl|public.Message",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "recreate_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Tenant",
+        "Tenant_ownerId_key"
+      ],
+      "writes": [
+        "s|idx|public.Tenant_ownerId_key",
+        "n|idx|public.Tenant_ownerId_key",
+        "e|idx|public.Tenant_ownerId_key",
+        "n|rel|public.Tenant_ownerId_key"
+      ],
+      "reads": [
+        "n|tbl|public.Tenant",
+        "n|sch|public",
+        "n|col|public.Tenant.ownerId"
+      ],
+      "sharedWrites": [],
+      "sqlHash": "4240e5a21dbd4881"
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Conversation",
+        "Conversation_contactId_key"
+      ],
+      "writes": [
+        "s|idx|public.Conversation_contactId_key",
+        "n|idx|public.Conversation_contactId_key",
+        "e|idx|public.Conversation_contactId_key",
+        "n|rel|public.Conversation_contactId_key"
+      ],
+      "reads": [
+        "n|tbl|public.Conversation",
+        "n|sch|public",
+        "n|col|public.Conversation.contactId"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "TenantQuotaUsage"
+      ],
+      "writes": [
+        "s|fk|public.TenantQuotaUsage.TenantQuotaUsage_tenantId_Tenant_id_fkey",
+        "n|fk|public.TenantQuotaUsage.TenantQuotaUsage_tenantId_Tenant_id_fkey",
+        "e|fk|public.TenantQuotaUsage.TenantQuotaUsage_tenantId_Tenant_id_fkey",
+        "n|con|public.TenantQuotaUsage.TenantQuotaUsage_tenantId_Tenant_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.TenantQuotaUsage",
+        "n|sch|public",
+        "n|tbl|public.Tenant",
+        "n|sch|public",
+        "n|col|public.TenantQuotaUsage.tenantId",
+        "n|col|public.Tenant.id",
+        "e|uniqueness|public.Tenant.id"
+      ]
+    },
+    {
+      "statementType": "drop_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "messageKind"
+      ],
+      "writes": [
+        "s|enum|public.messageKind",
+        "n|enum|public.messageKind",
+        "e|enum|public.messageKind",
+        "n|type|public.messageKind"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "TenantQuotaUsage",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactInbox",
+        "name": "sourceConversationId",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "TenantQuotaUsage",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "TenantQuotaUsage",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "TenantQuotaUsage",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "TenantQuotaUsage",
+        "name": "tenantId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "TenantQuotaUsage",
+        "name": "contactsUsed",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "TenantQuotaUsage",
+        "name": "workspacesUsed",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "TenantQuotaUsage",
+        "name": "channelsUsed",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "TenantQuotaUsage",
+        "name": "teamMembersUsed",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "TenantQuotaUsage",
+        "name": "macUsed",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "TenantQuotaUsage",
+        "name": "syncedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserQuota",
+        "name": "planName",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserQuota",
+        "name": "planStatus",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Conversation",
+        "name": "Conversation_contactId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "contactId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "TenantQuotaUsage",
+        "name": "TenantQuotaUsage_tenantId_Tenant_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "tenantId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Tenant",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "TenantQuotaUsage",
+        "name": "TenantQuotaUsage_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "TenantQuotaUsage",
+        "name": "TenantQuotaUsage_tenantId_key",
+        "nameExplicit": false,
+        "columns": [
+          "tenantId"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "enums\u0000[\"public\",\"messageKind\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Tenant\",\"slug\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Conversation\",\"sourceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Message\",\"deletedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Message\",\"type\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Message\",\"parentId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Message\",\"attributes\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"Tenant_slug_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"Conversation_contactId_sourceId_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"Conversation_contactId_dm_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"Message_conversationId_type_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"Message_parentId_idx\"]"
+    },
+    {
+      "op": "alter",
+      "key": "indexes\u0000[\"public\",\"Tenant_ownerId_key\"]",
+      "set": {
+        "where": null
+      }
+    }
+  ]
+}

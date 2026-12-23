@@ -1,0 +1,168 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "6abe32e9-1824-4f88-8d4b-d02d695ed7b9",
+  "prevIds": [
+    "8d352f7b-93ae-4fcd-89cf-f174d4ad8bd5"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "whatsappRegistrationStatus"
+      ],
+      "writes": [
+        "s|enum|public.whatsappRegistrationStatus",
+        "n|enum|public.whatsappRegistrationStatus",
+        "e|enum|public.whatsappRegistrationStatus",
+        "n|type|public.whatsappRegistrationStatus"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "broadcastStatus"
+      ],
+      "writes": [
+        "s|enum|public.broadcastStatus"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "IntegrationWhatsapp",
+        "registrationStatus"
+      ],
+      "writes": [
+        "s|col|public.IntegrationWhatsapp.registrationStatus",
+        "n|col|public.IntegrationWhatsapp.registrationStatus",
+        "e|col|public.IntegrationWhatsapp.registrationStatus"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationWhatsapp",
+        "n|sch|public",
+        "n|enum|public.whatsappRegistrationStatus"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "IntegrationWhatsapp",
+        "registrationError"
+      ],
+      "writes": [
+        "s|col|public.IntegrationWhatsapp.registrationError",
+        "n|col|public.IntegrationWhatsapp.registrationError",
+        "e|col|public.IntegrationWhatsapp.registrationError"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationWhatsapp",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_check",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationWhatsapp"
+      ],
+      "writes": [
+        "s|ck|public.IntegrationWhatsapp.IntegrationWhatsapp_registrationStatus_error_consistent",
+        "n|ck|public.IntegrationWhatsapp.IntegrationWhatsapp_registrationStatus_error_consistent",
+        "e|ck|public.IntegrationWhatsapp.IntegrationWhatsapp_registrationStatus_error_consistent",
+        "n|con|public.IntegrationWhatsapp.IntegrationWhatsapp_registrationStatus_error_consistent"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationWhatsapp",
+        "n|sch|public",
+        "n|col|public.IntegrationWhatsapp.registrationStatus",
+        "n|col|public.IntegrationWhatsapp.registrationError"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "whatsappRegistrationStatus",
+        "values": [
+          "pending_verification",
+          "registered",
+          "failed"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationWhatsapp",
+        "name": "registrationStatus",
+        "type": "whatsappRegistrationStatus",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'pending_verification'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationWhatsapp",
+        "name": "registrationError",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationWhatsapp",
+        "name": "IntegrationWhatsapp_registrationStatus_error_consistent",
+        "value": "(\"registrationStatus\" <> 'failed' OR \"registrationError\" IS NOT NULL)\n      AND (\"registrationStatus\" <> 'registered' OR \"registrationError\" IS NULL)",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"public\",\"broadcastStatus\"]",
+      "set": {
+        "values": [
+          "scheduled",
+          "sent",
+          "sending",
+          "cancelled"
+        ]
+      }
+    }
+  ]
+}

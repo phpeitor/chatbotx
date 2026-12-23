@@ -1,0 +1,608 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "fba0f4c5-4e09-40f8-9296-7076c320dcdc",
+  "prevIds": [
+    "2e3c8e1f-e1d1-4ceb-819c-2e3da335453c"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationMailerLite"
+      ],
+      "writes": [
+        "s|tbl|public.IntegrationMailerLite",
+        "n|tbl|public.IntegrationMailerLite",
+        "e|tbl|public.IntegrationMailerLite",
+        "n|rel|public.IntegrationMailerLite",
+        "n|type|public.IntegrationMailerLite",
+        "n|rel|public.IntegrationMailerLite_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationDrip"
+      ],
+      "writes": [
+        "s|tbl|public.IntegrationDrip",
+        "n|tbl|public.IntegrationDrip",
+        "e|tbl|public.IntegrationDrip",
+        "n|rel|public.IntegrationDrip",
+        "n|type|public.IntegrationDrip"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationSendGrid"
+      ],
+      "writes": [
+        "s|tbl|public.IntegrationSendGrid",
+        "n|tbl|public.IntegrationSendGrid",
+        "e|tbl|public.IntegrationSendGrid",
+        "n|rel|public.IntegrationSendGrid",
+        "n|type|public.IntegrationSendGrid"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactOnBroadcast",
+        "delivered"
+      ],
+      "writes": [
+        "s|col|public.ContactOnBroadcast.delivered",
+        "n|col|public.ContactOnBroadcast.delivered",
+        "e|col|public.ContactOnBroadcast.delivered"
+      ],
+      "reads": [
+        "n|tbl|public.ContactOnBroadcast",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactOnBroadcast",
+        "seen"
+      ],
+      "writes": [
+        "s|col|public.ContactOnBroadcast.seen",
+        "n|col|public.ContactOnBroadcast.seen",
+        "e|col|public.ContactOnBroadcast.seen"
+      ],
+      "reads": [
+        "n|tbl|public.ContactOnBroadcast",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactOnBroadcast",
+        "clicked"
+      ],
+      "writes": [
+        "s|col|public.ContactOnBroadcast.clicked",
+        "n|col|public.ContactOnBroadcast.clicked",
+        "e|col|public.ContactOnBroadcast.clicked"
+      ],
+      "reads": [
+        "n|tbl|public.ContactOnBroadcast",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactOnBroadcast",
+        "failed"
+      ],
+      "writes": [
+        "s|col|public.ContactOnBroadcast.failed",
+        "n|col|public.ContactOnBroadcast.failed",
+        "e|col|public.ContactOnBroadcast.failed"
+      ],
+      "reads": [
+        "n|tbl|public.ContactOnBroadcast",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactOnSequence",
+        "errorCount"
+      ],
+      "writes": [
+        "s|col|public.ContactOnSequence.errorCount",
+        "n|col|public.ContactOnSequence.errorCount",
+        "e|col|public.ContactOnSequence.errorCount"
+      ],
+      "reads": [
+        "n|tbl|public.ContactOnSequence",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Sequence",
+        "openRate"
+      ],
+      "writes": [
+        "s|col|public.Sequence.openRate",
+        "n|col|public.Sequence.openRate",
+        "e|col|public.Sequence.openRate"
+      ],
+      "reads": [
+        "n|tbl|public.Sequence",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Sequence",
+        "ctr"
+      ],
+      "writes": [
+        "s|col|public.Sequence.ctr",
+        "n|col|public.Sequence.ctr",
+        "e|col|public.Sequence.ctr"
+      ],
+      "reads": [
+        "n|tbl|public.Sequence",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "IntegrationMailerLite",
+        "IntegrationMailerLite_integrationId_key"
+      ],
+      "writes": [
+        "s|idx|public.IntegrationMailerLite_integrationId_key",
+        "n|idx|public.IntegrationMailerLite_integrationId_key",
+        "e|idx|public.IntegrationMailerLite_integrationId_key",
+        "n|rel|public.IntegrationMailerLite_integrationId_key"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationMailerLite",
+        "n|sch|public",
+        "n|col|public.IntegrationMailerLite.integrationId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "IntegrationMailerLite",
+        "IntegrationMailerLite_workspaceId_key"
+      ],
+      "writes": [
+        "s|idx|public.IntegrationMailerLite_workspaceId_key",
+        "n|idx|public.IntegrationMailerLite_workspaceId_key",
+        "e|idx|public.IntegrationMailerLite_workspaceId_key",
+        "n|rel|public.IntegrationMailerLite_workspaceId_key"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationMailerLite",
+        "n|sch|public",
+        "n|col|public.IntegrationMailerLite.workspaceId"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationMailerLite"
+      ],
+      "writes": [
+        "s|fk|public.IntegrationMailerLite.IntegrationMailerLite_workspaceId_Workspace_id_fkey",
+        "n|fk|public.IntegrationMailerLite.IntegrationMailerLite_workspaceId_Workspace_id_fkey",
+        "e|fk|public.IntegrationMailerLite.IntegrationMailerLite_workspaceId_Workspace_id_fkey",
+        "n|con|public.IntegrationMailerLite.IntegrationMailerLite_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationMailerLite",
+        "n|sch|public",
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.IntegrationMailerLite.workspaceId",
+        "n|col|public.Workspace.id",
+        "e|uniqueness|public.Workspace.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationMailerLite"
+      ],
+      "writes": [
+        "s|fk|public.IntegrationMailerLite.IntegrationMailerLite_integrationId_Integration_id_fkey",
+        "n|fk|public.IntegrationMailerLite.IntegrationMailerLite_integrationId_Integration_id_fkey",
+        "e|fk|public.IntegrationMailerLite.IntegrationMailerLite_integrationId_Integration_id_fkey",
+        "n|con|public.IntegrationMailerLite.IntegrationMailerLite_integrationId_Integration_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationMailerLite",
+        "n|sch|public",
+        "n|tbl|public.Integration",
+        "n|sch|public",
+        "n|col|public.IntegrationMailerLite.integrationId",
+        "n|col|public.Integration.id",
+        "e|uniqueness|public.Integration.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "IntegrationMailerLite",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMailerLite",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMailerLite",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMailerLite",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMailerLite",
+        "name": "workspaceId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMailerLite",
+        "name": "integrationId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMailerLite",
+        "name": "auth",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMailerLite",
+        "name": "IntegrationMailerLite_integrationId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "integrationId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMailerLite",
+        "name": "IntegrationMailerLite_workspaceId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMailerLite",
+        "name": "IntegrationMailerLite_workspaceId_Workspace_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspaceId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Workspace",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMailerLite",
+        "name": "IntegrationMailerLite_integrationId_Integration_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "integrationId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Integration",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMailerLite",
+        "name": "IntegrationMailerLite_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"IntegrationDrip\"]"
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"IntegrationSendGrid\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactOnBroadcast\",\"delivered\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactOnBroadcast\",\"seen\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactOnBroadcast\",\"clicked\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactOnBroadcast\",\"failed\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactOnSequence\",\"errorCount\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationDrip\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationDrip\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationDrip\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationDrip\",\"workspaceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationDrip\",\"integrationId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationDrip\",\"auth\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationSendGrid\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationSendGrid\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationSendGrid\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationSendGrid\",\"workspaceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationSendGrid\",\"integrationId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationSendGrid\",\"auth\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Sequence\",\"openRate\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Sequence\",\"ctr\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"IntegrationDrip_integrationId_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"IntegrationDrip_workspaceId_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"IntegrationSendGrid_integrationId_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"IntegrationSendGrid_workspaceId_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"IntegrationDrip\",\"IntegrationDrip_workspaceId_Workspace_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"IntegrationDrip\",\"IntegrationDrip_integrationId_Integration_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"IntegrationSendGrid\",\"IntegrationSendGrid_workspaceId_Workspace_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"IntegrationSendGrid\",\"IntegrationSendGrid_integrationId_Integration_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"IntegrationDrip\",\"IntegrationDrip_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"IntegrationSendGrid\",\"IntegrationSendGrid_pkey\"]"
+    }
+  ]
+}

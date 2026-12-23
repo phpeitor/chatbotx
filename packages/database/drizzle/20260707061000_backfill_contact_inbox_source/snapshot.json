@@ -1,0 +1,131 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "8960c8a4-bab8-49e2-a644-fcb55812958f",
+  "prevIds": [
+    "997f6145-2000-4428-9385-b3963f236282"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationFacebookAds"
+      ],
+      "writes": [
+        "s|tbl|public.IntegrationFacebookAds",
+        "n|tbl|public.IntegrationFacebookAds",
+        "e|tbl|public.IntegrationFacebookAds",
+        "n|rel|public.IntegrationFacebookAds",
+        "n|type|public.IntegrationFacebookAds"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "AIAgent",
+        "isRichResponse"
+      ],
+      "writes": [
+        "s|col|public.AIAgent.isRichResponse",
+        "n|col|public.AIAgent.isRichResponse",
+        "e|col|public.AIAgent.isRichResponse"
+      ],
+      "reads": [
+        "n|tbl|public.AIAgent",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactInbox",
+        "personaId"
+      ],
+      "writes": [
+        "s|col|public.ContactInbox.personaId",
+        "n|col|public.ContactInbox.personaId",
+        "e|col|public.ContactInbox.personaId"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"IntegrationFacebookAds\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"AIAgent\",\"isRichResponse\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactInbox\",\"personaId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationFacebookAds\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationFacebookAds\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationFacebookAds\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationFacebookAds\",\"workspaceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationFacebookAds\",\"integrationId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationFacebookAds\",\"auth\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationFacebookAds\",\"tokenExpiresAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationFacebookAds\",\"status\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"IntegrationFacebookAds_integrationId_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"IntegrationFacebookAds_workspaceId_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"IntegrationFacebookAds\",\"IntegrationFacebookAds_workspaceId_Workspace_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"IntegrationFacebookAds\",\"IntegrationFacebookAds_integrationId_Integration_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"IntegrationFacebookAds\",\"IntegrationFacebookAds_pkey\"]"
+    }
+  ]
+}

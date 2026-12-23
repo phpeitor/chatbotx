@@ -1,0 +1,149 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "cf9e3f5e-62c4-4d0c-accc-360cfec6a3bb",
+  "prevIds": [
+    "9d810992-498d-4c59-bb8c-72debb5cbedc"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "IntegrationMetaCatalog",
+        "deletedAt"
+      ],
+      "writes": [
+        "s|col|public.IntegrationMetaCatalog.deletedAt",
+        "n|col|public.IntegrationMetaCatalog.deletedAt",
+        "e|col|public.IntegrationMetaCatalog.deletedAt"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationMetaCatalog",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "MetaCatalogSyncRun",
+        "submissionLeaseId"
+      ],
+      "writes": [
+        "s|col|public.MetaCatalogSyncRun.submissionLeaseId",
+        "n|col|public.MetaCatalogSyncRun.submissionLeaseId",
+        "e|col|public.MetaCatalogSyncRun.submissionLeaseId"
+      ],
+      "reads": [
+        "n|tbl|public.MetaCatalogSyncRun",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "IntegrationMetaCatalog",
+        "encryptedAuth"
+      ],
+      "writes": [
+        "s|colprop|public.IntegrationMetaCatalog.encryptedAuth.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationMetaCatalog",
+        "n|sch|public",
+        "n|col|public.IntegrationMetaCatalog.encryptedAuth"
+      ],
+      "sqlHash": "6678c42da4f12a15"
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "IntegrationMetaCatalog",
+        "IntegrationMetaCatalog_deletedAt_idx"
+      ],
+      "writes": [
+        "s|idx|public.IntegrationMetaCatalog_deletedAt_idx",
+        "n|idx|public.IntegrationMetaCatalog_deletedAt_idx",
+        "e|idx|public.IntegrationMetaCatalog_deletedAt_idx",
+        "n|rel|public.IntegrationMetaCatalog_deletedAt_idx"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationMetaCatalog",
+        "n|sch|public",
+        "n|col|public.IntegrationMetaCatalog.deletedAt"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMetaCatalog",
+        "name": "deletedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "MetaCatalogSyncRun",
+        "name": "submissionLeaseId",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMetaCatalog",
+        "name": "IntegrationMetaCatalog_deletedAt_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "deletedAt",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"IntegrationMetaCatalog\",\"encryptedAuth\"]",
+      "set": {
+        "notNull": false
+      }
+    }
+  ]
+}

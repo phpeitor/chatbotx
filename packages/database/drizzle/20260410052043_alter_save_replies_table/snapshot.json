@@ -1,0 +1,165 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "79a482c9-21be-4450-baf0-d658a801fccc",
+  "prevIds": [
+    "dea78692-0267-4821-8e8c-570df3fd3864"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "SavedReply"
+      ],
+      "writes": [
+        "s|fk|public.SavedReply.SavedReply_userId_User_id_fkey",
+        "n|fk|public.SavedReply.SavedReply_userId_User_id_fkey",
+        "e|fk|public.SavedReply.SavedReply_userId_User_id_fkey",
+        "n|con|public.SavedReply.SavedReply_userId_User_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.SavedReply",
+        "n|sch|public",
+        "e|col|public.SavedReply.userId"
+      ]
+    },
+    {
+      "statementType": "rename_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Inbox",
+        "Inbox_workspaceId_channel_sourceId_key"
+      ],
+      "writes": [
+        "s|idx|public.Inbox_workspaceId_channel_sourceId_key",
+        "n|idx|public.Inbox_workspaceId_channel_sourceId_key",
+        "n|rel|public.Inbox_workspaceId_channel_sourceId_key",
+        "s|idx|public.Inbox_channel_sourceId_key",
+        "n|idx|public.Inbox_channel_sourceId_key",
+        "n|rel|public.Inbox_channel_sourceId_key"
+      ],
+      "reads": [
+        "e|tbl|public.Inbox",
+        "n|sch|public",
+        "e|col|public.Inbox.channel",
+        "e|col|public.Inbox.sourceId"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "SavedReply",
+        "workspaceId"
+      ],
+      "writes": [
+        "s|col|public.SavedReply.workspaceId",
+        "n|col|public.SavedReply.workspaceId",
+        "e|col|public.SavedReply.workspaceId"
+      ],
+      "reads": [
+        "n|tbl|public.SavedReply",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "SavedReply",
+        "userId"
+      ],
+      "writes": [
+        "s|col|public.SavedReply.userId",
+        "n|col|public.SavedReply.userId",
+        "e|col|public.SavedReply.userId"
+      ],
+      "reads": [
+        "n|tbl|public.SavedReply",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "SavedReply"
+      ],
+      "writes": [
+        "s|fk|public.SavedReply.SavedReply_workspaceId_Workspace_id_fkey",
+        "n|fk|public.SavedReply.SavedReply_workspaceId_Workspace_id_fkey",
+        "e|fk|public.SavedReply.SavedReply_workspaceId_Workspace_id_fkey",
+        "n|con|public.SavedReply.SavedReply_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.SavedReply",
+        "n|sch|public",
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.SavedReply.workspaceId",
+        "n|col|public.Workspace.id",
+        "e|uniqueness|public.Workspace.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "rename",
+      "key": "indexes\u0000[\"public\",\"Inbox_workspaceId_channel_sourceId_key\"]",
+      "set": {
+        "name": "Inbox_channel_sourceId_key"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "SavedReply",
+        "name": "workspaceId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "SavedReply",
+        "name": "SavedReply_workspaceId_Workspace_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspaceId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Workspace",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"SavedReply\",\"userId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"SavedReply\",\"SavedReply_userId_User_id_fkey\"]"
+    }
+  ]
+}

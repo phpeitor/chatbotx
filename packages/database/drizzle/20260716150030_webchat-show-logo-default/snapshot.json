@@ -1,0 +1,38 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "e6c453c1-649b-49f5-a9a4-32c376171709",
+  "prevIds": [
+    "5d78d3a0-92b1-4af4-9341-a4c33b454454"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "IntegrationWebchat",
+        "showLogo"
+      ],
+      "writes": [
+        "s|colprop|public.IntegrationWebchat.showLogo.default"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationWebchat",
+        "n|sch|public",
+        "n|col|public.IntegrationWebchat.showLogo"
+      ],
+      "sqlHash": "af1ee3e8ee024ea5"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"IntegrationWebchat\",\"showLogo\"]",
+      "set": {
+        "default": "true"
+      }
+    }
+  ]
+}

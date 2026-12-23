@@ -1,0 +1,313 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "3b63dd72-cf02-461c-b324-216c13411079",
+  "prevIds": [
+    "6bf1cea5-5d30-42ec-b13e-4fc3c2ee138e"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "ContactOnSmartDelay"
+      ],
+      "writes": [
+        "s|tbl|public.ContactOnSmartDelay",
+        "n|tbl|public.ContactOnSmartDelay",
+        "e|tbl|public.ContactOnSmartDelay",
+        "n|rel|public.ContactOnSmartDelay",
+        "n|type|public.ContactOnSmartDelay"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "OrganizationCredential"
+      ],
+      "writes": [
+        "s|tbl|public.OrganizationCredential",
+        "n|tbl|public.OrganizationCredential",
+        "e|tbl|public.OrganizationCredential",
+        "n|rel|public.OrganizationCredential",
+        "n|type|public.OrganizationCredential"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Organization",
+        "theme"
+      ],
+      "writes": [
+        "s|col|public.Organization.theme",
+        "n|col|public.Organization.theme",
+        "e|col|public.Organization.theme"
+      ],
+      "reads": [
+        "n|tbl|public.Organization",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Organization",
+        "customJS"
+      ],
+      "writes": [
+        "s|col|public.Organization.customJS",
+        "n|col|public.Organization.customJS",
+        "e|col|public.Organization.customJS"
+      ],
+      "reads": [
+        "n|tbl|public.Organization",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Organization",
+        "customCSS"
+      ],
+      "writes": [
+        "s|col|public.Organization.customCSS",
+        "n|col|public.Organization.customCSS",
+        "e|col|public.Organization.customCSS"
+      ],
+      "reads": [
+        "n|tbl|public.Organization",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "ContactOnSmartDelayStatus"
+      ],
+      "writes": [
+        "s|enum|public.ContactOnSmartDelayStatus",
+        "n|enum|public.ContactOnSmartDelayStatus",
+        "e|enum|public.ContactOnSmartDelayStatus",
+        "n|type|public.ContactOnSmartDelayStatus"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "ContactOnSmartDelayType"
+      ],
+      "writes": [
+        "s|enum|public.ContactOnSmartDelayType",
+        "n|enum|public.ContactOnSmartDelayType",
+        "e|enum|public.ContactOnSmartDelayType",
+        "n|type|public.ContactOnSmartDelayType"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Organization",
+        "name": "theme",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Organization",
+        "name": "customJS",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Organization",
+        "name": "customCSS",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"ContactOnSmartDelay\"]"
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"OrganizationCredential\"]"
+    },
+    {
+      "op": "drop",
+      "key": "enums\u0000[\"public\",\"ContactOnSmartDelayStatus\"]"
+    },
+    {
+      "op": "drop",
+      "key": "enums\u0000[\"public\",\"ContactOnSmartDelayType\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactOnSmartDelay\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactOnSmartDelay\",\"workspaceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactOnSmartDelay\",\"flowId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactOnSmartDelay\",\"flowVersionId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactOnSmartDelay\",\"contactInboxId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactOnSmartDelay\",\"conversationId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactOnSmartDelay\",\"nodeId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactOnSmartDelay\",\"stepId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactOnSmartDelay\",\"type\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactOnSmartDelay\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactOnSmartDelay\",\"triggerAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactOnSmartDelay\",\"status\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"OrganizationCredential\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"OrganizationCredential\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"OrganizationCredential\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"OrganizationCredential\",\"organizationId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"OrganizationCredential\",\"type\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"OrganizationCredential\",\"publicConfig\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"OrganizationCredential\",\"value\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"ContactOnSmartDelay_workspaceId_flowId_contactInboxId_stepId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"ContactOnSmartDelay_status_triggerAt_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"OrganizationCredential_organizationId_type_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"OrganizationCredential_organizationId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"ContactOnSmartDelay\",\"ContactOnSmartDelay_workspaceId_Workspace_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"ContactOnSmartDelay\",\"ContactOnSmartDelay_conversationId_Conversation_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"OrganizationCredential\",\"OrganizationCredential_organizationId_Organization_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"ContactOnSmartDelay\",\"ContactOnSmartDelay_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"OrganizationCredential\",\"OrganizationCredential_pkey\"]"
+    }
+  ]
+}

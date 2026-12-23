@@ -1,0 +1,41 @@
+{
+  "name": "@chatbotx.io/integration-messenger",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@chatbotx.io/business": "workspace:*",
+    "@chatbotx.io/database": "workspace:*",
+    "@chatbotx.io/flow-config": "workspace:*",
+    "@chatbotx.io/logger": "workspace:*",
+    "@chatbotx.io/sdk": "workspace:*",
+    "@chatbotx.io/utils": "workspace:*",
+    "@types/node": "catalog:",
+    "cross-fetch": "catalog:",
+    "ky": "catalog:",
+    "remeda": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@chatbotx.io/typescript-config": "workspace:*",
+    "@chatbotx.io/vitest-config": "workspace:*",
+    "msw": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./apis/*": "./src/apis/*.ts",
+    "./publisher": "./src/publisher.ts",
+    "./messenger-ads": "./src/messenger-ads-json.ts",
+    "./channel-order": "./src/lib/channel-order.ts",
+    "./schema": "./src/schema.ts",
+    "./test-handlers": "./src/test-handlers.ts",
+    "./exception": "./src/exception.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "test:watch": "vitest"
+  }
+}

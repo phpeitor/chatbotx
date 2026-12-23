@@ -1,0 +1,1384 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "09178432-52b0-4fda-aed3-40f6df3b4614",
+  "prevIds": [
+    "28986ae9-dd91-4d3b-a360-dc22c744f068"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "QuestionnaireAnswer"
+      ],
+      "writes": [
+        "s|fk|public.QuestionnaireAnswer.QuestionnaireAnswer_l8clOEM7NsPl_fkey",
+        "n|fk|public.QuestionnaireAnswer.QuestionnaireAnswer_l8clOEM7NsPl_fkey",
+        "e|fk|public.QuestionnaireAnswer.QuestionnaireAnswer_l8clOEM7NsPl_fkey",
+        "n|con|public.QuestionnaireAnswer.QuestionnaireAnswer_l8clOEM7NsPl_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.QuestionnaireAnswer",
+        "n|sch|public",
+        "e|col|public.QuestionnaireAnswer.submissionId"
+      ]
+    },
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "QuestionnaireAnswer"
+      ],
+      "writes": [
+        "s|fk|public.QuestionnaireAnswer.QuestionnaireAnswer_questionId_QuestionnaireQuestion_id_fkey",
+        "n|fk|public.QuestionnaireAnswer.QuestionnaireAnswer_questionId_QuestionnaireQuestion_id_fkey",
+        "e|fk|public.QuestionnaireAnswer.QuestionnaireAnswer_questionId_QuestionnaireQuestion_id_fkey",
+        "n|con|public.QuestionnaireAnswer.QuestionnaireAnswer_questionId_QuestionnaireQuestion_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.QuestionnaireAnswer",
+        "n|sch|public",
+        "e|col|public.QuestionnaireAnswer.questionId"
+      ]
+    },
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "QuestionnaireQuestion"
+      ],
+      "writes": [
+        "s|fk|public.QuestionnaireQuestion.QuestionnaireQuestion_questionnaireId_Questionnaire_id_fkey",
+        "n|fk|public.QuestionnaireQuestion.QuestionnaireQuestion_questionnaireId_Questionnaire_id_fkey",
+        "e|fk|public.QuestionnaireQuestion.QuestionnaireQuestion_questionnaireId_Questionnaire_id_fkey",
+        "n|con|public.QuestionnaireQuestion.QuestionnaireQuestion_questionnaireId_Questionnaire_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.QuestionnaireQuestion",
+        "n|sch|public",
+        "e|col|public.QuestionnaireQuestion.questionnaireId"
+      ]
+    },
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "QuestionnaireSubmission"
+      ],
+      "writes": [
+        "s|fk|public.QuestionnaireSubmission.QuestionnaireSubmission_questionnaireId_Questionnaire_id_fkey",
+        "n|fk|public.QuestionnaireSubmission.QuestionnaireSubmission_questionnaireId_Questionnaire_id_fkey",
+        "e|fk|public.QuestionnaireSubmission.QuestionnaireSubmission_questionnaireId_Questionnaire_id_fkey",
+        "n|con|public.QuestionnaireSubmission.QuestionnaireSubmission_questionnaireId_Questionnaire_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.QuestionnaireSubmission",
+        "n|sch|public",
+        "e|col|public.QuestionnaireSubmission.questionnaireId"
+      ]
+    },
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "QuestionnaireSubmission"
+      ],
+      "writes": [
+        "s|fk|public.QuestionnaireSubmission.QuestionnaireSubmission_mha0bYFxcV7A_fkey",
+        "n|fk|public.QuestionnaireSubmission.QuestionnaireSubmission_mha0bYFxcV7A_fkey",
+        "e|fk|public.QuestionnaireSubmission.QuestionnaireSubmission_mha0bYFxcV7A_fkey",
+        "n|con|public.QuestionnaireSubmission.QuestionnaireSubmission_mha0bYFxcV7A_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.QuestionnaireSubmission",
+        "n|sch|public",
+        "e|col|public.QuestionnaireSubmission.currentQuestionId"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "QuestionnaireAnswer"
+      ],
+      "writes": [
+        "s|tbl|public.QuestionnaireAnswer",
+        "n|tbl|public.QuestionnaireAnswer",
+        "e|tbl|public.QuestionnaireAnswer",
+        "n|rel|public.QuestionnaireAnswer",
+        "n|type|public.QuestionnaireAnswer"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "Questionnaire"
+      ],
+      "writes": [
+        "s|tbl|public.Questionnaire",
+        "n|tbl|public.Questionnaire",
+        "e|tbl|public.Questionnaire",
+        "n|rel|public.Questionnaire",
+        "n|type|public.Questionnaire"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "QuestionnaireQuestion"
+      ],
+      "writes": [
+        "s|tbl|public.QuestionnaireQuestion",
+        "n|tbl|public.QuestionnaireQuestion",
+        "e|tbl|public.QuestionnaireQuestion",
+        "n|rel|public.QuestionnaireQuestion",
+        "n|type|public.QuestionnaireQuestion"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "QuestionnaireSubmission"
+      ],
+      "writes": [
+        "s|tbl|public.QuestionnaireSubmission",
+        "n|tbl|public.QuestionnaireSubmission",
+        "e|tbl|public.QuestionnaireSubmission",
+        "n|rel|public.QuestionnaireSubmission",
+        "n|type|public.QuestionnaireSubmission"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "MessageCleanup"
+      ],
+      "writes": [
+        "s|tbl|public.MessageCleanup",
+        "n|tbl|public.MessageCleanup",
+        "e|tbl|public.MessageCleanup",
+        "n|rel|public.MessageCleanup",
+        "n|type|public.MessageCleanup"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "ContactOnSmartDelay",
+        "ContactOnSmartDelay_followUp_active_key"
+      ],
+      "writes": [
+        "s|idx|public.ContactOnSmartDelay_followUp_active_key",
+        "n|idx|public.ContactOnSmartDelay_followUp_active_key",
+        "e|idx|public.ContactOnSmartDelay_followUp_active_key",
+        "n|rel|public.ContactOnSmartDelay_followUp_active_key"
+      ],
+      "reads": [
+        "e|tbl|public.ContactOnSmartDelay",
+        "n|sch|public",
+        "e|col|public.ContactOnSmartDelay.workspaceId",
+        "e|col|public.ContactOnSmartDelay.contactInboxId",
+        "e|col|public.ContactOnSmartDelay.flowId",
+        "e|col|public.ContactOnSmartDelay.stepId"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "ContactOnSmartDelay",
+        "ContactOnSmartDelay_conversationId_idx"
+      ],
+      "writes": [
+        "s|idx|public.ContactOnSmartDelay_conversationId_idx",
+        "n|idx|public.ContactOnSmartDelay_conversationId_idx",
+        "e|idx|public.ContactOnSmartDelay_conversationId_idx",
+        "n|rel|public.ContactOnSmartDelay_conversationId_idx"
+      ],
+      "reads": [
+        "e|tbl|public.ContactOnSmartDelay",
+        "n|sch|public",
+        "e|col|public.ContactOnSmartDelay.conversationId"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "AIConversationEmbedding",
+        "AIConversationEmbedding_conversationId_idx"
+      ],
+      "writes": [
+        "s|idx|public.AIConversationEmbedding_conversationId_idx",
+        "n|idx|public.AIConversationEmbedding_conversationId_idx",
+        "e|idx|public.AIConversationEmbedding_conversationId_idx",
+        "n|rel|public.AIConversationEmbedding_conversationId_idx"
+      ],
+      "reads": [
+        "e|tbl|public.AIConversationEmbedding",
+        "n|sch|public",
+        "e|col|public.AIConversationEmbedding.conversationId"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "AIConversationSource",
+        "AIConversationSource_conversationId_idx"
+      ],
+      "writes": [
+        "s|idx|public.AIConversationSource_conversationId_idx",
+        "n|idx|public.AIConversationSource_conversationId_idx",
+        "e|idx|public.AIConversationSource_conversationId_idx",
+        "n|rel|public.AIConversationSource_conversationId_idx"
+      ],
+      "reads": [
+        "e|tbl|public.AIConversationSource",
+        "n|sch|public",
+        "e|col|public.AIConversationSource.conversationId"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "ContactNote",
+        "ContactNote_contactId_idx"
+      ],
+      "writes": [
+        "s|idx|public.ContactNote_contactId_idx",
+        "n|idx|public.ContactNote_contactId_idx",
+        "e|idx|public.ContactNote_contactId_idx",
+        "n|rel|public.ContactNote_contactId_idx"
+      ],
+      "reads": [
+        "e|tbl|public.ContactNote",
+        "n|sch|public",
+        "e|col|public.ContactNote.contactId"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "FBCommentAutomationReply",
+        "FBCommentAutomationReply_contactId_idx"
+      ],
+      "writes": [
+        "s|idx|public.FBCommentAutomationReply_contactId_idx",
+        "n|idx|public.FBCommentAutomationReply_contactId_idx",
+        "e|idx|public.FBCommentAutomationReply_contactId_idx",
+        "n|rel|public.FBCommentAutomationReply_contactId_idx"
+      ],
+      "reads": [
+        "e|tbl|public.FBCommentAutomationReply",
+        "n|sch|public",
+        "e|col|public.FBCommentAutomationReply.contactId"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "FlowRun",
+        "FlowRun_conversationId_idx"
+      ],
+      "writes": [
+        "s|idx|public.FlowRun_conversationId_idx",
+        "n|idx|public.FlowRun_conversationId_idx",
+        "e|idx|public.FlowRun_conversationId_idx",
+        "n|rel|public.FlowRun_conversationId_idx"
+      ],
+      "reads": [
+        "e|tbl|public.FlowRun",
+        "n|sch|public",
+        "e|col|public.FlowRun.conversationId"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "SequenceDispatch",
+        "SequenceDispatch_contactId_idx"
+      ],
+      "writes": [
+        "s|idx|public.SequenceDispatch_contactId_idx",
+        "n|idx|public.SequenceDispatch_contactId_idx",
+        "e|idx|public.SequenceDispatch_contactId_idx",
+        "n|rel|public.SequenceDispatch_contactId_idx"
+      ],
+      "reads": [
+        "e|tbl|public.SequenceDispatch",
+        "n|sch|public",
+        "e|col|public.SequenceDispatch.contactId"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "TriggerExecution",
+        "TriggerExecution_contactId_idx"
+      ],
+      "writes": [
+        "s|idx|public.TriggerExecution_contactId_idx",
+        "n|idx|public.TriggerExecution_contactId_idx",
+        "e|idx|public.TriggerExecution_contactId_idx",
+        "n|rel|public.TriggerExecution_contactId_idx"
+      ],
+      "reads": [
+        "e|tbl|public.TriggerExecution",
+        "n|sch|public",
+        "e|col|public.TriggerExecution.contactId"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "WebhookExecution",
+        "WebhookExecution_contactId_idx"
+      ],
+      "writes": [
+        "s|idx|public.WebhookExecution_contactId_idx",
+        "n|idx|public.WebhookExecution_contactId_idx",
+        "e|idx|public.WebhookExecution_contactId_idx",
+        "n|rel|public.WebhookExecution_contactId_idx"
+      ],
+      "reads": [
+        "e|tbl|public.WebhookExecution",
+        "n|sch|public",
+        "e|col|public.WebhookExecution.contactId"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "UserQuota",
+        "botMessagesLimit"
+      ],
+      "writes": [
+        "s|col|public.UserQuota.botMessagesLimit",
+        "n|col|public.UserQuota.botMessagesLimit",
+        "e|col|public.UserQuota.botMessagesLimit"
+      ],
+      "reads": [
+        "n|tbl|public.UserQuota",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "UserQuota",
+        "botMessagesUsed"
+      ],
+      "writes": [
+        "s|col|public.UserQuota.botMessagesUsed",
+        "n|col|public.UserQuota.botMessagesUsed",
+        "e|col|public.UserQuota.botMessagesUsed"
+      ],
+      "reads": [
+        "n|tbl|public.UserQuota",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "recreate_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "ContactOnSmartDelayStatus"
+      ],
+      "writes": [
+        "s|enum|public.ContactOnSmartDelayStatus",
+        "n|enum|public.ContactOnSmartDelayStatus",
+        "e|enum|public.ContactOnSmartDelayStatus",
+        "n|type|public.ContactOnSmartDelayStatus",
+        "s|colprop|public.ContactOnSmartDelay.status.type",
+        "s|colprop|public.ContactOnSmartDelay.status.default"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|tbl|public.ContactOnSmartDelay",
+        "n|sch|public",
+        "n|col|public.ContactOnSmartDelay.status"
+      ],
+      "sqlHash": "2d409dff4e4d3af1"
+    },
+    {
+      "statementType": "recreate_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "ContactOnSmartDelayType"
+      ],
+      "writes": [
+        "s|enum|public.ContactOnSmartDelayType",
+        "n|enum|public.ContactOnSmartDelayType",
+        "e|enum|public.ContactOnSmartDelayType",
+        "n|type|public.ContactOnSmartDelayType",
+        "s|colprop|public.ContactOnSmartDelay.type.type",
+        "s|colprop|public.ContactOnSmartDelay.type.default"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|tbl|public.ContactOnSmartDelay",
+        "n|sch|public",
+        "n|col|public.ContactOnSmartDelay.type"
+      ],
+      "sqlHash": "1c833a5624ad01af"
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactInbox",
+        "lastUserInput"
+      ],
+      "writes": [
+        "s|col|public.ContactInbox.lastUserInput",
+        "n|col|public.ContactInbox.lastUserInput",
+        "e|col|public.ContactInbox.lastUserInput"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactInbox",
+        "lastUserInputType"
+      ],
+      "writes": [
+        "s|col|public.ContactInbox.lastUserInputType",
+        "n|col|public.ContactInbox.lastUserInputType",
+        "e|col|public.ContactInbox.lastUserInputType"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "IntegrationInstagram",
+        "userInfo"
+      ],
+      "writes": [
+        "s|col|public.IntegrationInstagram.userInfo",
+        "n|col|public.IntegrationInstagram.userInfo",
+        "e|col|public.IntegrationInstagram.userInfo"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationInstagram",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "IntegrationMessenger",
+        "userInfo"
+      ],
+      "writes": [
+        "s|col|public.IntegrationMessenger.userInfo",
+        "n|col|public.IntegrationMessenger.userInfo",
+        "e|col|public.IntegrationMessenger.userInfo"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationMessenger",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Attachment"
+      ],
+      "writes": [
+        "s|fk|public.Attachment.Attachment_workspaceId_Workspace_id_fkey",
+        "n|fk|public.Attachment.Attachment_workspaceId_Workspace_id_fkey",
+        "e|fk|public.Attachment.Attachment_workspaceId_Workspace_id_fkey",
+        "n|con|public.Attachment.Attachment_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.Attachment",
+        "n|sch|public",
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.Attachment.workspaceId",
+        "n|col|public.Workspace.id",
+        "e|uniqueness|public.Workspace.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Attachment"
+      ],
+      "writes": [
+        "s|fk|public.Attachment.Attachment_conversationId_Conversation_id_fkey",
+        "n|fk|public.Attachment.Attachment_conversationId_Conversation_id_fkey",
+        "e|fk|public.Attachment.Attachment_conversationId_Conversation_id_fkey",
+        "n|con|public.Attachment.Attachment_conversationId_Conversation_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.Attachment",
+        "n|sch|public",
+        "n|tbl|public.Conversation",
+        "n|sch|public",
+        "n|col|public.Attachment.conversationId",
+        "n|col|public.Conversation.id",
+        "e|uniqueness|public.Conversation.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Message"
+      ],
+      "writes": [
+        "s|fk|public.Message.Message_conversationId_Conversation_id_fkey",
+        "n|fk|public.Message.Message_conversationId_Conversation_id_fkey",
+        "e|fk|public.Message.Message_conversationId_Conversation_id_fkey",
+        "n|con|public.Message.Message_conversationId_Conversation_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.Message",
+        "n|sch|public",
+        "n|tbl|public.Conversation",
+        "n|sch|public",
+        "n|col|public.Message.conversationId",
+        "n|col|public.Conversation.id",
+        "e|uniqueness|public.Conversation.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Message"
+      ],
+      "writes": [
+        "s|fk|public.Message.Message_contactInboxId_ContactInbox_id_fkey",
+        "n|fk|public.Message.Message_contactInboxId_ContactInbox_id_fkey",
+        "e|fk|public.Message.Message_contactInboxId_ContactInbox_id_fkey",
+        "n|con|public.Message.Message_contactInboxId_ContactInbox_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.Message",
+        "n|sch|public",
+        "n|tbl|public.ContactInbox",
+        "n|sch|public",
+        "n|col|public.Message.contactInboxId",
+        "n|col|public.ContactInbox.id",
+        "e|uniqueness|public.ContactInbox.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Message"
+      ],
+      "writes": [
+        "s|fk|public.Message.Message_workspaceId_Workspace_id_fkey",
+        "n|fk|public.Message.Message_workspaceId_Workspace_id_fkey",
+        "e|fk|public.Message.Message_workspaceId_Workspace_id_fkey",
+        "n|con|public.Message.Message_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.Message",
+        "n|sch|public",
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.Message.workspaceId",
+        "n|col|public.Workspace.id",
+        "e|uniqueness|public.Workspace.id"
+      ]
+    },
+    {
+      "statementType": "drop_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "questionnaireQuestionType"
+      ],
+      "writes": [
+        "s|enum|public.questionnaireQuestionType",
+        "n|enum|public.questionnaireQuestionType",
+        "e|enum|public.questionnaireQuestionType",
+        "n|type|public.questionnaireQuestionType"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "questionnaireSubmissionStatus"
+      ],
+      "writes": [
+        "s|enum|public.questionnaireSubmissionStatus",
+        "n|enum|public.questionnaireSubmissionStatus",
+        "e|enum|public.questionnaireSubmissionStatus",
+        "n|type|public.questionnaireSubmissionStatus"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "lastUserInputType"
+      ],
+      "writes": [
+        "s|enum|public.lastUserInputType",
+        "n|enum|public.lastUserInputType",
+        "e|enum|public.lastUserInputType",
+        "n|type|public.lastUserInputType"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "MessageCleanupStatus"
+      ],
+      "writes": [
+        "s|enum|public.MessageCleanupStatus",
+        "n|enum|public.MessageCleanupStatus",
+        "e|enum|public.MessageCleanupStatus",
+        "n|type|public.MessageCleanupStatus"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserQuota",
+        "name": "botMessagesLimit",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserQuota",
+        "name": "botMessagesUsed",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Attachment",
+        "name": "Attachment_workspaceId_Workspace_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspaceId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Workspace",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Attachment",
+        "name": "Attachment_conversationId_Conversation_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "conversationId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Conversation",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Message",
+        "name": "Message_conversationId_Conversation_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "conversationId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Conversation",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Message",
+        "name": "Message_contactInboxId_ContactInbox_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "contactInboxId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "ContactInbox",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Message",
+        "name": "Message_workspaceId_Workspace_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspaceId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Workspace",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"QuestionnaireAnswer\"]"
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"Questionnaire\"]"
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"QuestionnaireQuestion\"]"
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"QuestionnaireSubmission\"]"
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"MessageCleanup\"]"
+    },
+    {
+      "op": "drop",
+      "key": "enums\u0000[\"public\",\"questionnaireQuestionType\"]"
+    },
+    {
+      "op": "drop",
+      "key": "enums\u0000[\"public\",\"questionnaireSubmissionStatus\"]"
+    },
+    {
+      "op": "drop",
+      "key": "enums\u0000[\"public\",\"lastUserInputType\"]"
+    },
+    {
+      "op": "drop",
+      "key": "enums\u0000[\"public\",\"MessageCleanupStatus\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireAnswer\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireAnswer\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireAnswer\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireAnswer\",\"submissionId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireAnswer\",\"questionId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireAnswer\",\"questionIdSnapshot\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireAnswer\",\"questionTitleSnapshot\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireAnswer\",\"questionTypeSnapshot\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireAnswer\",\"labelSnapshot\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireAnswer\",\"value\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireAnswer\",\"pointsEarned\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireAnswer\",\"attemptCount\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireAnswer\",\"answeredAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Questionnaire\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Questionnaire\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Questionnaire\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Questionnaire\",\"name\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Questionnaire\",\"enableScore\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Questionnaire\",\"enableRetryMessages\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Questionnaire\",\"enableCustomFieldMapping\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Questionnaire\",\"deletedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Questionnaire\",\"triggerFlowId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Questionnaire\",\"workspaceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireQuestion\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireQuestion\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireQuestion\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireQuestion\",\"questionnaireId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireQuestion\",\"title\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireQuestion\",\"type\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireQuestion\",\"active\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireQuestion\",\"image\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireQuestion\",\"orderNo\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireQuestion\",\"point\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireQuestion\",\"retryMessage\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireQuestion\",\"customFieldId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireQuestion\",\"systemFieldKey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireQuestion\",\"config\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireQuestion\",\"deletedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireSubmission\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireSubmission\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireSubmission\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireSubmission\",\"workspaceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireSubmission\",\"questionnaireId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireSubmission\",\"contactId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireSubmission\",\"conversationId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireSubmission\",\"status\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireSubmission\",\"totalPoints\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireSubmission\",\"currentQuestionId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireSubmission\",\"currentQuestionSentAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireSubmission\",\"startedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireSubmission\",\"completedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireSubmission\",\"cancelledAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactInbox\",\"lastUserInput\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactInbox\",\"lastUserInputType\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"QuestionnaireSubmission\",\"lastAnsweredMessageId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationInstagram\",\"userInfo\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationMessenger\",\"userInfo\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessageCleanup\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessageCleanup\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessageCleanup\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessageCleanup\",\"workspaceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessageCleanup\",\"contactId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessageCleanup\",\"contactInboxId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessageCleanup\",\"inboxId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessageCleanup\",\"sourceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessageCleanup\",\"conversationIds\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessageCleanup\",\"sinceTime\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessageCleanup\",\"deletedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessageCleanup\",\"status\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessageCleanup\",\"attempts\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessageCleanup\",\"lastError\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessageCleanup\",\"processedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"ContactOnSmartDelay_followUp_active_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"QuestionnaireAnswer_submissionId_questionIdSnapshot_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"QuestionnaireAnswer_questionId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"Questionnaire_workspaceId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"Questionnaire_workspaceId_name_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"QuestionnaireQuestion_questionnaireId_orderNo_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"QuestionnaireQuestion_customFieldId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"QuestionnaireSubmission_workspaceId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"QuestionnaireSubmission_questionnaireId_status_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"QuestionnaireSubmission_questionnaireId_contactId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"QuestionnaireSubmission_workspaceId_contactId_active_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"AIConversationEmbedding_conversationId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"AIConversationSource_conversationId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"ContactNote_contactId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"ContactOnSmartDelay_conversationId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"FBCommentAutomationReply_contactId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"FlowRun_conversationId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"MessageCleanup_inboxId_sourceId_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"MessageCleanup_status_createdAt_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"MessageCleanup_workspaceId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"SequenceDispatch_contactId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"TriggerExecution_contactId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"WebhookExecution_contactId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"QuestionnaireAnswer\",\"QuestionnaireAnswer_l8clOEM7NsPl_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"QuestionnaireAnswer\",\"QuestionnaireAnswer_questionId_QuestionnaireQuestion_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"Questionnaire\",\"Questionnaire_triggerFlowId_Flow_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"Questionnaire\",\"Questionnaire_workspaceId_Workspace_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"QuestionnaireQuestion\",\"QuestionnaireQuestion_questionnaireId_Questionnaire_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"QuestionnaireQuestion\",\"QuestionnaireQuestion_customFieldId_CustomField_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"QuestionnaireSubmission\",\"QuestionnaireSubmission_workspaceId_Workspace_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"QuestionnaireSubmission\",\"QuestionnaireSubmission_questionnaireId_Questionnaire_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"QuestionnaireSubmission\",\"QuestionnaireSubmission_contactId_Contact_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"QuestionnaireSubmission\",\"QuestionnaireSubmission_conversationId_Conversation_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"QuestionnaireSubmission\",\"QuestionnaireSubmission_mha0bYFxcV7A_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"QuestionnaireAnswer\",\"QuestionnaireAnswer_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"Questionnaire\",\"Questionnaire_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"QuestionnaireQuestion\",\"QuestionnaireQuestion_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"QuestionnaireSubmission\",\"QuestionnaireSubmission_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"MessageCleanup\",\"MessageCleanup_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "checks\u0000[\"public\",\"QuestionnaireQuestion\",\"QuestionnaireQuestion_customFieldId_systemFieldKey_exclusive\"]"
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"public\",\"ContactOnSmartDelayStatus\"]",
+      "set": {
+        "values": [
+          "pending",
+          "completed",
+          "failed"
+        ]
+      }
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"public\",\"ContactOnSmartDelayType\"]",
+      "set": {
+        "values": [
+          "waitNode"
+        ]
+      }
+    }
+  ]
+}

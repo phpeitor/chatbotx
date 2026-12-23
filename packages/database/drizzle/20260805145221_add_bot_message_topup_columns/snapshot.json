@@ -1,0 +1,81 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "01064b59-bd6f-4411-b7aa-a156cdcc1ba1",
+  "prevIds": [
+    "4881e2af-9436-4814-8630-f7a554b2002b"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "UserQuota",
+        "monthlyBotMessagesPeriodStart"
+      ],
+      "writes": [
+        "s|col|public.UserQuota.monthlyBotMessagesPeriodStart",
+        "n|col|public.UserQuota.monthlyBotMessagesPeriodStart",
+        "e|col|public.UserQuota.monthlyBotMessagesPeriodStart"
+      ],
+      "reads": [
+        "n|tbl|public.UserQuota",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "UserQuota",
+        "botMessagesTopUpGranted"
+      ],
+      "writes": [
+        "s|col|public.UserQuota.botMessagesTopUpGranted",
+        "n|col|public.UserQuota.botMessagesTopUpGranted",
+        "e|col|public.UserQuota.botMessagesTopUpGranted"
+      ],
+      "reads": [
+        "n|tbl|public.UserQuota",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserQuota",
+        "name": "monthlyBotMessagesPeriodStart",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserQuota",
+        "name": "botMessagesTopUpGranted",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

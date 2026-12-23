@@ -1,0 +1,469 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "0a09c779-f0c9-4b76-b65e-0c4e615d0b8e",
+  "prevIds": [
+    "85aec655-d466-4f2d-b33c-02e570322584"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationOpenaiCompatible"
+      ],
+      "writes": [
+        "s|tbl|public.IntegrationOpenaiCompatible",
+        "n|tbl|public.IntegrationOpenaiCompatible",
+        "e|tbl|public.IntegrationOpenaiCompatible",
+        "n|rel|public.IntegrationOpenaiCompatible",
+        "n|type|public.IntegrationOpenaiCompatible",
+        "n|rel|public.IntegrationOpenaiCompatible_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "IntegrationOpenaiCompatible",
+        "IntegrationOpenaiCompatible_workspaceId_idx"
+      ],
+      "writes": [
+        "s|idx|public.IntegrationOpenaiCompatible_workspaceId_idx",
+        "n|idx|public.IntegrationOpenaiCompatible_workspaceId_idx",
+        "e|idx|public.IntegrationOpenaiCompatible_workspaceId_idx",
+        "n|rel|public.IntegrationOpenaiCompatible_workspaceId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationOpenaiCompatible",
+        "n|sch|public",
+        "n|col|public.IntegrationOpenaiCompatible.workspaceId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "IntegrationOpenaiCompatible",
+        "IntegrationOpenaiCompatible_integrationId_key"
+      ],
+      "writes": [
+        "s|idx|public.IntegrationOpenaiCompatible_integrationId_key",
+        "n|idx|public.IntegrationOpenaiCompatible_integrationId_key",
+        "e|idx|public.IntegrationOpenaiCompatible_integrationId_key",
+        "n|rel|public.IntegrationOpenaiCompatible_integrationId_key"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationOpenaiCompatible",
+        "n|sch|public",
+        "n|col|public.IntegrationOpenaiCompatible.integrationId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "IntegrationOpenaiCompatible",
+        "IntegrationOpenaiCompatible_workspaceId_preset_key"
+      ],
+      "writes": [
+        "s|idx|public.IntegrationOpenaiCompatible_workspaceId_preset_key",
+        "n|idx|public.IntegrationOpenaiCompatible_workspaceId_preset_key",
+        "e|idx|public.IntegrationOpenaiCompatible_workspaceId_preset_key",
+        "n|rel|public.IntegrationOpenaiCompatible_workspaceId_preset_key"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationOpenaiCompatible",
+        "n|sch|public",
+        "n|col|public.IntegrationOpenaiCompatible.workspaceId",
+        "n|col|public.IntegrationOpenaiCompatible.preset"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationOpenaiCompatible"
+      ],
+      "writes": [
+        "s|fk|public.IntegrationOpenaiCompatible.IntegrationOpenaiCompatible_integrationId_Integration_id_fkey",
+        "n|fk|public.IntegrationOpenaiCompatible.IntegrationOpenaiCompatible_integrationId_Integration_id_fkey",
+        "e|fk|public.IntegrationOpenaiCompatible.IntegrationOpenaiCompatible_integrationId_Integration_id_fkey",
+        "n|con|public.IntegrationOpenaiCompatible.IntegrationOpenaiCompatible_integrationId_Integration_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationOpenaiCompatible",
+        "n|sch|public",
+        "n|tbl|public.Integration",
+        "n|sch|public",
+        "n|col|public.IntegrationOpenaiCompatible.integrationId",
+        "n|col|public.Integration.id",
+        "e|uniqueness|public.Integration.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationOpenaiCompatible"
+      ],
+      "writes": [
+        "s|fk|public.IntegrationOpenaiCompatible.IntegrationOpenaiCompatible_workspaceId_Workspace_id_fkey",
+        "n|fk|public.IntegrationOpenaiCompatible.IntegrationOpenaiCompatible_workspaceId_Workspace_id_fkey",
+        "e|fk|public.IntegrationOpenaiCompatible.IntegrationOpenaiCompatible_workspaceId_Workspace_id_fkey",
+        "n|con|public.IntegrationOpenaiCompatible.IntegrationOpenaiCompatible_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationOpenaiCompatible",
+        "n|sch|public",
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.IntegrationOpenaiCompatible.workspaceId",
+        "n|col|public.Workspace.id",
+        "e|uniqueness|public.Workspace.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "IntegrationOpenaiCompatible",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOpenaiCompatible",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOpenaiCompatible",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOpenaiCompatible",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOpenaiCompatible",
+        "name": "auth",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOpenaiCompatible",
+        "name": "autoReply",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOpenaiCompatible",
+        "name": "baseURL",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOpenaiCompatible",
+        "name": "defaultModel",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOpenaiCompatible",
+        "name": "enabled",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOpenaiCompatible",
+        "name": "integrationId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOpenaiCompatible",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOpenaiCompatible",
+        "name": "preset",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOpenaiCompatible",
+        "name": "workspaceId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOpenaiCompatible",
+        "name": "IntegrationOpenaiCompatible_workspaceId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOpenaiCompatible",
+        "name": "IntegrationOpenaiCompatible_integrationId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "integrationId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOpenaiCompatible",
+        "name": "IntegrationOpenaiCompatible_workspaceId_preset_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "preset",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "\"preset\" <> 'custom'",
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOpenaiCompatible",
+        "name": "IntegrationOpenaiCompatible_integrationId_Integration_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "integrationId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Integration",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOpenaiCompatible",
+        "name": "IntegrationOpenaiCompatible_workspaceId_Workspace_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspaceId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Workspace",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationOpenaiCompatible",
+        "name": "IntegrationOpenaiCompatible_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    }
+  ]
+}

@@ -1,0 +1,2191 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "1e1a905a-05ac-4186-921c-d71ce603e01d",
+  "prevIds": [
+    "9c6a1bf7-e77e-48f6-b5d1-460c99f18b14"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "Tenant"
+      ],
+      "writes": [
+        "s|tbl|public.Tenant",
+        "n|tbl|public.Tenant",
+        "e|tbl|public.Tenant",
+        "n|rel|public.Tenant",
+        "n|type|public.Tenant",
+        "n|rel|public.Tenant_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "CustomDomain"
+      ],
+      "writes": [
+        "s|fk|public.CustomDomain.CustomDomain_userId_User_id_fkey",
+        "n|fk|public.CustomDomain.CustomDomain_userId_User_id_fkey",
+        "e|fk|public.CustomDomain.CustomDomain_userId_User_id_fkey",
+        "n|con|public.CustomDomain.CustomDomain_userId_User_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.CustomDomain",
+        "n|sch|public",
+        "e|col|public.CustomDomain.userId"
+      ]
+    },
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "SequenceDispatch"
+      ],
+      "writes": [
+        "s|fk|public.SequenceDispatch.SequenceDispatch_enrollment_workspace_fkey",
+        "n|fk|public.SequenceDispatch.SequenceDispatch_enrollment_workspace_fkey",
+        "e|fk|public.SequenceDispatch.SequenceDispatch_enrollment_workspace_fkey",
+        "n|con|public.SequenceDispatch.SequenceDispatch_enrollment_workspace_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.SequenceDispatch",
+        "n|sch|public",
+        "e|col|public.SequenceDispatch.enrollmentId",
+        "e|col|public.SequenceDispatch.workspaceId"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "PlatformSetting"
+      ],
+      "writes": [
+        "s|tbl|public.PlatformSetting",
+        "n|tbl|public.PlatformSetting",
+        "e|tbl|public.PlatformSetting",
+        "n|rel|public.PlatformSetting",
+        "n|type|public.PlatformSetting"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationMailerLite"
+      ],
+      "writes": [
+        "s|tbl|public.IntegrationMailerLite",
+        "n|tbl|public.IntegrationMailerLite",
+        "e|tbl|public.IntegrationMailerLite",
+        "n|rel|public.IntegrationMailerLite",
+        "n|type|public.IntegrationMailerLite"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationDrip"
+      ],
+      "writes": [
+        "s|tbl|public.IntegrationDrip",
+        "n|tbl|public.IntegrationDrip",
+        "e|tbl|public.IntegrationDrip",
+        "n|rel|public.IntegrationDrip",
+        "n|type|public.IntegrationDrip"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationMoosend"
+      ],
+      "writes": [
+        "s|tbl|public.IntegrationMoosend",
+        "n|tbl|public.IntegrationMoosend",
+        "e|tbl|public.IntegrationMoosend",
+        "n|rel|public.IntegrationMoosend",
+        "n|type|public.IntegrationMoosend"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationSendGrid"
+      ],
+      "writes": [
+        "s|tbl|public.IntegrationSendGrid",
+        "n|tbl|public.IntegrationSendGrid",
+        "e|tbl|public.IntegrationSendGrid",
+        "n|rel|public.IntegrationSendGrid",
+        "n|type|public.IntegrationSendGrid"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationKlaviyo"
+      ],
+      "writes": [
+        "s|tbl|public.IntegrationKlaviyo",
+        "n|tbl|public.IntegrationKlaviyo",
+        "e|tbl|public.IntegrationKlaviyo",
+        "n|rel|public.IntegrationKlaviyo",
+        "n|type|public.IntegrationKlaviyo"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "User",
+        "User_email_key"
+      ],
+      "writes": [
+        "s|idx|public.User_email_key",
+        "n|idx|public.User_email_key",
+        "e|idx|public.User_email_key",
+        "n|rel|public.User_email_key"
+      ],
+      "reads": [
+        "n|tbl|public.User",
+        "n|sch|public",
+        "e|col|public.User.email"
+      ],
+      "sharedWrites": [
+        "e|uniqueness|public.User.email"
+      ]
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "CustomDomain",
+        "CustomDomain_userId_key"
+      ],
+      "writes": [
+        "s|idx|public.CustomDomain_userId_key",
+        "n|idx|public.CustomDomain_userId_key",
+        "e|idx|public.CustomDomain_userId_key",
+        "n|rel|public.CustomDomain_userId_key"
+      ],
+      "reads": [
+        "n|tbl|public.CustomDomain",
+        "n|sch|public",
+        "e|col|public.CustomDomain.userId"
+      ],
+      "sharedWrites": [
+        "e|uniqueness|public.CustomDomain.userId"
+      ]
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "MagicLinkStat",
+        "MagicLinkStat_workspaceId_linkId_occurredAt_contactInboxId_key"
+      ],
+      "writes": [
+        "s|idx|public.MagicLinkStat_workspaceId_linkId_occurredAt_contactInboxId_key",
+        "n|idx|public.MagicLinkStat_workspaceId_linkId_occurredAt_contactInboxId_key",
+        "e|idx|public.MagicLinkStat_workspaceId_linkId_occurredAt_contactInboxId_key",
+        "n|rel|public.MagicLinkStat_workspaceId_linkId_occurredAt_contactInboxId_key"
+      ],
+      "reads": [
+        "n|tbl|public.MagicLinkStat",
+        "n|sch|public",
+        "e|col|public.MagicLinkStat.workspaceId",
+        "e|col|public.MagicLinkStat.linkId",
+        "e|col|public.MagicLinkStat.occurredAt",
+        "e|col|public.MagicLinkStat.contactInboxId"
+      ],
+      "sharedWrites": [
+        "e|uniqueness|public.MagicLinkStat.contactInboxId.linkId.occurredAt.workspaceId"
+      ]
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "RefLinkStat",
+        "RefLinkStat_workspaceId_linkId_occurredAt_contactInboxId_key"
+      ],
+      "writes": [
+        "s|idx|public.RefLinkStat_workspaceId_linkId_occurredAt_contactInboxId_key",
+        "n|idx|public.RefLinkStat_workspaceId_linkId_occurredAt_contactInboxId_key",
+        "e|idx|public.RefLinkStat_workspaceId_linkId_occurredAt_contactInboxId_key",
+        "n|rel|public.RefLinkStat_workspaceId_linkId_occurredAt_contactInboxId_key"
+      ],
+      "reads": [
+        "n|tbl|public.RefLinkStat",
+        "n|sch|public",
+        "e|col|public.RefLinkStat.workspaceId",
+        "e|col|public.RefLinkStat.linkId",
+        "e|col|public.RefLinkStat.occurredAt",
+        "e|col|public.RefLinkStat.contactInboxId"
+      ],
+      "sharedWrites": [
+        "e|uniqueness|public.RefLinkStat.contactInboxId.linkId.occurredAt.workspaceId"
+      ]
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "SequenceDispatch",
+        "SequenceDispatch_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.SequenceDispatch_id_idx",
+        "n|idx|public.SequenceDispatch_id_idx",
+        "e|idx|public.SequenceDispatch_id_idx",
+        "n|rel|public.SequenceDispatch_id_idx"
+      ],
+      "reads": [
+        "e|tbl|public.SequenceDispatch",
+        "n|sch|public",
+        "e|col|public.SequenceDispatch.id"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "SequenceDispatch",
+        "SequenceDispatch_pending_runAtMs_idx"
+      ],
+      "writes": [
+        "s|idx|public.SequenceDispatch_pending_runAtMs_idx",
+        "n|idx|public.SequenceDispatch_pending_runAtMs_idx",
+        "e|idx|public.SequenceDispatch_pending_runAtMs_idx",
+        "n|rel|public.SequenceDispatch_pending_runAtMs_idx"
+      ],
+      "reads": [
+        "e|tbl|public.SequenceDispatch",
+        "n|sch|public",
+        "e|col|public.SequenceDispatch.runAtMs"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "SequenceDispatch",
+        "SequenceDispatch_pending_bucket_runAtMs_idx"
+      ],
+      "writes": [
+        "s|idx|public.SequenceDispatch_pending_bucket_runAtMs_idx",
+        "n|idx|public.SequenceDispatch_pending_bucket_runAtMs_idx",
+        "e|idx|public.SequenceDispatch_pending_bucket_runAtMs_idx",
+        "n|rel|public.SequenceDispatch_pending_bucket_runAtMs_idx"
+      ],
+      "reads": [
+        "e|tbl|public.SequenceDispatch",
+        "n|sch|public",
+        "e|col|public.SequenceDispatch.bucket",
+        "e|col|public.SequenceDispatch.runAtMs"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "SequenceDispatch",
+        "SequenceDispatch_enrollmentId_workspaceId_idx"
+      ],
+      "writes": [
+        "s|idx|public.SequenceDispatch_enrollmentId_workspaceId_idx",
+        "n|idx|public.SequenceDispatch_enrollmentId_workspaceId_idx",
+        "e|idx|public.SequenceDispatch_enrollmentId_workspaceId_idx",
+        "n|rel|public.SequenceDispatch_enrollmentId_workspaceId_idx"
+      ],
+      "reads": [
+        "e|tbl|public.SequenceDispatch",
+        "n|sch|public",
+        "e|col|public.SequenceDispatch.enrollmentId",
+        "e|col|public.SequenceDispatch.workspaceId"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "SequenceDispatch",
+        "SequenceDispatch_terminal_updatedAt_idx"
+      ],
+      "writes": [
+        "s|idx|public.SequenceDispatch_terminal_updatedAt_idx",
+        "n|idx|public.SequenceDispatch_terminal_updatedAt_idx",
+        "e|idx|public.SequenceDispatch_terminal_updatedAt_idx",
+        "n|rel|public.SequenceDispatch_terminal_updatedAt_idx"
+      ],
+      "reads": [
+        "e|tbl|public.SequenceDispatch",
+        "n|sch|public",
+        "e|col|public.SequenceDispatch.updatedAt"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "User",
+        "tenantId"
+      ],
+      "writes": [
+        "s|col|public.User.tenantId",
+        "n|col|public.User.tenantId",
+        "e|col|public.User.tenantId"
+      ],
+      "reads": [
+        "n|tbl|public.User",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactOnBroadcast",
+        "delivered"
+      ],
+      "writes": [
+        "s|col|public.ContactOnBroadcast.delivered",
+        "n|col|public.ContactOnBroadcast.delivered",
+        "e|col|public.ContactOnBroadcast.delivered"
+      ],
+      "reads": [
+        "n|tbl|public.ContactOnBroadcast",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactOnBroadcast",
+        "seen"
+      ],
+      "writes": [
+        "s|col|public.ContactOnBroadcast.seen",
+        "n|col|public.ContactOnBroadcast.seen",
+        "e|col|public.ContactOnBroadcast.seen"
+      ],
+      "reads": [
+        "n|tbl|public.ContactOnBroadcast",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactOnBroadcast",
+        "clicked"
+      ],
+      "writes": [
+        "s|col|public.ContactOnBroadcast.clicked",
+        "n|col|public.ContactOnBroadcast.clicked",
+        "e|col|public.ContactOnBroadcast.clicked"
+      ],
+      "reads": [
+        "n|tbl|public.ContactOnBroadcast",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactOnBroadcast",
+        "failed"
+      ],
+      "writes": [
+        "s|col|public.ContactOnBroadcast.failed",
+        "n|col|public.ContactOnBroadcast.failed",
+        "e|col|public.ContactOnBroadcast.failed"
+      ],
+      "reads": [
+        "n|tbl|public.ContactOnBroadcast",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactOnSequence",
+        "errorCount"
+      ],
+      "writes": [
+        "s|col|public.ContactOnSequence.errorCount",
+        "n|col|public.ContactOnSequence.errorCount",
+        "e|col|public.ContactOnSequence.errorCount"
+      ],
+      "reads": [
+        "n|tbl|public.ContactOnSequence",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "CustomDomain",
+        "tenantId"
+      ],
+      "writes": [
+        "s|col|public.CustomDomain.tenantId",
+        "n|col|public.CustomDomain.tenantId",
+        "e|col|public.CustomDomain.tenantId"
+      ],
+      "reads": [
+        "n|tbl|public.CustomDomain",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Sequence",
+        "openRate"
+      ],
+      "writes": [
+        "s|col|public.Sequence.openRate",
+        "n|col|public.Sequence.openRate",
+        "e|col|public.Sequence.openRate"
+      ],
+      "reads": [
+        "n|tbl|public.Sequence",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Sequence",
+        "ctr"
+      ],
+      "writes": [
+        "s|col|public.Sequence.ctr",
+        "n|col|public.Sequence.ctr",
+        "e|col|public.Sequence.ctr"
+      ],
+      "reads": [
+        "n|tbl|public.Sequence",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Workspace",
+        "tenantId"
+      ],
+      "writes": [
+        "s|col|public.Workspace.tenantId",
+        "n|col|public.Workspace.tenantId",
+        "e|col|public.Workspace.tenantId"
+      ],
+      "reads": [
+        "n|tbl|public.Workspace",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "CustomDomain",
+        "userId"
+      ],
+      "writes": [
+        "s|col|public.CustomDomain.userId",
+        "n|col|public.CustomDomain.userId",
+        "e|col|public.CustomDomain.userId"
+      ],
+      "reads": [
+        "n|tbl|public.CustomDomain",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_pk",
+      "statementTarget": [
+        "table",
+        "public",
+        "ContactOnSequence"
+      ],
+      "writes": [
+        "s|pk|public.ContactOnSequence"
+      ],
+      "reads": [
+        "n|tbl|public.ContactOnSequence",
+        "n|sch|public",
+        "n|col|public.ContactOnSequence.id"
+      ],
+      "sharedWrites": [
+        "e|uniqueness|public.ContactOnSequence.id.workspaceId"
+      ]
+    },
+    {
+      "statementType": "alter_pk",
+      "statementTarget": [
+        "table",
+        "public",
+        "SequenceDispatch"
+      ],
+      "writes": [
+        "s|pk|public.SequenceDispatch"
+      ],
+      "reads": [
+        "n|tbl|public.SequenceDispatch",
+        "n|sch|public",
+        "n|col|public.SequenceDispatch.id"
+      ],
+      "sharedWrites": [
+        "e|uniqueness|public.SequenceDispatch.id.workspaceId"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "SequenceDispatch",
+        "status"
+      ],
+      "writes": [
+        "s|colprop|public.SequenceDispatch.status.notNull",
+        "s|colprop|public.SequenceDispatch.status.default"
+      ],
+      "reads": [
+        "n|tbl|public.SequenceDispatch",
+        "n|sch|public",
+        "n|col|public.SequenceDispatch.status"
+      ],
+      "sqlHash": "53f9c5311067f4bd"
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "User",
+        "User_email_tenant_key"
+      ],
+      "writes": [
+        "s|idx|public.User_email_tenant_key",
+        "n|idx|public.User_email_tenant_key",
+        "e|idx|public.User_email_tenant_key",
+        "n|rel|public.User_email_tenant_key"
+      ],
+      "reads": [
+        "n|tbl|public.User",
+        "n|sch|public",
+        "n|col|public.User.email",
+        "n|col|public.User.tenantId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "User",
+        "User_tenantId_idx"
+      ],
+      "writes": [
+        "s|idx|public.User_tenantId_idx",
+        "n|idx|public.User_tenantId_idx",
+        "e|idx|public.User_tenantId_idx",
+        "n|rel|public.User_tenantId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.User",
+        "n|sch|public",
+        "n|col|public.User.tenantId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "CustomDomain",
+        "CustomDomain_tenantId_key"
+      ],
+      "writes": [
+        "s|idx|public.CustomDomain_tenantId_key",
+        "n|idx|public.CustomDomain_tenantId_key",
+        "e|idx|public.CustomDomain_tenantId_key",
+        "n|rel|public.CustomDomain_tenantId_key"
+      ],
+      "reads": [
+        "n|tbl|public.CustomDomain",
+        "n|sch|public",
+        "n|col|public.CustomDomain.tenantId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Tenant",
+        "Tenant_ownerId_key"
+      ],
+      "writes": [
+        "s|idx|public.Tenant_ownerId_key",
+        "n|idx|public.Tenant_ownerId_key",
+        "e|idx|public.Tenant_ownerId_key",
+        "n|rel|public.Tenant_ownerId_key"
+      ],
+      "reads": [
+        "n|tbl|public.Tenant",
+        "n|sch|public",
+        "n|col|public.Tenant.ownerId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Tenant",
+        "Tenant_slug_key"
+      ],
+      "writes": [
+        "s|idx|public.Tenant_slug_key",
+        "n|idx|public.Tenant_slug_key",
+        "e|idx|public.Tenant_slug_key",
+        "n|rel|public.Tenant_slug_key"
+      ],
+      "reads": [
+        "n|tbl|public.Tenant",
+        "n|sch|public",
+        "n|col|public.Tenant.slug"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "MagicLinkStat",
+        "MagicLinkStat_workspaceId_linkId_occurredAt_idx"
+      ],
+      "writes": [
+        "s|idx|public.MagicLinkStat_workspaceId_linkId_occurredAt_idx",
+        "n|idx|public.MagicLinkStat_workspaceId_linkId_occurredAt_idx",
+        "e|idx|public.MagicLinkStat_workspaceId_linkId_occurredAt_idx",
+        "n|rel|public.MagicLinkStat_workspaceId_linkId_occurredAt_idx"
+      ],
+      "reads": [
+        "n|tbl|public.MagicLinkStat",
+        "n|sch|public",
+        "n|col|public.MagicLinkStat.workspaceId",
+        "n|col|public.MagicLinkStat.linkId",
+        "n|col|public.MagicLinkStat.occurredAt"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "RefLinkStat",
+        "RefLinkStat_workspaceId_linkId_occurredAt_idx"
+      ],
+      "writes": [
+        "s|idx|public.RefLinkStat_workspaceId_linkId_occurredAt_idx",
+        "n|idx|public.RefLinkStat_workspaceId_linkId_occurredAt_idx",
+        "e|idx|public.RefLinkStat_workspaceId_linkId_occurredAt_idx",
+        "n|rel|public.RefLinkStat_workspaceId_linkId_occurredAt_idx"
+      ],
+      "reads": [
+        "n|tbl|public.RefLinkStat",
+        "n|sch|public",
+        "n|col|public.RefLinkStat.workspaceId",
+        "n|col|public.RefLinkStat.linkId",
+        "n|col|public.RefLinkStat.occurredAt"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "SequenceDispatch",
+        "SequenceDispatch_enrollmentId_idx"
+      ],
+      "writes": [
+        "s|idx|public.SequenceDispatch_enrollmentId_idx",
+        "n|idx|public.SequenceDispatch_enrollmentId_idx",
+        "e|idx|public.SequenceDispatch_enrollmentId_idx",
+        "n|rel|public.SequenceDispatch_enrollmentId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.SequenceDispatch",
+        "n|sch|public",
+        "n|col|public.SequenceDispatch.enrollmentId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Workspace",
+        "Workspace_tenantId_idx"
+      ],
+      "writes": [
+        "s|idx|public.Workspace_tenantId_idx",
+        "n|idx|public.Workspace_tenantId_idx",
+        "e|idx|public.Workspace_tenantId_idx",
+        "n|rel|public.Workspace_tenantId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.Workspace.tenantId"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "User"
+      ],
+      "writes": [
+        "s|fk|public.User.User_tenantId_Tenant_id_fkey",
+        "n|fk|public.User.User_tenantId_Tenant_id_fkey",
+        "e|fk|public.User.User_tenantId_Tenant_id_fkey",
+        "n|con|public.User.User_tenantId_Tenant_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.User",
+        "n|sch|public",
+        "n|tbl|public.Tenant",
+        "n|sch|public",
+        "n|col|public.User.tenantId",
+        "n|col|public.Tenant.id",
+        "e|uniqueness|public.Tenant.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "CustomDomain"
+      ],
+      "writes": [
+        "s|fk|public.CustomDomain.CustomDomain_tenantId_Tenant_id_fkey",
+        "n|fk|public.CustomDomain.CustomDomain_tenantId_Tenant_id_fkey",
+        "e|fk|public.CustomDomain.CustomDomain_tenantId_Tenant_id_fkey",
+        "n|con|public.CustomDomain.CustomDomain_tenantId_Tenant_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.CustomDomain",
+        "n|sch|public",
+        "n|tbl|public.Tenant",
+        "n|sch|public",
+        "n|col|public.CustomDomain.tenantId",
+        "n|col|public.Tenant.id",
+        "e|uniqueness|public.Tenant.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Tenant"
+      ],
+      "writes": [
+        "s|fk|public.Tenant.Tenant_ownerId_User_id_fkey",
+        "n|fk|public.Tenant.Tenant_ownerId_User_id_fkey",
+        "e|fk|public.Tenant.Tenant_ownerId_User_id_fkey",
+        "n|con|public.Tenant.Tenant_ownerId_User_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.Tenant",
+        "n|sch|public",
+        "n|tbl|public.User",
+        "n|sch|public",
+        "n|col|public.Tenant.ownerId",
+        "n|col|public.User.id",
+        "e|uniqueness|public.User.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "SequenceDispatch"
+      ],
+      "writes": [
+        "s|fk|public.SequenceDispatch.SequenceDispatch_enrollmentId_ContactOnSequence_id_fkey",
+        "n|fk|public.SequenceDispatch.SequenceDispatch_enrollmentId_ContactOnSequence_id_fkey",
+        "e|fk|public.SequenceDispatch.SequenceDispatch_enrollmentId_ContactOnSequence_id_fkey",
+        "n|con|public.SequenceDispatch.SequenceDispatch_enrollmentId_ContactOnSequence_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.SequenceDispatch",
+        "n|sch|public",
+        "n|tbl|public.ContactOnSequence",
+        "n|sch|public",
+        "n|col|public.SequenceDispatch.enrollmentId",
+        "n|col|public.ContactOnSequence.id",
+        "e|uniqueness|public.ContactOnSequence.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Workspace"
+      ],
+      "writes": [
+        "s|fk|public.Workspace.Workspace_tenantId_Tenant_id_fkey",
+        "n|fk|public.Workspace.Workspace_tenantId_Tenant_id_fkey",
+        "e|fk|public.Workspace.Workspace_tenantId_Tenant_id_fkey",
+        "n|con|public.Workspace.Workspace_tenantId_Tenant_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|tbl|public.Tenant",
+        "n|sch|public",
+        "n|col|public.Workspace.tenantId",
+        "n|col|public.Tenant.id",
+        "e|uniqueness|public.Tenant.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "Tenant",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "User",
+        "name": "tenantId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactOnBroadcast",
+        "name": "delivered",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactOnBroadcast",
+        "name": "seen",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactOnBroadcast",
+        "name": "clicked",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactOnBroadcast",
+        "name": "failed",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactOnSequence",
+        "name": "errorCount",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "CustomDomain",
+        "name": "tenantId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Tenant",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Tenant",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Tenant",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Tenant",
+        "name": "ownerId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Tenant",
+        "name": "slug",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Tenant",
+        "name": "status",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'active'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Tenant",
+        "name": "disabledReason",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Tenant",
+        "name": "brandName",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Tenant",
+        "name": "logoLightPath",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Tenant",
+        "name": "logoDarkPath",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Tenant",
+        "name": "faviconPath",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Tenant",
+        "name": "customCss",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Tenant",
+        "name": "customJs",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Tenant",
+        "name": "theme",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Tenant",
+        "name": "storageUrl",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Tenant",
+        "name": "policyUrl",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Tenant",
+        "name": "termsOfServiceUrl",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Tenant",
+        "name": "signupEmailTemplate",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Tenant",
+        "name": "forgotPasswordEmailTemplate",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Tenant",
+        "name": "magicLinkEmailTemplate",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Sequence",
+        "name": "openRate",
+        "type": "double precision",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Sequence",
+        "name": "ctr",
+        "type": "double precision",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Workspace",
+        "name": "tenantId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "User",
+        "name": "User_email_tenant_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "email",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "tenantId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "User",
+        "name": "User_tenantId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenantId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "CustomDomain",
+        "name": "CustomDomain_tenantId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenantId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Tenant",
+        "name": "Tenant_ownerId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "ownerId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "\"ownerId\" IS NOT NULL",
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Tenant",
+        "name": "Tenant_slug_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "slug",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "\"slug\" IS NOT NULL",
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "MagicLinkStat",
+        "name": "MagicLinkStat_workspaceId_linkId_occurredAt_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "linkId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "occurredAt",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "RefLinkStat",
+        "name": "RefLinkStat_workspaceId_linkId_occurredAt_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "linkId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "occurredAt",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "SequenceDispatch",
+        "name": "SequenceDispatch_enrollmentId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "enrollmentId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Workspace",
+        "name": "Workspace_tenantId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenantId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "User",
+        "name": "User_tenantId_Tenant_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "tenantId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Tenant",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "CustomDomain",
+        "name": "CustomDomain_tenantId_Tenant_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "tenantId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Tenant",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Tenant",
+        "name": "Tenant_ownerId_User_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "ownerId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "User",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "SequenceDispatch",
+        "name": "SequenceDispatch_enrollmentId_ContactOnSequence_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "enrollmentId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "ContactOnSequence",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Workspace",
+        "name": "Workspace_tenantId_Tenant_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "tenantId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Tenant",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Tenant",
+        "name": "Tenant_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"PlatformSetting\"]"
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"IntegrationMailerLite\"]"
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"IntegrationDrip\"]"
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"IntegrationMoosend\"]"
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"IntegrationSendGrid\"]"
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"IntegrationKlaviyo\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"CustomDomain\",\"userId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformSetting\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformSetting\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformSetting\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformSetting\",\"userId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformSetting\",\"brandName\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformSetting\",\"logoLightPath\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformSetting\",\"logoDarkPath\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformSetting\",\"faviconPath\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformSetting\",\"customCss\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformSetting\",\"customJs\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformSetting\",\"theme\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformSetting\",\"isEnabled\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformSetting\",\"disabledReason\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformSetting\",\"storageUrl\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformSetting\",\"policyUrl\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformSetting\",\"termsOfServiceUrl\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformSetting\",\"signupEmailTemplate\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformSetting\",\"forgotPasswordEmailTemplate\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformSetting\",\"magicLinkEmailTemplate\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationMailerLite\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationMailerLite\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationMailerLite\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationMailerLite\",\"workspaceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationMailerLite\",\"integrationId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationMailerLite\",\"auth\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationDrip\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationDrip\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationDrip\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationDrip\",\"workspaceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationDrip\",\"integrationId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationDrip\",\"auth\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationMoosend\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationMoosend\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationMoosend\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationMoosend\",\"workspaceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationMoosend\",\"integrationId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationMoosend\",\"auth\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationSendGrid\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationSendGrid\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationSendGrid\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationSendGrid\",\"workspaceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationSendGrid\",\"integrationId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationSendGrid\",\"auth\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationKlaviyo\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationKlaviyo\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationKlaviyo\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationKlaviyo\",\"workspaceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationKlaviyo\",\"integrationId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationKlaviyo\",\"auth\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"User_email_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"CustomDomain_userId_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"IntegrationMailerLite_integrationId_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"IntegrationMailerLite_workspaceId_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"IntegrationDrip_integrationId_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"IntegrationDrip_workspaceId_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"IntegrationMoosend_workspaceId_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"IntegrationMoosend_integrationId_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"IntegrationSendGrid_integrationId_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"IntegrationSendGrid_workspaceId_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"MagicLinkStat_workspaceId_linkId_occurredAt_contactInboxId_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"RefLinkStat_workspaceId_linkId_occurredAt_contactInboxId_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"SequenceDispatch_id_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"SequenceDispatch_pending_runAtMs_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"SequenceDispatch_pending_bucket_runAtMs_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"SequenceDispatch_enrollmentId_workspaceId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"SequenceDispatch_terminal_updatedAt_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"IntegrationKlaviyo_workspaceId_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"IntegrationKlaviyo_integrationId_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"CustomDomain\",\"CustomDomain_userId_User_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"PlatformSetting\",\"PlatformSetting_userId_User_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"IntegrationMailerLite\",\"IntegrationMailerLite_workspaceId_Workspace_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"IntegrationMailerLite\",\"IntegrationMailerLite_integrationId_Integration_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"IntegrationDrip\",\"IntegrationDrip_workspaceId_Workspace_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"IntegrationDrip\",\"IntegrationDrip_integrationId_Integration_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"IntegrationMoosend\",\"IntegrationMoosend_workspaceId_Workspace_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"IntegrationMoosend\",\"IntegrationMoosend_integrationId_Integration_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"IntegrationSendGrid\",\"IntegrationSendGrid_workspaceId_Workspace_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"IntegrationSendGrid\",\"IntegrationSendGrid_integrationId_Integration_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"SequenceDispatch\",\"SequenceDispatch_enrollment_workspace_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"IntegrationKlaviyo\",\"IntegrationKlaviyo_workspaceId_Workspace_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"IntegrationKlaviyo\",\"IntegrationKlaviyo_integrationId_Integration_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"PlatformSetting\",\"PlatformSetting_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"IntegrationMailerLite\",\"IntegrationMailerLite_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"IntegrationDrip\",\"IntegrationDrip_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"IntegrationMoosend\",\"IntegrationMoosend_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"IntegrationSendGrid\",\"IntegrationSendGrid_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"IntegrationKlaviyo\",\"IntegrationKlaviyo_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "uniques\u0000[\"public\",\"PlatformSetting\",\"PlatformSetting_userId_key\"]"
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"SequenceDispatch\",\"status\"]",
+      "set": {
+        "notNull": false,
+        "default": null
+      }
+    },
+    {
+      "op": "alter",
+      "key": "pks\u0000[\"public\",\"ContactOnSequence\",\"ContactOnSequence_pkey\"]",
+      "set": {
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false
+      }
+    },
+    {
+      "op": "alter",
+      "key": "pks\u0000[\"public\",\"SequenceDispatch\",\"SequenceDispatch_pkey\"]",
+      "set": {
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false
+      }
+    }
+  ]
+}

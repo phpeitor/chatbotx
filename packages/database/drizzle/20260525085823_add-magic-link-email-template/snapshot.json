@@ -1,0 +1,158 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "1990f901-3ae9-4683-8178-cd2947b95bb4",
+  "prevIds": [
+    "591f65bb-3688-4d0a-8146-d0bcb53f868c"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "PlatformSetting",
+        "signupEmailTemplate"
+      ],
+      "writes": [
+        "s|col|public.PlatformSetting.signupEmailTemplate",
+        "n|col|public.PlatformSetting.signupEmailTemplate",
+        "e|col|public.PlatformSetting.signupEmailTemplate"
+      ],
+      "reads": [
+        "n|tbl|public.PlatformSetting",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "PlatformSetting",
+        "forgotPasswordEmailTemplate"
+      ],
+      "writes": [
+        "s|col|public.PlatformSetting.forgotPasswordEmailTemplate",
+        "n|col|public.PlatformSetting.forgotPasswordEmailTemplate",
+        "e|col|public.PlatformSetting.forgotPasswordEmailTemplate"
+      ],
+      "reads": [
+        "n|tbl|public.PlatformSetting",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "PlatformSetting",
+        "magicLinkEmailTemplate"
+      ],
+      "writes": [
+        "s|col|public.PlatformSetting.magicLinkEmailTemplate",
+        "n|col|public.PlatformSetting.magicLinkEmailTemplate",
+        "e|col|public.PlatformSetting.magicLinkEmailTemplate"
+      ],
+      "reads": [
+        "n|tbl|public.PlatformSetting",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "CustomDomain"
+      ],
+      "writes": [
+        "s|fk|public.CustomDomain.CustomDomain_userId_User_id_fkey",
+        "n|fk|public.CustomDomain.CustomDomain_userId_User_id_fkey",
+        "e|fk|public.CustomDomain.CustomDomain_userId_User_id_fkey",
+        "n|con|public.CustomDomain.CustomDomain_userId_User_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.CustomDomain",
+        "n|sch|public",
+        "n|tbl|public.User",
+        "n|sch|public",
+        "n|col|public.CustomDomain.userId",
+        "n|col|public.User.id",
+        "e|uniqueness|public.User.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformSetting",
+        "name": "signupEmailTemplate",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformSetting",
+        "name": "forgotPasswordEmailTemplate",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformSetting",
+        "name": "magicLinkEmailTemplate",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "CustomDomain",
+        "name": "CustomDomain_userId_User_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "userId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "User",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    }
+  ]
+}

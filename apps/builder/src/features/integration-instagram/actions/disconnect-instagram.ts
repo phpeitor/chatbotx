@@ -1,0 +1,68 @@
+import {
+  instagramIntegrationService,
+  messengerIntegrationService,
+  workspaceService,
+} from "@chatbotx.io/business"
+import { auditService } from "@chatbotx.io/business/audit"
+import { notFoundException } from "@chatbotx.io/business/errors"
+import type { InstagramAuthValue } from "@chatbotx.io/integration-instagram"
+import { integrations } from "@/integration"
+import { logger } from "@/lib/log"
+
+export const disconnectInstagram = async (ctx: {
+  workspaceId: string
+  integrationInstagramId: string
+}) => {
+  const [integrationInstagram, workspace] = await Promise.all([
+    instagramIntegrationService.findByIdForWorkspace({
+      id: ctx.integrationInstagramId,
+      workspaceId: ctx.workspaceId,
+    }),
+    workspaceService.findById({ id: ctx.workspaceId }),
+  ])
+
+  if (!integrationInstagram) {
+    throw notFoundException("Instagram channel not found")
+  }
+
+  const authValue = integrationInstagram.auth as InstagramAuthValue
+  const isFacebook = integrationInstagram.type === "facebook"
+
+  try {
+    if (isFacebook) {
+      const hasMessengerSibling =
+        await messengerIntegrationService.existsForPage({
+          pageId: authValue.metadata.pageId,
+          clientId: authValue.clientId,
+        })
+
+      if (!hasMessengerSibling) {
+        await integrations.instagramFacebook.disconnect(authValue)
+      }
+    } else {
+      await integrations.instagram.disconnect(authValue)
+    }
+  } catch (error) {
+    // A failed unsubscribe never keeps the channel: Meta can apply the
+    // unsubscribe and still fail the call (seen with Unified Login).
+    logger.warn(
+      {
+        err: error instanceof Error ? error.message : String(error),
+        integrationInstagramId: integrationInstagram.id,
+      },
+      "Instagram disconnect API call failed — proceeding with local cleanup",
+    )
+  }
+
+  await instagramIntegrationService.disconnectChannel({
+    integration: integrationInstagram,
+    workspaceId: ctx.workspaceId,
+    ownerId: workspace.ownerId,
+  })
+
+  await auditService.record({
+    workspaceId: ctx.workspaceId,
+    action: "disconnect",
+    detail: `disconnected the Instagram channel (#${integrationInstagram.id})`,
+  })
+}

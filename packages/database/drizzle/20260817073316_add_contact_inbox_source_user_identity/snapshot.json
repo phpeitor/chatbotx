@@ -1,0 +1,258 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "aadbcc32-0645-4cde-a9f9-057c6772b6fc",
+  "prevIds": [
+    "265fe71d-0e42-4868-95fe-e5ac76420134"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "importFormat"
+      ],
+      "writes": [
+        "s|enum|public.importFormat"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "importType"
+      ],
+      "writes": [
+        "s|enum|public.importType"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "DynamicImage"
+      ],
+      "writes": [
+        "s|tbl|public.DynamicImage",
+        "n|tbl|public.DynamicImage",
+        "e|tbl|public.DynamicImage",
+        "n|rel|public.DynamicImage",
+        "n|type|public.DynamicImage"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactInbox",
+        "sourceUserId"
+      ],
+      "writes": [
+        "s|col|public.ContactInbox.sourceUserId",
+        "n|col|public.ContactInbox.sourceUserId",
+        "e|col|public.ContactInbox.sourceUserId"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactInbox",
+        "sourceUsername"
+      ],
+      "writes": [
+        "s|col|public.ContactInbox.sourceUsername",
+        "n|col|public.ContactInbox.sourceUsername",
+        "e|col|public.ContactInbox.sourceUsername"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "ContactInbox",
+        "ContactInbox_inboxId_sourceUserId_key"
+      ],
+      "writes": [
+        "s|idx|public.ContactInbox_inboxId_sourceUserId_key",
+        "n|idx|public.ContactInbox_inboxId_sourceUserId_key",
+        "e|idx|public.ContactInbox_inboxId_sourceUserId_key",
+        "n|rel|public.ContactInbox_inboxId_sourceUserId_key"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public",
+        "n|col|public.ContactInbox.inboxId",
+        "n|col|public.ContactInbox.sourceUserId"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactInbox",
+        "name": "sourceUserId",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactInbox",
+        "name": "sourceUsername",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactInbox",
+        "name": "ContactInbox_inboxId_sourceUserId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "inboxId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "sourceUserId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "\"sourceUserId\" IS NOT NULL",
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"DynamicImage\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"DynamicImage\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"DynamicImage\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"DynamicImage\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"DynamicImage\",\"name\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"DynamicImage\",\"workspaceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"DynamicImage\",\"customFieldId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"DynamicImage\",\"data\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"DynamicImage\",\"backgroundUrl\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"DynamicImage\",\"enabled\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"DynamicImage_workspaceId_name_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"DynamicImage\",\"DynamicImage_workspaceId_Workspace_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"DynamicImage\",\"DynamicImage_customFieldId_CustomField_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"DynamicImage\",\"DynamicImage_pkey\"]"
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"public\",\"importFormat\"]",
+      "set": {
+        "values": [
+          "csv",
+          "xlsx",
+          "xls",
+          "json"
+        ]
+      }
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"public\",\"importType\"]",
+      "set": {
+        "values": [
+          "contacts",
+          "coupons",
+          "products",
+          "flow"
+        ]
+      }
+    }
+  ]
+}

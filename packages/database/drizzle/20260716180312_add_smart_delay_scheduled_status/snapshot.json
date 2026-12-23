@@ -1,0 +1,40 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "a9981f1d-9d5b-4956-9d62-682752d121d0",
+  "prevIds": [
+    "11706f70-db60-4abd-a098-097391ae9a0f"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "ContactOnSmartDelayStatus"
+      ],
+      "writes": [
+        "s|enum|public.ContactOnSmartDelayStatus"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"public\",\"ContactOnSmartDelayStatus\"]",
+      "set": {
+        "values": [
+          "pending",
+          "scheduled",
+          "completed",
+          "failed",
+          "canceled"
+        ]
+      }
+    }
+  ]
+}

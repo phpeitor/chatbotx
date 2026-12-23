@@ -1,0 +1,456 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "265fe71d-0e42-4868-95fe-e5ac76420134",
+  "prevIds": [
+    "c61482da-91ad-482b-b0d7-a7f0d4112566"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "DynamicImage"
+      ],
+      "writes": [
+        "s|tbl|public.DynamicImage",
+        "n|tbl|public.DynamicImage",
+        "e|tbl|public.DynamicImage",
+        "n|rel|public.DynamicImage",
+        "n|type|public.DynamicImage",
+        "n|rel|public.DynamicImage_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "AuditLog",
+        "AuditLog_workspaceId_createdAt_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.AuditLog_workspaceId_createdAt_id_idx",
+        "n|idx|public.AuditLog_workspaceId_createdAt_id_idx",
+        "e|idx|public.AuditLog_workspaceId_createdAt_id_idx",
+        "n|rel|public.AuditLog_workspaceId_createdAt_id_idx"
+      ],
+      "reads": [
+        "e|tbl|public.AuditLog",
+        "n|sch|public",
+        "e|col|public.AuditLog.workspaceId",
+        "e|col|public.AuditLog.createdAt",
+        "e|col|public.AuditLog.id"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "AuditLog",
+        "AuditLog_workspaceId_userId_createdAt_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.AuditLog_workspaceId_userId_createdAt_id_idx",
+        "n|idx|public.AuditLog_workspaceId_userId_createdAt_id_idx",
+        "e|idx|public.AuditLog_workspaceId_userId_createdAt_id_idx",
+        "n|rel|public.AuditLog_workspaceId_userId_createdAt_id_idx"
+      ],
+      "reads": [
+        "e|tbl|public.AuditLog",
+        "n|sch|public",
+        "e|col|public.AuditLog.workspaceId",
+        "e|col|public.AuditLog.userId",
+        "e|col|public.AuditLog.createdAt",
+        "e|col|public.AuditLog.id"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "AuditLog",
+        "ipAddress"
+      ],
+      "writes": [
+        "s|col|public.AuditLog.ipAddress",
+        "n|col|public.AuditLog.ipAddress",
+        "e|col|public.AuditLog.ipAddress"
+      ],
+      "reads": [
+        "n|tbl|public.AuditLog",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "AuditLog",
+        "userAgent"
+      ],
+      "writes": [
+        "s|col|public.AuditLog.userAgent",
+        "n|col|public.AuditLog.userAgent",
+        "e|col|public.AuditLog.userAgent"
+      ],
+      "reads": [
+        "n|tbl|public.AuditLog",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "AuditLog",
+        "source"
+      ],
+      "writes": [
+        "s|col|public.AuditLog.source",
+        "n|col|public.AuditLog.source",
+        "e|col|public.AuditLog.source"
+      ],
+      "reads": [
+        "n|tbl|public.AuditLog",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "DynamicImage",
+        "DynamicImage_workspaceId_name_key"
+      ],
+      "writes": [
+        "s|idx|public.DynamicImage_workspaceId_name_key",
+        "n|idx|public.DynamicImage_workspaceId_name_key",
+        "e|idx|public.DynamicImage_workspaceId_name_key",
+        "n|rel|public.DynamicImage_workspaceId_name_key"
+      ],
+      "reads": [
+        "n|tbl|public.DynamicImage",
+        "n|sch|public",
+        "n|col|public.DynamicImage.workspaceId",
+        "n|col|public.DynamicImage.name"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "DynamicImage"
+      ],
+      "writes": [
+        "s|fk|public.DynamicImage.DynamicImage_workspaceId_Workspace_id_fkey",
+        "n|fk|public.DynamicImage.DynamicImage_workspaceId_Workspace_id_fkey",
+        "e|fk|public.DynamicImage.DynamicImage_workspaceId_Workspace_id_fkey",
+        "n|con|public.DynamicImage.DynamicImage_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.DynamicImage",
+        "n|sch|public",
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.DynamicImage.workspaceId",
+        "n|col|public.Workspace.id",
+        "e|uniqueness|public.Workspace.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "DynamicImage"
+      ],
+      "writes": [
+        "s|fk|public.DynamicImage.DynamicImage_customFieldId_CustomField_id_fkey",
+        "n|fk|public.DynamicImage.DynamicImage_customFieldId_CustomField_id_fkey",
+        "e|fk|public.DynamicImage.DynamicImage_customFieldId_CustomField_id_fkey",
+        "n|con|public.DynamicImage.DynamicImage_customFieldId_CustomField_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.DynamicImage",
+        "n|sch|public",
+        "n|tbl|public.CustomField",
+        "n|sch|public",
+        "n|col|public.DynamicImage.customFieldId",
+        "n|col|public.CustomField.id",
+        "e|uniqueness|public.CustomField.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "DynamicImage",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "DynamicImage",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "DynamicImage",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "DynamicImage",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "DynamicImage",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "DynamicImage",
+        "name": "workspaceId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "DynamicImage",
+        "name": "customFieldId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "DynamicImage",
+        "name": "data",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "DynamicImage",
+        "name": "backgroundUrl",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "DynamicImage",
+        "name": "enabled",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "DynamicImage",
+        "name": "DynamicImage_workspaceId_name_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "name",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "DynamicImage",
+        "name": "DynamicImage_workspaceId_Workspace_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspaceId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Workspace",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "DynamicImage",
+        "name": "DynamicImage_customFieldId_CustomField_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "customFieldId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "CustomField",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "DynamicImage",
+        "name": "DynamicImage_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"AuditLog\",\"ipAddress\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"AuditLog\",\"userAgent\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"AuditLog\",\"source\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"AuditLog_workspaceId_createdAt_id_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"AuditLog_workspaceId_userId_createdAt_id_idx\"]"
+    }
+  ]
+}
