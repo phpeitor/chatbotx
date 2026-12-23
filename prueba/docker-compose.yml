@@ -1,0 +1,184 @@
+# ChatbotX Community (imagenes oficiales, sin modificar) - entorno de PRUEBA de GEA.
+# Solo escucha en 127.0.0.1: se entra por tunel SSH. Ver LEEME.md
+name: omnichannel-prueba
+
+x-log: &log
+  restart: unless-stopped
+  logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
+
+x-env: &env
+  TZ: America/Lima
+  BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?}
+  BETTER_AUTH_URL: https://omnichannel.metadatape.com
+  NEXT_PUBLIC_BUILDER_URL: https://omnichannel.metadatape.com
+  NEXT_PUBLIC_EDITION: community
+  PLATFORM_ADMIN_EMAIL: ${ADMIN_EMAIL:?}
+  AUTH_DISABLE_SIGNUP: "true"
+  DATABASE_URL: postgresql://chatbotx:${POSTGRES_PASSWORD:?}@postgres:5432/chatbotx?schema=public
+  ENCRYPTION_KEY: ${ENCRYPTION_KEY:?}
+  REDIS_URL: redis://redis:6379
+  REALTIME_API_KEY: ${REALTIME_API_KEY:?}
+  REALTIME_BROADCAST_SECRET: ${REALTIME_BROADCAST_SECRET:?}
+  JAVASCRIPT_EXECUTOR_URL: http://javascript-executor:3210
+  JAVASCRIPT_EXECUTOR_TOKEN: ${JAVASCRIPT_EXECUTOR_TOKEN:?}
+  S3_ACCESS_KEY_ID: chatbotx
+  S3_SECRET_ACCESS_KEY: ${S3_SECRET:?}
+  S3_BUCKET: chatbotx
+  S3_REGION: us-west-2
+  S3_ENDPOINT: https://omnichannel.metadatape.com # publica: con ella se firman los enlaces del navegador
+  SMTP_SERVER: smtp://username:password@mailhog:1025
+  SMTP_FROM: no-reply@localhost
+  SCHEDULER_BUCKET_RANGE: 0-255
+  EXPO_PUSH_ENABLED: "false"
+  LOG_LEVEL: info
+
+services:
+  postgres:
+    <<: *log
+    image: timescale/timescaledb-ha:pg18.4-ts2.27.2-all
+    networks: [main]
+    environment:
+      POSTGRES_DB: chatbotx
+      POSTGRES_USER: chatbotx
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      TS_TUNE_MEMORY: 2GB
+      TS_TUNE_NUM_CPUS: "2"
+    volumes: [db-data:/home/postgres/pgdata]
+    mem_limit: 2g
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d chatbotx -U chatbotx"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  redis:
+    <<: *log
+    image: redis:8.8.0-alpine
+    networks: [main]
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: [redis-data:/data]
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  filesystem:
+    <<: *log
+    image: rustfs/rustfs:1.0.0-beta.8
+    networks: [main]
+    environment: { RUSTFS_ACCESS_KEY: chatbotx, RUSTFS_SECRET_KEY: "${S3_SECRET:?}" }
+    command: server /data
+    volumes: [filesystem-data:/data]
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://127.0.0.1:9000/health"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+
+  filesystem-init:
+    image: rustfs/rc:v0.1.22
+    networks: [main]
+    depends_on: { filesystem: { condition: service_healthy } }
+    environment: { RUSTFS_ACCESS_KEY: chatbotx, RUSTFS_SECRET_KEY: "${S3_SECRET:?}" }
+    entrypoint: >
+      /bin/sh -c "rc alias set local http://filesystem:9000
+      $${RUSTFS_ACCESS_KEY} $${RUSTFS_SECRET_KEY}; rc mb local/chatbotx
+      --ignore-existing; touch /tmp/empty && rc cp /tmp/empty
+      local/chatbotx/public/; rc anonymous set public local/chatbotx/public;"
+
+  mailhog: # buzon falso: atrapa los correos, no envia nada afuera
+    <<: *log
+    image: mailhog/mailhog:v1.0.1
+    networks: [main]
+    ports: ["127.0.0.1:8025:8025"]
+    mem_limit: 128m
+
+  builder:
+    <<: *log
+    image: ghcr.io/chatbotxio/chatbotx-builder:${VERSION:?}
+    networks: [main]
+    environment:
+      <<: *env
+      HOSTNAME: 0.0.0.0
+      RUN_DB_MIGRATE: "true"
+      RUN_DB_SEED: "true"
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      filesystem: { condition: service_healthy }
+    mem_limit: 2g
+    healthcheck:
+      # la imagen no trae curl
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 180s
+
+  worker:
+    <<: *log
+    image: ghcr.io/chatbotxio/chatbotx-worker:${VERSION:?}
+    networks: [main, js]
+    environment:
+      <<: *env
+      NODE_OPTIONS: "--max_old_space_size=2048"
+    depends_on:
+      builder: { condition: service_healthy }
+      javascript-executor: { condition: service_healthy }
+    mem_limit: 3g
+
+  javascript-executor:
+    <<: *log
+    image: ghcr.io/chatbotxio/chatbotx-javascript-executor:${VERSION:?}
+    networks: [js]
+    environment:
+      JAVASCRIPT_EXECUTOR_TOKEN: ${JAVASCRIPT_EXECUTOR_TOKEN:?}
+      MAX_CONCURRENCY: "2"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs: ["/tmp:size=16m,noexec,nosuid,nodev"]
+    pids_limit: 128
+    mem_limit: 512m
+    cpus: 2
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3210/health"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+
+  realtime:
+    <<: *log
+    image: ghcr.io/chatbotxio/chatbotx-realtime:${VERSION:?}
+    networks: [main]
+    environment:
+      <<: *env
+      # Reporta presencia por la red interna: la URL publica pide la clave de nginx (401)
+      NEXT_PUBLIC_BUILDER_URL: http://builder:3000
+    depends_on: { redis: { condition: service_healthy } }
+    mem_limit: 512m
+
+  web: # unica entrada
+    <<: *log
+    image: nginx:1.29-alpine
+    networks: [main]
+    ports: ["127.0.0.1:3123:80"]
+    volumes: ["./nginx.conf:/etc/nginx/conf.d/default.conf:ro"]
+    depends_on:
+      builder: { condition: service_healthy }
+      realtime: { condition: service_started }
+    mem_limit: 128m
+
+networks:
+  main:
+  js: { internal: true }
+
+volumes:
+  db-data:
+  redis-data:
+  filesystem-data:
