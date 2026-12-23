@@ -690,7 +690,7 @@ export const MessageInput = () => {
   // A phone call carries no typed messages: the server refuses them too.
   if (channel === "voice") {
     return (
-      <div className="m-3 shrink-0 rounded-xl border pt-2">
+      <div className="m-3 shrink-0 rounded-2xl border bg-card pt-2 shadow-sm transition-[border-color,box-shadow] focus-within:border-ring/70 focus-within:ring-[3px] focus-within:ring-ring/20">
         <div className="flex flex-col items-center justify-center gap-3 px-4 py-6 text-center">
           <p className="text-muted-foreground text-sm">
             {t("messages.voiceComposerDisabled")}
@@ -706,7 +706,7 @@ export const MessageInput = () => {
   const reviewBlock = conversation ? reviewComposerBlock(conversation) : null
   if (reviewBlock) {
     return (
-      <div className="m-3 shrink-0 rounded-xl border pt-2">
+      <div className="m-3 shrink-0 rounded-2xl border bg-card pt-2 shadow-sm transition-[border-color,box-shadow] focus-within:border-ring/70 focus-within:ring-[3px] focus-within:ring-ring/20">
         {tagGrid}
         <ReviewComposerNotice block={reviewBlock} />
         {translationSettingsEntry}
@@ -716,7 +716,7 @@ export const MessageInput = () => {
 
   if (isMetaDmWindowClosed) {
     return (
-      <div className="m-3 shrink-0 rounded-xl border pt-2">
+      <div className="m-3 shrink-0 rounded-2xl border bg-card pt-2 shadow-sm transition-[border-color,box-shadow] focus-within:border-ring/70 focus-within:ring-[3px] focus-within:ring-ring/20">
         {tagGrid}
         <div className="flex flex-col items-center justify-center gap-3 px-4 py-6 text-center">
           <p className="text-muted-foreground text-sm">
@@ -731,7 +731,7 @@ export const MessageInput = () => {
 
   if (isMessagingWindowClosed) {
     return (
-      <div className="m-3 shrink-0 rounded-xl border pt-2">
+      <div className="m-3 shrink-0 rounded-2xl border bg-card pt-2 shadow-sm transition-[border-color,box-shadow] focus-within:border-ring/70 focus-within:ring-[3px] focus-within:ring-ring/20">
         {tagGrid}
         <div className="flex flex-col items-center justify-center gap-3 px-4 py-6 text-center">
           <p className="text-muted-foreground text-sm">
@@ -754,7 +754,7 @@ export const MessageInput = () => {
   }
 
   return (
-    <div className="m-3 shrink-0 rounded-xl border pt-2">
+    <div className="m-3 shrink-0 rounded-2xl border bg-card pt-2 shadow-sm transition-[border-color,box-shadow] focus-within:border-ring/70 focus-within:ring-[3px] focus-within:ring-ring/20">
       {tagGrid}
       <Form {...form}>
         <form
@@ -840,7 +840,7 @@ export const MessageInput = () => {
                   <Textarea
                     aria-label={t("actions.typeMessage")}
                     autoComplete="off"
-                    className="h-16 resize-none border-0 px-1.5 py-1 shadow-none focus:ring-0 focus-visible:ring-0 dark:bg-neutral-900"
+                    className="h-16 resize-none border-0 px-1.5 py-1 shadow-none focus:ring-0 focus-visible:ring-0 dark:bg-transparent"
                     enterKeyHint={isTouchDevice ? "enter" : "send"}
                     placeholder={t("actions.messagePlaceholder")}
                     {...field}

@@ -213,8 +213,9 @@ export const MessageItem = (props: MessageItemProps) => {
   )
 
   const variants: Record<"left" | "right" | "full", string> = {
-    left: "px-4 py-3 rounded-xl bg-secondary",
-    right: "px-4 py-3 rounded-xl bg-primary text-primary-foreground",
+    left: "px-3.5 py-2.5 gea-burbuja gea-burbuja-entra",
+    right:
+      "px-3.5 py-2.5 gea-burbuja gea-burbuja-sale bg-primary text-primary-foreground",
     full: "text-center w-full text-muted-foreground",
   }
 
