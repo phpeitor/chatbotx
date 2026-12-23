@@ -1,0 +1,158 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "3c2039ca-1171-4a7e-8351-ea3c4a0c049c",
+  "prevIds": [
+    "80ed6d67-f1c6-4098-8fdf-59cfa368c8d6"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "ContactActiveHourly"
+      ],
+      "writes": [
+        "s|tbl|public.ContactActiveHourly",
+        "n|tbl|public.ContactActiveHourly",
+        "e|tbl|public.ContactActiveHourly",
+        "n|rel|public.ContactActiveHourly",
+        "n|type|public.ContactActiveHourly",
+        "n|rel|public.ContactActiveHourly_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "UserQuota",
+        "selectedTrialPlanId"
+      ],
+      "writes": [
+        "s|col|public.UserQuota.selectedTrialPlanId",
+        "n|col|public.UserQuota.selectedTrialPlanId",
+        "e|col|public.UserQuota.selectedTrialPlanId"
+      ],
+      "reads": [
+        "n|tbl|public.UserQuota",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "ContactActiveHourly",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactActiveHourly",
+        "name": "workspaceId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactActiveHourly",
+        "name": "contactId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactActiveHourly",
+        "name": "contactInboxId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactActiveHourly",
+        "name": "hourBucket",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactActiveHourly",
+        "name": "inboxId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactActiveHourly",
+        "name": "ContactActiveHourly_pkey",
+        "columns": [
+          "workspaceId",
+          "hourBucket",
+          "contactInboxId"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"UserQuota\",\"selectedTrialPlanId\"]"
+    }
+  ]
+}

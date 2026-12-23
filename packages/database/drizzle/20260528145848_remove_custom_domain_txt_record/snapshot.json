@@ -1,0 +1,276 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "47788099-2802-4fbb-9bcc-c5581a42561d",
+  "prevIds": [
+    "2837a2eb-228b-4d67-9094-c00454c0ed1b"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "ContactToTagChannel"
+      ],
+      "writes": [
+        "s|fk|public.ContactToTagChannel.ContactToTagChannel_tagChannelId_TagChannel_id_fkey",
+        "n|fk|public.ContactToTagChannel.ContactToTagChannel_tagChannelId_TagChannel_id_fkey",
+        "e|fk|public.ContactToTagChannel.ContactToTagChannel_tagChannelId_TagChannel_id_fkey",
+        "n|con|public.ContactToTagChannel.ContactToTagChannel_tagChannelId_TagChannel_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.ContactToTagChannel",
+        "n|sch|public",
+        "e|col|public.ContactToTagChannel.tagChannelId"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "ContactToTagChannel"
+      ],
+      "writes": [
+        "s|tbl|public.ContactToTagChannel",
+        "n|tbl|public.ContactToTagChannel",
+        "e|tbl|public.ContactToTagChannel",
+        "n|rel|public.ContactToTagChannel",
+        "n|type|public.ContactToTagChannel"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "TagChannel"
+      ],
+      "writes": [
+        "s|tbl|public.TagChannel",
+        "n|tbl|public.TagChannel",
+        "e|tbl|public.TagChannel",
+        "n|rel|public.TagChannel",
+        "n|type|public.TagChannel"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Tag",
+        "syncToMessenger"
+      ],
+      "writes": [
+        "s|col|public.Tag.syncToMessenger",
+        "n|col|public.Tag.syncToMessenger",
+        "e|col|public.Tag.syncToMessenger"
+      ],
+      "reads": [
+        "n|tbl|public.Tag",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "CustomDomain",
+        "txtRecord"
+      ],
+      "writes": [
+        "s|col|public.CustomDomain.txtRecord",
+        "n|col|public.CustomDomain.txtRecord",
+        "e|col|public.CustomDomain.txtRecord"
+      ],
+      "reads": [
+        "n|tbl|public.CustomDomain",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "IntegrationMessenger",
+        "syncTagEnabledAt"
+      ],
+      "writes": [
+        "s|col|public.IntegrationMessenger.syncTagEnabledAt",
+        "n|col|public.IntegrationMessenger.syncTagEnabledAt",
+        "e|col|public.IntegrationMessenger.syncTagEnabledAt"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationMessenger",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "IntegrationZalo",
+        "syncTagEnabledAt"
+      ],
+      "writes": [
+        "s|col|public.IntegrationZalo.syncTagEnabledAt",
+        "n|col|public.IntegrationZalo.syncTagEnabledAt",
+        "e|col|public.IntegrationZalo.syncTagEnabledAt"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationZalo",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Tag",
+        "name": "syncToMessenger",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"ContactToTagChannel\"]"
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"TagChannel\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"CustomDomain\",\"txtRecord\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactToTagChannel\",\"tagId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactToTagChannel\",\"tagChannelId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactToTagChannel\",\"contactInboxId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactToTagChannel\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationMessenger\",\"syncTagEnabledAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationZalo\",\"syncTagEnabledAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TagChannel\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TagChannel\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TagChannel\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TagChannel\",\"workspaceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TagChannel\",\"tagId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TagChannel\",\"channelType\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TagChannel\",\"integrationId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TagChannel\",\"externalLabelId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"ContactToTagChannel_contactInboxId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"ContactToTagChannel_tagId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"TagChannel_tag_integration_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"TagChannel_external_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"TagChannel_workspace_channel_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"TagChannel_integration_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"ContactToTagChannel\",\"ContactToTagChannel_tagId_Tag_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"ContactToTagChannel\",\"ContactToTagChannel_tagChannelId_TagChannel_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"ContactToTagChannel\",\"ContactToTagChannel_contactInboxId_ContactInbox_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"TagChannel\",\"TagChannel_workspaceId_Workspace_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"TagChannel\",\"TagChannel_tagId_Tag_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"ContactToTagChannel\",\"ContactToTagChannel_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"TagChannel\",\"TagChannel_pkey\"]"
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "611f376a-9a67-4f5c-9ca8-b2dba6172e6c",
+  "prevIds": [
+    "f3d560cc-11f9-4a11-8d72-f77ddb33da5d"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "ContactInbox",
+        "ContactInbox_channel_sourceId_key"
+      ],
+      "writes": [
+        "s|idx|public.ContactInbox_channel_sourceId_key",
+        "n|idx|public.ContactInbox_channel_sourceId_key",
+        "e|idx|public.ContactInbox_channel_sourceId_key",
+        "n|rel|public.ContactInbox_channel_sourceId_key"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public",
+        "e|col|public.ContactInbox.channel",
+        "e|col|public.ContactInbox.sourceId"
+      ],
+      "sharedWrites": [
+        "e|uniqueness|public.ContactInbox.channel.sourceId"
+      ]
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Inbox",
+        "Inbox_channel_sourceId_key"
+      ],
+      "writes": [
+        "s|idx|public.Inbox_channel_sourceId_key",
+        "n|idx|public.Inbox_channel_sourceId_key",
+        "e|idx|public.Inbox_channel_sourceId_key",
+        "n|rel|public.Inbox_channel_sourceId_key"
+      ],
+      "reads": [
+        "n|tbl|public.Inbox",
+        "n|sch|public",
+        "e|col|public.Inbox.channel",
+        "e|col|public.Inbox.sourceId"
+      ],
+      "sharedWrites": [
+        "e|uniqueness|public.Inbox.channel.sourceId"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "IntegrationMessenger",
+        "personaId"
+      ],
+      "writes": [
+        "s|col|public.IntegrationMessenger.personaId",
+        "n|col|public.IntegrationMessenger.personaId",
+        "e|col|public.IntegrationMessenger.personaId"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationMessenger",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "ContactInbox",
+        "ContactInbox_inboxId_sourceId_key"
+      ],
+      "writes": [
+        "s|idx|public.ContactInbox_inboxId_sourceId_key",
+        "n|idx|public.ContactInbox_inboxId_sourceId_key",
+        "e|idx|public.ContactInbox_inboxId_sourceId_key",
+        "n|rel|public.ContactInbox_inboxId_sourceId_key"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public",
+        "n|col|public.ContactInbox.inboxId",
+        "n|col|public.ContactInbox.sourceId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Inbox",
+        "Inbox_workspaceId_channel_sourceId_key"
+      ],
+      "writes": [
+        "s|idx|public.Inbox_workspaceId_channel_sourceId_key",
+        "n|idx|public.Inbox_workspaceId_channel_sourceId_key",
+        "e|idx|public.Inbox_workspaceId_channel_sourceId_key",
+        "n|rel|public.Inbox_workspaceId_channel_sourceId_key"
+      ],
+      "reads": [
+        "n|tbl|public.Inbox",
+        "n|sch|public",
+        "n|col|public.Inbox.workspaceId",
+        "n|col|public.Inbox.channel",
+        "n|col|public.Inbox.sourceId"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactInbox",
+        "name": "ContactInbox_inboxId_sourceId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "inboxId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "sourceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Inbox",
+        "name": "Inbox_workspaceId_channel_sourceId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "channel",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "sourceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationMessenger\",\"personaId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"ContactInbox_channel_sourceId_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"Inbox_channel_sourceId_key\"]"
+    }
+  ]
+}

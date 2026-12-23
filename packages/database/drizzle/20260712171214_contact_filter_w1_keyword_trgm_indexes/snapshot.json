@@ -1,0 +1,197 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "54d5310f-03ec-4c42-9e6a-8bb868b55d46",
+  "prevIds": [
+    "90a4bdde-003a-48da-b293-7d5ebc2bff26"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Contact",
+        "Contact_firstName_trgm_idx"
+      ],
+      "writes": [
+        "s|idx|public.Contact_firstName_trgm_idx",
+        "n|idx|public.Contact_firstName_trgm_idx",
+        "e|idx|public.Contact_firstName_trgm_idx",
+        "n|rel|public.Contact_firstName_trgm_idx"
+      ],
+      "reads": [
+        "n|tbl|public.Contact",
+        "n|sch|public",
+        "n|col|public.Contact.firstName"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Contact",
+        "Contact_lastName_trgm_idx"
+      ],
+      "writes": [
+        "s|idx|public.Contact_lastName_trgm_idx",
+        "n|idx|public.Contact_lastName_trgm_idx",
+        "e|idx|public.Contact_lastName_trgm_idx",
+        "n|rel|public.Contact_lastName_trgm_idx"
+      ],
+      "reads": [
+        "n|tbl|public.Contact",
+        "n|sch|public",
+        "n|col|public.Contact.lastName"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Contact",
+        "Contact_email_trgm_idx"
+      ],
+      "writes": [
+        "s|idx|public.Contact_email_trgm_idx",
+        "n|idx|public.Contact_email_trgm_idx",
+        "e|idx|public.Contact_email_trgm_idx",
+        "n|rel|public.Contact_email_trgm_idx"
+      ],
+      "reads": [
+        "n|tbl|public.Contact",
+        "n|sch|public",
+        "n|col|public.Contact.email"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Contact",
+        "Contact_phoneNumber_trgm_idx"
+      ],
+      "writes": [
+        "s|idx|public.Contact_phoneNumber_trgm_idx",
+        "n|idx|public.Contact_phoneNumber_trgm_idx",
+        "e|idx|public.Contact_phoneNumber_trgm_idx",
+        "n|rel|public.Contact_phoneNumber_trgm_idx"
+      ],
+      "reads": [
+        "n|tbl|public.Contact",
+        "n|sch|public",
+        "n|col|public.Contact.phoneNumber"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Contact",
+        "name": "Contact_firstName_trgm_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "firstName",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": {
+              "name": "gin_trgm_ops",
+              "default": false
+            }
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "gin",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Contact",
+        "name": "Contact_lastName_trgm_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "lastName",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": {
+              "name": "gin_trgm_ops",
+              "default": false
+            }
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "gin",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Contact",
+        "name": "Contact_email_trgm_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "email",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": {
+              "name": "gin_trgm_ops",
+              "default": false
+            }
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "gin",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Contact",
+        "name": "Contact_phoneNumber_trgm_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "phoneNumber",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": {
+              "name": "gin_trgm_ops",
+              "default": false
+            }
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "gin",
+        "entityType": "indexes"
+      }
+    }
+  ]
+}

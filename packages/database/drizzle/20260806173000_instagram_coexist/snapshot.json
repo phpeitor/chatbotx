@@ -1,0 +1,116 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "9976c2d4-70d6-4228-8165-9ca20823699d",
+  "prevIds": [
+    "01064b59-bd6f-4411-b7aa-a156cdcc1ba1"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "coexistChannel"
+      ],
+      "writes": [
+        "s|enum|public.coexistChannel"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "IntegrationInstagram",
+        "coexistEnabled"
+      ],
+      "writes": [
+        "s|col|public.IntegrationInstagram.coexistEnabled",
+        "n|col|public.IntegrationInstagram.coexistEnabled",
+        "e|col|public.IntegrationInstagram.coexistEnabled"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationInstagram",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "UserQuota",
+        "monthlyBotMessagesPeriodStart"
+      ],
+      "writes": [
+        "s|col|public.UserQuota.monthlyBotMessagesPeriodStart",
+        "n|col|public.UserQuota.monthlyBotMessagesPeriodStart",
+        "e|col|public.UserQuota.monthlyBotMessagesPeriodStart"
+      ],
+      "reads": [
+        "n|tbl|public.UserQuota",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "UserQuota",
+        "botMessagesTopUpGranted"
+      ],
+      "writes": [
+        "s|col|public.UserQuota.botMessagesTopUpGranted",
+        "n|col|public.UserQuota.botMessagesTopUpGranted",
+        "e|col|public.UserQuota.botMessagesTopUpGranted"
+      ],
+      "reads": [
+        "n|tbl|public.UserQuota",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationInstagram",
+        "name": "coexistEnabled",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"UserQuota\",\"monthlyBotMessagesPeriodStart\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"UserQuota\",\"botMessagesTopUpGranted\"]"
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"public\",\"coexistChannel\"]",
+      "set": {
+        "values": [
+          "whatsapp",
+          "messenger",
+          "instagram"
+        ]
+      }
+    }
+  ]
+}

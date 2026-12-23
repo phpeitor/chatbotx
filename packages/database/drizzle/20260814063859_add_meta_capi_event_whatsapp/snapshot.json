@@ -1,0 +1,38 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "aa8deed2-2a6a-4aef-976a-9124822d0fc9",
+  "prevIds": [
+    "dbcf1961-0a30-4909-98b6-0a1df00bdace"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_check",
+      "statementTarget": [
+        "table",
+        "public",
+        "MetaCapiEvent"
+      ],
+      "writes": [
+        "s|ck|public.MetaCapiEvent.MetaCapiEvent_channel_check"
+      ],
+      "reads": [
+        "n|tbl|public.MetaCapiEvent",
+        "n|sch|public",
+        "n|col|public.MetaCapiEvent.channel",
+        "e|col|public.MetaCapiEvent.channel"
+      ],
+      "sqlHash": "779b974a8f38cb90"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "checks\u0000[\"public\",\"MetaCapiEvent\",\"MetaCapiEvent_channel_check\"]",
+      "set": {
+        "value": "\"channel\" IN ('messenger', 'instagram', 'whatsapp')"
+      }
+    }
+  ]
+}

@@ -1,0 +1,455 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "b7994885-807e-4aeb-b987-9c8eda2539ca",
+  "prevIds": [
+    "729023c3-068e-494a-ba73-963576883a68"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "SystemField"
+      ],
+      "writes": [
+        "s|tbl|public.SystemField",
+        "n|tbl|public.SystemField",
+        "e|tbl|public.SystemField",
+        "n|rel|public.SystemField",
+        "n|type|public.SystemField"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "IntegrationInstagram",
+        "type"
+      ],
+      "writes": [
+        "s|col|public.IntegrationInstagram.type",
+        "n|col|public.IntegrationInstagram.type",
+        "e|col|public.IntegrationInstagram.type"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationInstagram",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Workspace",
+        "scheduledDeletionAt"
+      ],
+      "writes": [
+        "s|col|public.Workspace.scheduledDeletionAt",
+        "n|col|public.Workspace.scheduledDeletionAt",
+        "e|col|public.Workspace.scheduledDeletionAt"
+      ],
+      "reads": [
+        "n|tbl|public.Workspace",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactInbox",
+        "firstInteractionAt"
+      ],
+      "writes": [
+        "s|col|public.ContactInbox.firstInteractionAt",
+        "n|col|public.ContactInbox.firstInteractionAt",
+        "e|col|public.ContactInbox.firstInteractionAt"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactInbox",
+        "lastOutboundMessageAt"
+      ],
+      "writes": [
+        "s|col|public.ContactInbox.lastOutboundMessageAt",
+        "n|col|public.ContactInbox.lastOutboundMessageAt",
+        "e|col|public.ContactInbox.lastOutboundMessageAt"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactInbox",
+        "referral"
+      ],
+      "writes": [
+        "s|col|public.ContactInbox.referral",
+        "n|col|public.ContactInbox.referral",
+        "e|col|public.ContactInbox.referral"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactInbox",
+        "lastCommentMessageId"
+      ],
+      "writes": [
+        "s|col|public.ContactInbox.lastCommentMessageId",
+        "n|col|public.ContactInbox.lastCommentMessageId",
+        "e|col|public.ContactInbox.lastCommentMessageId"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactInbox",
+        "lastCommentMessageAt"
+      ],
+      "writes": [
+        "s|col|public.ContactInbox.lastCommentMessageAt",
+        "n|col|public.ContactInbox.lastCommentMessageAt",
+        "e|col|public.ContactInbox.lastCommentMessageAt"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactInbox",
+        "consecutiveFailedReply"
+      ],
+      "writes": [
+        "s|col|public.ContactInbox.consecutiveFailedReply",
+        "n|col|public.ContactInbox.consecutiveFailedReply",
+        "e|col|public.ContactInbox.consecutiveFailedReply"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactInbox",
+        "lastInputFailure"
+      ],
+      "writes": [
+        "s|col|public.ContactInbox.lastInputFailure",
+        "n|col|public.ContactInbox.lastInputFailure",
+        "e|col|public.ContactInbox.lastInputFailure"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactInbox",
+        "lastErrorLog"
+      ],
+      "writes": [
+        "s|col|public.ContactInbox.lastErrorLog",
+        "n|col|public.ContactInbox.lastErrorLog",
+        "e|col|public.ContactInbox.lastErrorLog"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactInbox",
+        "lastBtnTitle"
+      ],
+      "writes": [
+        "s|col|public.ContactInbox.lastBtnTitle",
+        "n|col|public.ContactInbox.lastBtnTitle",
+        "e|col|public.ContactInbox.lastBtnTitle"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactInbox",
+        "webchatParentUrl"
+      ],
+      "writes": [
+        "s|col|public.ContactInbox.webchatParentUrl",
+        "n|col|public.ContactInbox.webchatParentUrl",
+        "e|col|public.ContactInbox.webchatParentUrl"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Conversation",
+        "lastStep"
+      ],
+      "writes": [
+        "s|col|public.Conversation.lastStep",
+        "n|col|public.Conversation.lastStep",
+        "e|col|public.Conversation.lastStep"
+      ],
+      "reads": [
+        "n|tbl|public.Conversation",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Conversation",
+        "currentStep"
+      ],
+      "writes": [
+        "s|col|public.Conversation.currentStep",
+        "n|col|public.Conversation.currentStep",
+        "e|col|public.Conversation.currentStep"
+      ],
+      "reads": [
+        "n|tbl|public.Conversation",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Workspace",
+        "Workspace_scheduledDeletionAt_idx"
+      ],
+      "writes": [
+        "s|idx|public.Workspace_scheduledDeletionAt_idx",
+        "n|idx|public.Workspace_scheduledDeletionAt_idx",
+        "e|idx|public.Workspace_scheduledDeletionAt_idx",
+        "n|rel|public.Workspace_scheduledDeletionAt_idx"
+      ],
+      "reads": [
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.Workspace.scheduledDeletionAt"
+      ]
+    },
+    {
+      "statementType": "drop_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "SystemFieldType"
+      ],
+      "writes": [
+        "s|enum|public.SystemFieldType",
+        "n|enum|public.SystemFieldType",
+        "e|enum|public.SystemFieldType",
+        "n|type|public.SystemFieldType"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationInstagram",
+        "name": "type",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'instagram'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Workspace",
+        "name": "scheduledDeletionAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Workspace",
+        "name": "Workspace_scheduledDeletionAt_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "scheduledDeletionAt",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"SystemField\"]"
+    },
+    {
+      "op": "drop",
+      "key": "enums\u0000[\"public\",\"SystemFieldType\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactInbox\",\"firstInteractionAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactInbox\",\"lastOutboundMessageAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactInbox\",\"referral\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactInbox\",\"lastCommentMessageId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactInbox\",\"lastCommentMessageAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactInbox\",\"consecutiveFailedReply\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactInbox\",\"lastInputFailure\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactInbox\",\"lastErrorLog\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactInbox\",\"lastBtnTitle\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactInbox\",\"webchatParentUrl\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Conversation\",\"lastStep\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Conversation\",\"currentStep\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"SystemField\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"SystemField\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"SystemField\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"SystemField\",\"payload\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"SystemField\",\"type\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"SystemField\",\"SystemField_pkey\"]"
+    }
+  ]
+}

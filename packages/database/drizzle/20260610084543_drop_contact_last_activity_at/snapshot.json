@@ -1,0 +1,204 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "42b9360b-d40a-4c49-b18f-df5ec19f9e88",
+  "prevIds": [
+    "42a183eb-a770-4d7e-912b-81ce54d3aa5e"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactInbox",
+        "contactLastReadAt"
+      ],
+      "writes": [
+        "s|col|public.ContactInbox.contactLastReadAt",
+        "n|col|public.ContactInbox.contactLastReadAt",
+        "e|col|public.ContactInbox.contactLastReadAt"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Contact",
+        "lastActivityAt"
+      ],
+      "writes": [
+        "s|col|public.Contact.lastActivityAt",
+        "n|col|public.Contact.lastActivityAt",
+        "e|col|public.Contact.lastActivityAt"
+      ],
+      "reads": [
+        "n|tbl|public.Contact",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "File",
+        "workspaceId"
+      ],
+      "writes": [
+        "s|colprop|public.File.workspaceId.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.File",
+        "n|sch|public",
+        "n|col|public.File.workspaceId"
+      ],
+      "sqlHash": "bf3363651d81f9b1"
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "ContactInbox",
+        "ContactInbox_contactId_lastIncomingMessageAt_idx"
+      ],
+      "writes": [
+        "s|idx|public.ContactInbox_contactId_lastIncomingMessageAt_idx",
+        "n|idx|public.ContactInbox_contactId_lastIncomingMessageAt_idx",
+        "e|idx|public.ContactInbox_contactId_lastIncomingMessageAt_idx",
+        "n|rel|public.ContactInbox_contactId_lastIncomingMessageAt_idx"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public",
+        "n|col|public.ContactInbox.contactId",
+        "n|col|public.ContactInbox.lastIncomingMessageAt"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Conversation",
+        "Conversation_workspaceId_lastActivityAt_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.Conversation_workspaceId_lastActivityAt_id_idx",
+        "n|idx|public.Conversation_workspaceId_lastActivityAt_id_idx",
+        "e|idx|public.Conversation_workspaceId_lastActivityAt_id_idx",
+        "n|rel|public.Conversation_workspaceId_lastActivityAt_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.Conversation",
+        "n|sch|public",
+        "n|col|public.Conversation.workspaceId",
+        "n|col|public.Conversation.lastActivityAt",
+        "n|col|public.Conversation.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactInbox",
+        "name": "contactLastReadAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactInbox",
+        "name": "ContactInbox_contactId_lastIncomingMessageAt_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "contactId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "lastIncomingMessageAt",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Conversation",
+        "name": "Conversation_workspaceId_lastActivityAt_id_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "lastActivityAt",
+            "isExpression": false,
+            "asc": false,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "id",
+            "isExpression": false,
+            "asc": false,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Contact\",\"lastActivityAt\"]"
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"File\",\"workspaceId\"]",
+      "set": {
+        "notNull": true
+      }
+    }
+  ]
+}

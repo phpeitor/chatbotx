@@ -1,0 +1,2107 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "9f87995b-ed61-4b6f-9d7a-2858cb60a537",
+  "prevIds": [
+    "4a57917d-6045-42b0-a5fb-ba7c153377a5"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "questionnaireQuestionType"
+      ],
+      "writes": [
+        "s|enum|public.questionnaireQuestionType",
+        "n|enum|public.questionnaireQuestionType",
+        "e|enum|public.questionnaireQuestionType",
+        "n|type|public.questionnaireQuestionType"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "questionnaireSubmissionStatus"
+      ],
+      "writes": [
+        "s|enum|public.questionnaireSubmissionStatus",
+        "n|enum|public.questionnaireSubmissionStatus",
+        "e|enum|public.questionnaireSubmissionStatus",
+        "n|type|public.questionnaireSubmissionStatus"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "QuestionnaireAnswer"
+      ],
+      "writes": [
+        "s|tbl|public.QuestionnaireAnswer",
+        "n|tbl|public.QuestionnaireAnswer",
+        "e|tbl|public.QuestionnaireAnswer",
+        "n|rel|public.QuestionnaireAnswer",
+        "n|type|public.QuestionnaireAnswer",
+        "n|rel|public.QuestionnaireAnswer_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "Questionnaire"
+      ],
+      "writes": [
+        "s|tbl|public.Questionnaire",
+        "n|tbl|public.Questionnaire",
+        "e|tbl|public.Questionnaire",
+        "n|rel|public.Questionnaire",
+        "n|type|public.Questionnaire",
+        "n|rel|public.Questionnaire_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "QuestionnaireQuestion"
+      ],
+      "writes": [
+        "s|tbl|public.QuestionnaireQuestion",
+        "n|tbl|public.QuestionnaireQuestion",
+        "e|tbl|public.QuestionnaireQuestion",
+        "n|rel|public.QuestionnaireQuestion",
+        "n|type|public.QuestionnaireQuestion",
+        "n|rel|public.QuestionnaireQuestion_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.questionnaireQuestionType"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "QuestionnaireSubmission"
+      ],
+      "writes": [
+        "s|tbl|public.QuestionnaireSubmission",
+        "n|tbl|public.QuestionnaireSubmission",
+        "e|tbl|public.QuestionnaireSubmission",
+        "n|rel|public.QuestionnaireSubmission",
+        "n|type|public.QuestionnaireSubmission",
+        "n|rel|public.QuestionnaireSubmission_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.questionnaireSubmissionStatus"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactInbox",
+        "lastUserInput"
+      ],
+      "writes": [
+        "s|col|public.ContactInbox.lastUserInput",
+        "n|col|public.ContactInbox.lastUserInput",
+        "e|col|public.ContactInbox.lastUserInput"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactInbox",
+        "lastUserInputType"
+      ],
+      "writes": [
+        "s|col|public.ContactInbox.lastUserInputType",
+        "n|col|public.ContactInbox.lastUserInputType",
+        "e|col|public.ContactInbox.lastUserInputType"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "QuestionnaireAnswer",
+        "QuestionnaireAnswer_submissionId_questionIdSnapshot_key"
+      ],
+      "writes": [
+        "s|idx|public.QuestionnaireAnswer_submissionId_questionIdSnapshot_key",
+        "n|idx|public.QuestionnaireAnswer_submissionId_questionIdSnapshot_key",
+        "e|idx|public.QuestionnaireAnswer_submissionId_questionIdSnapshot_key",
+        "n|rel|public.QuestionnaireAnswer_submissionId_questionIdSnapshot_key"
+      ],
+      "reads": [
+        "n|tbl|public.QuestionnaireAnswer",
+        "n|sch|public",
+        "n|col|public.QuestionnaireAnswer.submissionId",
+        "n|col|public.QuestionnaireAnswer.questionIdSnapshot"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "QuestionnaireAnswer",
+        "QuestionnaireAnswer_questionId_idx"
+      ],
+      "writes": [
+        "s|idx|public.QuestionnaireAnswer_questionId_idx",
+        "n|idx|public.QuestionnaireAnswer_questionId_idx",
+        "e|idx|public.QuestionnaireAnswer_questionId_idx",
+        "n|rel|public.QuestionnaireAnswer_questionId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.QuestionnaireAnswer",
+        "n|sch|public",
+        "n|col|public.QuestionnaireAnswer.questionId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Questionnaire",
+        "Questionnaire_workspaceId_idx"
+      ],
+      "writes": [
+        "s|idx|public.Questionnaire_workspaceId_idx",
+        "n|idx|public.Questionnaire_workspaceId_idx",
+        "e|idx|public.Questionnaire_workspaceId_idx",
+        "n|rel|public.Questionnaire_workspaceId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.Questionnaire",
+        "n|sch|public",
+        "n|col|public.Questionnaire.workspaceId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Questionnaire",
+        "Questionnaire_workspaceId_name_key"
+      ],
+      "writes": [
+        "s|idx|public.Questionnaire_workspaceId_name_key",
+        "n|idx|public.Questionnaire_workspaceId_name_key",
+        "e|idx|public.Questionnaire_workspaceId_name_key",
+        "n|rel|public.Questionnaire_workspaceId_name_key"
+      ],
+      "reads": [
+        "n|tbl|public.Questionnaire",
+        "n|sch|public",
+        "n|col|public.Questionnaire.workspaceId",
+        "n|col|public.Questionnaire.name"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "QuestionnaireQuestion",
+        "QuestionnaireQuestion_questionnaireId_orderNo_idx"
+      ],
+      "writes": [
+        "s|idx|public.QuestionnaireQuestion_questionnaireId_orderNo_idx",
+        "n|idx|public.QuestionnaireQuestion_questionnaireId_orderNo_idx",
+        "e|idx|public.QuestionnaireQuestion_questionnaireId_orderNo_idx",
+        "n|rel|public.QuestionnaireQuestion_questionnaireId_orderNo_idx"
+      ],
+      "reads": [
+        "n|tbl|public.QuestionnaireQuestion",
+        "n|sch|public",
+        "n|col|public.QuestionnaireQuestion.questionnaireId",
+        "n|col|public.QuestionnaireQuestion.orderNo"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "QuestionnaireQuestion",
+        "QuestionnaireQuestion_customFieldId_idx"
+      ],
+      "writes": [
+        "s|idx|public.QuestionnaireQuestion_customFieldId_idx",
+        "n|idx|public.QuestionnaireQuestion_customFieldId_idx",
+        "e|idx|public.QuestionnaireQuestion_customFieldId_idx",
+        "n|rel|public.QuestionnaireQuestion_customFieldId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.QuestionnaireQuestion",
+        "n|sch|public",
+        "n|col|public.QuestionnaireQuestion.customFieldId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "QuestionnaireSubmission",
+        "QuestionnaireSubmission_workspaceId_idx"
+      ],
+      "writes": [
+        "s|idx|public.QuestionnaireSubmission_workspaceId_idx",
+        "n|idx|public.QuestionnaireSubmission_workspaceId_idx",
+        "e|idx|public.QuestionnaireSubmission_workspaceId_idx",
+        "n|rel|public.QuestionnaireSubmission_workspaceId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.QuestionnaireSubmission",
+        "n|sch|public",
+        "n|col|public.QuestionnaireSubmission.workspaceId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "QuestionnaireSubmission",
+        "QuestionnaireSubmission_questionnaireId_status_idx"
+      ],
+      "writes": [
+        "s|idx|public.QuestionnaireSubmission_questionnaireId_status_idx",
+        "n|idx|public.QuestionnaireSubmission_questionnaireId_status_idx",
+        "e|idx|public.QuestionnaireSubmission_questionnaireId_status_idx",
+        "n|rel|public.QuestionnaireSubmission_questionnaireId_status_idx"
+      ],
+      "reads": [
+        "n|tbl|public.QuestionnaireSubmission",
+        "n|sch|public",
+        "n|col|public.QuestionnaireSubmission.questionnaireId",
+        "n|col|public.QuestionnaireSubmission.status"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "QuestionnaireSubmission",
+        "QuestionnaireSubmission_questionnaireId_contactId_idx"
+      ],
+      "writes": [
+        "s|idx|public.QuestionnaireSubmission_questionnaireId_contactId_idx",
+        "n|idx|public.QuestionnaireSubmission_questionnaireId_contactId_idx",
+        "e|idx|public.QuestionnaireSubmission_questionnaireId_contactId_idx",
+        "n|rel|public.QuestionnaireSubmission_questionnaireId_contactId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.QuestionnaireSubmission",
+        "n|sch|public",
+        "n|col|public.QuestionnaireSubmission.questionnaireId",
+        "n|col|public.QuestionnaireSubmission.contactId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "QuestionnaireSubmission",
+        "QuestionnaireSubmission_workspaceId_contactId_active_key"
+      ],
+      "writes": [
+        "s|idx|public.QuestionnaireSubmission_workspaceId_contactId_active_key",
+        "n|idx|public.QuestionnaireSubmission_workspaceId_contactId_active_key",
+        "e|idx|public.QuestionnaireSubmission_workspaceId_contactId_active_key",
+        "n|rel|public.QuestionnaireSubmission_workspaceId_contactId_active_key"
+      ],
+      "reads": [
+        "n|tbl|public.QuestionnaireSubmission",
+        "n|sch|public",
+        "n|col|public.QuestionnaireSubmission.workspaceId",
+        "n|col|public.QuestionnaireSubmission.contactId"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "QuestionnaireAnswer"
+      ],
+      "writes": [
+        "s|fk|public.QuestionnaireAnswer.QuestionnaireAnswer_l8clOEM7NsPl_fkey",
+        "n|fk|public.QuestionnaireAnswer.QuestionnaireAnswer_l8clOEM7NsPl_fkey",
+        "e|fk|public.QuestionnaireAnswer.QuestionnaireAnswer_l8clOEM7NsPl_fkey",
+        "n|con|public.QuestionnaireAnswer.QuestionnaireAnswer_l8clOEM7NsPl_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.QuestionnaireAnswer",
+        "n|sch|public",
+        "n|tbl|public.QuestionnaireSubmission",
+        "n|sch|public",
+        "n|col|public.QuestionnaireAnswer.submissionId",
+        "n|col|public.QuestionnaireSubmission.id",
+        "e|uniqueness|public.QuestionnaireSubmission.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "QuestionnaireAnswer"
+      ],
+      "writes": [
+        "s|fk|public.QuestionnaireAnswer.QuestionnaireAnswer_questionId_QuestionnaireQuestion_id_fkey",
+        "n|fk|public.QuestionnaireAnswer.QuestionnaireAnswer_questionId_QuestionnaireQuestion_id_fkey",
+        "e|fk|public.QuestionnaireAnswer.QuestionnaireAnswer_questionId_QuestionnaireQuestion_id_fkey",
+        "n|con|public.QuestionnaireAnswer.QuestionnaireAnswer_questionId_QuestionnaireQuestion_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.QuestionnaireAnswer",
+        "n|sch|public",
+        "n|tbl|public.QuestionnaireQuestion",
+        "n|sch|public",
+        "n|col|public.QuestionnaireAnswer.questionId",
+        "n|col|public.QuestionnaireQuestion.id",
+        "e|uniqueness|public.QuestionnaireQuestion.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Questionnaire"
+      ],
+      "writes": [
+        "s|fk|public.Questionnaire.Questionnaire_triggerFlowId_Flow_id_fkey",
+        "n|fk|public.Questionnaire.Questionnaire_triggerFlowId_Flow_id_fkey",
+        "e|fk|public.Questionnaire.Questionnaire_triggerFlowId_Flow_id_fkey",
+        "n|con|public.Questionnaire.Questionnaire_triggerFlowId_Flow_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.Questionnaire",
+        "n|sch|public",
+        "n|tbl|public.Flow",
+        "n|sch|public",
+        "n|col|public.Questionnaire.triggerFlowId",
+        "n|col|public.Flow.id",
+        "e|uniqueness|public.Flow.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Questionnaire"
+      ],
+      "writes": [
+        "s|fk|public.Questionnaire.Questionnaire_workspaceId_Workspace_id_fkey",
+        "n|fk|public.Questionnaire.Questionnaire_workspaceId_Workspace_id_fkey",
+        "e|fk|public.Questionnaire.Questionnaire_workspaceId_Workspace_id_fkey",
+        "n|con|public.Questionnaire.Questionnaire_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.Questionnaire",
+        "n|sch|public",
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.Questionnaire.workspaceId",
+        "n|col|public.Workspace.id",
+        "e|uniqueness|public.Workspace.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "QuestionnaireQuestion"
+      ],
+      "writes": [
+        "s|fk|public.QuestionnaireQuestion.QuestionnaireQuestion_questionnaireId_Questionnaire_id_fkey",
+        "n|fk|public.QuestionnaireQuestion.QuestionnaireQuestion_questionnaireId_Questionnaire_id_fkey",
+        "e|fk|public.QuestionnaireQuestion.QuestionnaireQuestion_questionnaireId_Questionnaire_id_fkey",
+        "n|con|public.QuestionnaireQuestion.QuestionnaireQuestion_questionnaireId_Questionnaire_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.QuestionnaireQuestion",
+        "n|sch|public",
+        "n|tbl|public.Questionnaire",
+        "n|sch|public",
+        "n|col|public.QuestionnaireQuestion.questionnaireId",
+        "n|col|public.Questionnaire.id",
+        "e|uniqueness|public.Questionnaire.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "QuestionnaireQuestion"
+      ],
+      "writes": [
+        "s|fk|public.QuestionnaireQuestion.QuestionnaireQuestion_customFieldId_CustomField_id_fkey",
+        "n|fk|public.QuestionnaireQuestion.QuestionnaireQuestion_customFieldId_CustomField_id_fkey",
+        "e|fk|public.QuestionnaireQuestion.QuestionnaireQuestion_customFieldId_CustomField_id_fkey",
+        "n|con|public.QuestionnaireQuestion.QuestionnaireQuestion_customFieldId_CustomField_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.QuestionnaireQuestion",
+        "n|sch|public",
+        "n|tbl|public.CustomField",
+        "n|sch|public",
+        "n|col|public.QuestionnaireQuestion.customFieldId",
+        "n|col|public.CustomField.id",
+        "e|uniqueness|public.CustomField.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "QuestionnaireSubmission"
+      ],
+      "writes": [
+        "s|fk|public.QuestionnaireSubmission.QuestionnaireSubmission_workspaceId_Workspace_id_fkey",
+        "n|fk|public.QuestionnaireSubmission.QuestionnaireSubmission_workspaceId_Workspace_id_fkey",
+        "e|fk|public.QuestionnaireSubmission.QuestionnaireSubmission_workspaceId_Workspace_id_fkey",
+        "n|con|public.QuestionnaireSubmission.QuestionnaireSubmission_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.QuestionnaireSubmission",
+        "n|sch|public",
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.QuestionnaireSubmission.workspaceId",
+        "n|col|public.Workspace.id",
+        "e|uniqueness|public.Workspace.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "QuestionnaireSubmission"
+      ],
+      "writes": [
+        "s|fk|public.QuestionnaireSubmission.QuestionnaireSubmission_questionnaireId_Questionnaire_id_fkey",
+        "n|fk|public.QuestionnaireSubmission.QuestionnaireSubmission_questionnaireId_Questionnaire_id_fkey",
+        "e|fk|public.QuestionnaireSubmission.QuestionnaireSubmission_questionnaireId_Questionnaire_id_fkey",
+        "n|con|public.QuestionnaireSubmission.QuestionnaireSubmission_questionnaireId_Questionnaire_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.QuestionnaireSubmission",
+        "n|sch|public",
+        "n|tbl|public.Questionnaire",
+        "n|sch|public",
+        "n|col|public.QuestionnaireSubmission.questionnaireId",
+        "n|col|public.Questionnaire.id",
+        "e|uniqueness|public.Questionnaire.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "QuestionnaireSubmission"
+      ],
+      "writes": [
+        "s|fk|public.QuestionnaireSubmission.QuestionnaireSubmission_contactId_Contact_id_fkey",
+        "n|fk|public.QuestionnaireSubmission.QuestionnaireSubmission_contactId_Contact_id_fkey",
+        "e|fk|public.QuestionnaireSubmission.QuestionnaireSubmission_contactId_Contact_id_fkey",
+        "n|con|public.QuestionnaireSubmission.QuestionnaireSubmission_contactId_Contact_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.QuestionnaireSubmission",
+        "n|sch|public",
+        "n|tbl|public.Contact",
+        "n|sch|public",
+        "n|col|public.QuestionnaireSubmission.contactId",
+        "n|col|public.Contact.id",
+        "e|uniqueness|public.Contact.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "QuestionnaireSubmission"
+      ],
+      "writes": [
+        "s|fk|public.QuestionnaireSubmission.QuestionnaireSubmission_conversationId_Conversation_id_fkey",
+        "n|fk|public.QuestionnaireSubmission.QuestionnaireSubmission_conversationId_Conversation_id_fkey",
+        "e|fk|public.QuestionnaireSubmission.QuestionnaireSubmission_conversationId_Conversation_id_fkey",
+        "n|con|public.QuestionnaireSubmission.QuestionnaireSubmission_conversationId_Conversation_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.QuestionnaireSubmission",
+        "n|sch|public",
+        "n|tbl|public.Conversation",
+        "n|sch|public",
+        "n|col|public.QuestionnaireSubmission.conversationId",
+        "n|col|public.Conversation.id",
+        "e|uniqueness|public.Conversation.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "QuestionnaireSubmission"
+      ],
+      "writes": [
+        "s|fk|public.QuestionnaireSubmission.QuestionnaireSubmission_mha0bYFxcV7A_fkey",
+        "n|fk|public.QuestionnaireSubmission.QuestionnaireSubmission_mha0bYFxcV7A_fkey",
+        "e|fk|public.QuestionnaireSubmission.QuestionnaireSubmission_mha0bYFxcV7A_fkey",
+        "n|con|public.QuestionnaireSubmission.QuestionnaireSubmission_mha0bYFxcV7A_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.QuestionnaireSubmission",
+        "n|sch|public",
+        "n|tbl|public.QuestionnaireQuestion",
+        "n|sch|public",
+        "n|col|public.QuestionnaireSubmission.currentQuestionId",
+        "n|col|public.QuestionnaireQuestion.id",
+        "e|uniqueness|public.QuestionnaireQuestion.id"
+      ]
+    },
+    {
+      "statementType": "drop_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "lastUserInputType"
+      ],
+      "writes": [
+        "s|enum|public.lastUserInputType",
+        "n|enum|public.lastUserInputType",
+        "e|enum|public.lastUserInputType",
+        "n|type|public.lastUserInputType"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "QuestionnaireAnswer",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "Questionnaire",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "QuestionnaireQuestion",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "QuestionnaireSubmission",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "questionnaireQuestionType",
+        "values": [
+          "text",
+          "number",
+          "email",
+          "phone",
+          "multipleChoice",
+          "date",
+          "datetime",
+          "image",
+          "file",
+          "location",
+          "websiteLink"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "questionnaireSubmissionStatus",
+        "values": [
+          "inProgress",
+          "completed",
+          "cancelled",
+          "failed",
+          "timeout"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireAnswer",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireAnswer",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireAnswer",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireAnswer",
+        "name": "submissionId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireAnswer",
+        "name": "questionId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireAnswer",
+        "name": "questionIdSnapshot",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireAnswer",
+        "name": "questionTitleSnapshot",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireAnswer",
+        "name": "questionTypeSnapshot",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireAnswer",
+        "name": "labelSnapshot",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireAnswer",
+        "name": "value",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireAnswer",
+        "name": "pointsEarned",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireAnswer",
+        "name": "attemptCount",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireAnswer",
+        "name": "answeredAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Questionnaire",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Questionnaire",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Questionnaire",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Questionnaire",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Questionnaire",
+        "name": "enableScore",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Questionnaire",
+        "name": "enableRetryMessages",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Questionnaire",
+        "name": "enableCustomFieldMapping",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Questionnaire",
+        "name": "deletedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Questionnaire",
+        "name": "triggerFlowId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Questionnaire",
+        "name": "workspaceId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireQuestion",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireQuestion",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireQuestion",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireQuestion",
+        "name": "questionnaireId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireQuestion",
+        "name": "title",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireQuestion",
+        "name": "type",
+        "type": "questionnaireQuestionType",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireQuestion",
+        "name": "active",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireQuestion",
+        "name": "image",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireQuestion",
+        "name": "orderNo",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireQuestion",
+        "name": "point",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireQuestion",
+        "name": "retryMessage",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireQuestion",
+        "name": "customFieldId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireQuestion",
+        "name": "systemFieldKey",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireQuestion",
+        "name": "config",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireQuestion",
+        "name": "deletedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireSubmission",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireSubmission",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireSubmission",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireSubmission",
+        "name": "workspaceId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireSubmission",
+        "name": "questionnaireId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireSubmission",
+        "name": "contactId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireSubmission",
+        "name": "conversationId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireSubmission",
+        "name": "status",
+        "type": "questionnaireSubmissionStatus",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'inProgress'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireSubmission",
+        "name": "totalPoints",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireSubmission",
+        "name": "currentQuestionId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireSubmission",
+        "name": "currentQuestionSentAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireSubmission",
+        "name": "startedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireSubmission",
+        "name": "completedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireSubmission",
+        "name": "cancelledAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireAnswer",
+        "name": "QuestionnaireAnswer_submissionId_questionIdSnapshot_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "submissionId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "questionIdSnapshot",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireAnswer",
+        "name": "QuestionnaireAnswer_questionId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "questionId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Questionnaire",
+        "name": "Questionnaire_workspaceId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Questionnaire",
+        "name": "Questionnaire_workspaceId_name_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "name",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "(\"deletedAt\" is null)",
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireQuestion",
+        "name": "QuestionnaireQuestion_questionnaireId_orderNo_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "questionnaireId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "orderNo",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireQuestion",
+        "name": "QuestionnaireQuestion_customFieldId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "customFieldId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireSubmission",
+        "name": "QuestionnaireSubmission_workspaceId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireSubmission",
+        "name": "QuestionnaireSubmission_questionnaireId_status_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "questionnaireId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireSubmission",
+        "name": "QuestionnaireSubmission_questionnaireId_contactId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "questionnaireId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "contactId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireSubmission",
+        "name": "QuestionnaireSubmission_workspaceId_contactId_active_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "contactId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "\"status\" = 'inProgress'",
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireAnswer",
+        "name": "QuestionnaireAnswer_l8clOEM7NsPl_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "submissionId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "QuestionnaireSubmission",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireAnswer",
+        "name": "QuestionnaireAnswer_questionId_QuestionnaireQuestion_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "questionId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "QuestionnaireQuestion",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Questionnaire",
+        "name": "Questionnaire_triggerFlowId_Flow_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "triggerFlowId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Flow",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Questionnaire",
+        "name": "Questionnaire_workspaceId_Workspace_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspaceId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Workspace",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireQuestion",
+        "name": "QuestionnaireQuestion_questionnaireId_Questionnaire_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "questionnaireId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Questionnaire",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireQuestion",
+        "name": "QuestionnaireQuestion_customFieldId_CustomField_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "customFieldId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "CustomField",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireSubmission",
+        "name": "QuestionnaireSubmission_workspaceId_Workspace_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspaceId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Workspace",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireSubmission",
+        "name": "QuestionnaireSubmission_questionnaireId_Questionnaire_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "questionnaireId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Questionnaire",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireSubmission",
+        "name": "QuestionnaireSubmission_contactId_Contact_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "contactId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Contact",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireSubmission",
+        "name": "QuestionnaireSubmission_conversationId_Conversation_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "conversationId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Conversation",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireSubmission",
+        "name": "QuestionnaireSubmission_mha0bYFxcV7A_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "currentQuestionId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "QuestionnaireQuestion",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireAnswer",
+        "name": "QuestionnaireAnswer_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Questionnaire",
+        "name": "Questionnaire_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireQuestion",
+        "name": "QuestionnaireQuestion_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireSubmission",
+        "name": "QuestionnaireSubmission_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireQuestion",
+        "name": "QuestionnaireQuestion_customFieldId_systemFieldKey_exclusive",
+        "value": "(\"customFieldId\" IS NULL) OR (\"systemFieldKey\" IS NULL)",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "enums\u0000[\"public\",\"lastUserInputType\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactInbox\",\"lastUserInput\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactInbox\",\"lastUserInputType\"]"
+    }
+  ]
+}

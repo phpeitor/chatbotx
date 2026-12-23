@@ -1,0 +1,516 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "315e95fe-847b-49b9-a2fa-37da71790422",
+  "prevIds": [
+    "d463ae47-1bd0-4b47-9c55-ab02d9d272e7"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "defaultReplyFrequency"
+      ],
+      "writes": [
+        "s|enum|public.defaultReplyFrequency",
+        "n|enum|public.defaultReplyFrequency",
+        "e|enum|public.defaultReplyFrequency",
+        "n|type|public.defaultReplyFrequency"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "TemplateInstallation"
+      ],
+      "writes": [
+        "s|fk|public.TemplateInstallation.TemplateInstallation_templateId_Template_id_fkey",
+        "n|fk|public.TemplateInstallation.TemplateInstallation_templateId_Template_id_fkey",
+        "e|fk|public.TemplateInstallation.TemplateInstallation_templateId_Template_id_fkey",
+        "n|con|public.TemplateInstallation.TemplateInstallation_templateId_Template_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.TemplateInstallation",
+        "n|sch|public",
+        "e|col|public.TemplateInstallation.templateId"
+      ]
+    },
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "TemplateInstalledResource"
+      ],
+      "writes": [
+        "s|fk|public.TemplateInstalledResource.TemplateInstalledResource_a0BqwWeO96EB_fkey",
+        "n|fk|public.TemplateInstalledResource.TemplateInstalledResource_a0BqwWeO96EB_fkey",
+        "e|fk|public.TemplateInstalledResource.TemplateInstalledResource_a0BqwWeO96EB_fkey",
+        "n|con|public.TemplateInstalledResource.TemplateInstalledResource_a0BqwWeO96EB_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.TemplateInstalledResource",
+        "n|sch|public",
+        "e|col|public.TemplateInstalledResource.installationId"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "Template"
+      ],
+      "writes": [
+        "s|tbl|public.Template",
+        "n|tbl|public.Template",
+        "e|tbl|public.Template",
+        "n|rel|public.Template",
+        "n|type|public.Template"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "TemplateInstallation"
+      ],
+      "writes": [
+        "s|tbl|public.TemplateInstallation",
+        "n|tbl|public.TemplateInstallation",
+        "e|tbl|public.TemplateInstallation",
+        "n|rel|public.TemplateInstallation",
+        "n|type|public.TemplateInstallation"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "TemplateInstalledResource"
+      ],
+      "writes": [
+        "s|tbl|public.TemplateInstalledResource",
+        "n|tbl|public.TemplateInstalledResource",
+        "e|tbl|public.TemplateInstalledResource",
+        "n|rel|public.TemplateInstalledResource",
+        "n|type|public.TemplateInstalledResource"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Workspace",
+        "defaultReplyFrequency"
+      ],
+      "writes": [
+        "s|col|public.Workspace.defaultReplyFrequency",
+        "n|col|public.Workspace.defaultReplyFrequency",
+        "e|col|public.Workspace.defaultReplyFrequency"
+      ],
+      "reads": [
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|enum|public.defaultReplyFrequency"
+      ]
+    },
+    {
+      "statementType": "drop_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "templateInstallationStatus"
+      ],
+      "writes": [
+        "s|enum|public.templateInstallationStatus",
+        "n|enum|public.templateInstallationStatus",
+        "e|enum|public.templateInstallationStatus",
+        "n|type|public.templateInstallationStatus"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "templateResourceCategory"
+      ],
+      "writes": [
+        "s|enum|public.templateResourceCategory",
+        "n|enum|public.templateResourceCategory",
+        "e|enum|public.templateResourceCategory",
+        "n|type|public.templateResourceCategory"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "defaultReplyFrequency",
+        "values": [
+          "allTime",
+          "oncePerHour",
+          "oncePerDay"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Workspace",
+        "name": "defaultReplyFrequency",
+        "type": "defaultReplyFrequency",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'allTime'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"Template\"]"
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"TemplateInstallation\"]"
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"TemplateInstalledResource\"]"
+    },
+    {
+      "op": "drop",
+      "key": "enums\u0000[\"public\",\"templateInstallationStatus\"]"
+    },
+    {
+      "op": "drop",
+      "key": "enums\u0000[\"public\",\"templateResourceCategory\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Template\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Template\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Template\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Template\",\"workspaceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Template\",\"tenantId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Template\",\"name\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Template\",\"description\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Template\",\"imageUrl\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Template\",\"publisherName\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Template\",\"youtubeVideoId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Template\",\"testLink\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Template\",\"selection\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Template\",\"payload\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Template\",\"categoryCounts\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Template\",\"formatVersion\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Template\",\"shareToken\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Template\",\"shareEnabled\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Template\",\"shareExpiresAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Template\",\"defaultPermissions\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Template\",\"installCount\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Template\",\"createdBy\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Template\",\"deletedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TemplateInstallation\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TemplateInstallation\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TemplateInstallation\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TemplateInstallation\",\"workspaceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TemplateInstallation\",\"templateId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TemplateInstallation\",\"templateName\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TemplateInstallation\",\"sourceWorkspaceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TemplateInstallation\",\"formatVersion\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TemplateInstallation\",\"status\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TemplateInstallation\",\"permissions\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TemplateInstallation\",\"warnings\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TemplateInstallation\",\"warningCount\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TemplateInstallation\",\"errorMessage\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TemplateInstallation\",\"resourceCount\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TemplateInstallation\",\"installedBy\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TemplateInstallation\",\"completedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TemplateInstalledResource\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TemplateInstalledResource\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TemplateInstalledResource\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TemplateInstalledResource\",\"installationId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TemplateInstalledResource\",\"workspaceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TemplateInstalledResource\",\"category\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TemplateInstalledResource\",\"resourceKind\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TemplateInstalledResource\",\"resourceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TemplateInstalledResource\",\"sourceResourceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TemplateInstalledResource\",\"wasExisting\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Template\",\"createInstallFolder\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Template\",\"defaultAutoUpdate\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TemplateInstallation\",\"installFolderId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TemplateInstallation\",\"autoUpdate\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"TemplateInstallation\",\"sourceUpdatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"Template_workspaceId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"Template_tenantId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"Template_shareToken_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"TemplateInstallation_workspaceId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"TemplateInstallation_templateId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"TemplateInstallation_workspaceId_status_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"TemplateInstalledResource_installationId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"TemplateInstalledResource_workspaceId_resourceKind_resourceId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"Template\",\"Template_workspaceId_Workspace_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"Template\",\"Template_tenantId_Tenant_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"Template\",\"Template_createdBy_User_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"TemplateInstallation\",\"TemplateInstallation_workspaceId_Workspace_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"TemplateInstallation\",\"TemplateInstallation_templateId_Template_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"TemplateInstallation\",\"TemplateInstallation_installedBy_User_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"TemplateInstalledResource\",\"TemplateInstalledResource_a0BqwWeO96EB_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"TemplateInstalledResource\",\"TemplateInstalledResource_workspaceId_Workspace_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"TemplateInstallation\",\"TemplateInstallation_installFolderId_Folder_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"Template\",\"Template_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"TemplateInstallation\",\"TemplateInstallation_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"TemplateInstalledResource\",\"TemplateInstalledResource_pkey\"]"
+    }
+  ]
+}

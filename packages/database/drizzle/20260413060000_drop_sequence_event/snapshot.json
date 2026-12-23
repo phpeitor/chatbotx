@@ -1,0 +1,115 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "e6ddd3dc-945b-47bf-9f22-e318cc38c524",
+  "prevIds": [
+    "684a754e-781a-4b72-b720-6871e02ae52d"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "SequenceEvent"
+      ],
+      "writes": [
+        "s|tbl|public.SequenceEvent",
+        "n|tbl|public.SequenceEvent",
+        "e|tbl|public.SequenceEvent",
+        "n|rel|public.SequenceEvent",
+        "n|type|public.SequenceEvent"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"SequenceEvent\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"SequenceEvent\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"SequenceEvent\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"SequenceEvent\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"SequenceEvent\",\"occurredAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"SequenceEvent\",\"eventType\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"SequenceEvent\",\"payload\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"SequenceEvent\",\"workspaceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"SequenceEvent\",\"sequenceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"SequenceEvent\",\"contactId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"SequenceEvent\",\"stepId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"SequenceEvent\",\"dispatchId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"SequenceEvent_workspaceId_occurredAt_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"SequenceEvent_contactId_occurredAt_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"SequenceEvent_sequenceId_eventType_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"SequenceEvent\",\"SequenceEvent_workspaceId_Workspace_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"SequenceEvent\",\"SequenceEvent_sequenceId_Sequence_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"SequenceEvent\",\"SequenceEvent_contactId_Contact_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"SequenceEvent\",\"SequenceEvent_stepId_SequenceStep_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"SequenceEvent\",\"SequenceEvent_dispatchId_SequenceDispatch_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"SequenceEvent\",\"SequenceEvent_pkey\"]"
+    }
+  ]
+}

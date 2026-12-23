@@ -1,0 +1,200 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "d7c93299-31c7-4721-8016-8e936e8e73e7",
+  "prevIds": [
+    "8d19c5f4-a41e-4c45-908f-de3344466a2d"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "WhatsappFlow",
+        "WhatsappFlow_integrationWhatsappId_sourceId_key"
+      ],
+      "writes": [
+        "s|idx|public.WhatsappFlow_integrationWhatsappId_sourceId_key",
+        "n|idx|public.WhatsappFlow_integrationWhatsappId_sourceId_key",
+        "e|idx|public.WhatsappFlow_integrationWhatsappId_sourceId_key",
+        "n|rel|public.WhatsappFlow_integrationWhatsappId_sourceId_key"
+      ],
+      "reads": [
+        "n|tbl|public.WhatsappFlow",
+        "n|sch|public",
+        "e|col|public.WhatsappFlow.integrationWhatsappId",
+        "e|col|public.WhatsappFlow.sourceId"
+      ],
+      "sharedWrites": [
+        "e|uniqueness|public.WhatsappFlow.integrationWhatsappId.sourceId"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Contact",
+        "fullName"
+      ],
+      "writes": [
+        "s|col|public.Contact.fullName",
+        "n|col|public.Contact.fullName",
+        "e|col|public.Contact.fullName"
+      ],
+      "reads": [
+        "n|tbl|public.Contact",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "WhatsappFlow",
+        "isCompleted"
+      ],
+      "writes": [
+        "s|col|public.WhatsappFlow.isCompleted",
+        "n|col|public.WhatsappFlow.isCompleted",
+        "e|col|public.WhatsappFlow.isCompleted"
+      ],
+      "reads": [
+        "n|tbl|public.WhatsappFlow",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "WhatsappFlow",
+        "categories"
+      ],
+      "writes": [
+        "s|col|public.WhatsappFlow.categories",
+        "n|col|public.WhatsappFlow.categories",
+        "e|col|public.WhatsappFlow.categories"
+      ],
+      "reads": [
+        "n|tbl|public.WhatsappFlow",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "WhatsappFlow",
+        "validationErrors"
+      ],
+      "writes": [
+        "s|col|public.WhatsappFlow.validationErrors",
+        "n|col|public.WhatsappFlow.validationErrors",
+        "e|col|public.WhatsappFlow.validationErrors"
+      ],
+      "reads": [
+        "n|tbl|public.WhatsappFlow",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "WhatsappFlow",
+        "completedCount"
+      ],
+      "writes": [
+        "s|col|public.WhatsappFlow.completedCount",
+        "n|col|public.WhatsappFlow.completedCount",
+        "e|col|public.WhatsappFlow.completedCount"
+      ],
+      "reads": [
+        "n|tbl|public.WhatsappFlow",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "WhatsappFlow",
+        "screens"
+      ],
+      "writes": [
+        "s|col|public.WhatsappFlow.screens",
+        "n|col|public.WhatsappFlow.screens",
+        "e|col|public.WhatsappFlow.screens"
+      ],
+      "reads": [
+        "n|tbl|public.WhatsappFlow",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Contact",
+        "name": "fullName",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": {
+          "as": "\"firstName\" || ' ' || \"lastName\"",
+          "type": "stored"
+        },
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "WhatsappFlow",
+        "name": "isCompleted",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"WhatsappFlow\",\"categories\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"WhatsappFlow\",\"validationErrors\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"WhatsappFlow\",\"completedCount\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"WhatsappFlow\",\"screens\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"WhatsappFlow_integrationWhatsappId_sourceId_key\"]"
+    }
+  ]
+}

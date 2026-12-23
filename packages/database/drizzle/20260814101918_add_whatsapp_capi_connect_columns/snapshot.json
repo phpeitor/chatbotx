@@ -1,0 +1,81 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "ad27243e-6a6d-422e-b212-b386b4ae3440",
+  "prevIds": [
+    "aa8deed2-2a6a-4aef-976a-9124822d0fc9"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "IntegrationWhatsapp",
+        "capiAccessToken"
+      ],
+      "writes": [
+        "s|col|public.IntegrationWhatsapp.capiAccessToken",
+        "n|col|public.IntegrationWhatsapp.capiAccessToken",
+        "e|col|public.IntegrationWhatsapp.capiAccessToken"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationWhatsapp",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "IntegrationWhatsapp",
+        "capiDisconnectedAt"
+      ],
+      "writes": [
+        "s|col|public.IntegrationWhatsapp.capiDisconnectedAt",
+        "n|col|public.IntegrationWhatsapp.capiDisconnectedAt",
+        "e|col|public.IntegrationWhatsapp.capiDisconnectedAt"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationWhatsapp",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationWhatsapp",
+        "name": "capiAccessToken",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationWhatsapp",
+        "name": "capiDisconnectedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

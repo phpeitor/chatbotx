@@ -1,0 +1,1041 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "28986ae9-dd91-4d3b-a360-dc22c744f068",
+  "prevIds": [
+    "4b35d03d-aabc-4691-9887-f1fdb8adc05a"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "MessageCleanupStatus"
+      ],
+      "writes": [
+        "s|enum|public.MessageCleanupStatus",
+        "n|enum|public.MessageCleanupStatus",
+        "e|enum|public.MessageCleanupStatus",
+        "n|type|public.MessageCleanupStatus"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "MessageCleanup"
+      ],
+      "writes": [
+        "s|tbl|public.MessageCleanup",
+        "n|tbl|public.MessageCleanup",
+        "e|tbl|public.MessageCleanup",
+        "n|rel|public.MessageCleanup",
+        "n|type|public.MessageCleanup",
+        "n|rel|public.MessageCleanup_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.MessageCleanupStatus"
+      ]
+    },
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Attachment"
+      ],
+      "writes": [
+        "s|fk|public.Attachment.Attachment_workspaceId_Workspace_id_fkey",
+        "n|fk|public.Attachment.Attachment_workspaceId_Workspace_id_fkey",
+        "e|fk|public.Attachment.Attachment_workspaceId_Workspace_id_fkey",
+        "n|con|public.Attachment.Attachment_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.Attachment",
+        "n|sch|public",
+        "e|col|public.Attachment.workspaceId"
+      ]
+    },
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Attachment"
+      ],
+      "writes": [
+        "s|fk|public.Attachment.Attachment_conversationId_Conversation_id_fkey",
+        "n|fk|public.Attachment.Attachment_conversationId_Conversation_id_fkey",
+        "e|fk|public.Attachment.Attachment_conversationId_Conversation_id_fkey",
+        "n|con|public.Attachment.Attachment_conversationId_Conversation_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.Attachment",
+        "n|sch|public",
+        "e|col|public.Attachment.conversationId"
+      ]
+    },
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Message"
+      ],
+      "writes": [
+        "s|fk|public.Message.Message_conversationId_Conversation_id_fkey",
+        "n|fk|public.Message.Message_conversationId_Conversation_id_fkey",
+        "e|fk|public.Message.Message_conversationId_Conversation_id_fkey",
+        "n|con|public.Message.Message_conversationId_Conversation_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.Message",
+        "n|sch|public",
+        "e|col|public.Message.conversationId"
+      ]
+    },
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Message"
+      ],
+      "writes": [
+        "s|fk|public.Message.Message_contactInboxId_ContactInbox_id_fkey",
+        "n|fk|public.Message.Message_contactInboxId_ContactInbox_id_fkey",
+        "e|fk|public.Message.Message_contactInboxId_ContactInbox_id_fkey",
+        "n|con|public.Message.Message_contactInboxId_ContactInbox_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.Message",
+        "n|sch|public",
+        "e|col|public.Message.contactInboxId"
+      ]
+    },
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Message"
+      ],
+      "writes": [
+        "s|fk|public.Message.Message_workspaceId_Workspace_id_fkey",
+        "n|fk|public.Message.Message_workspaceId_Workspace_id_fkey",
+        "e|fk|public.Message.Message_workspaceId_Workspace_id_fkey",
+        "n|con|public.Message.Message_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.Message",
+        "n|sch|public",
+        "e|col|public.Message.workspaceId"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "IntegrationInstagram",
+        "userInfo"
+      ],
+      "writes": [
+        "s|col|public.IntegrationInstagram.userInfo",
+        "n|col|public.IntegrationInstagram.userInfo",
+        "e|col|public.IntegrationInstagram.userInfo"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationInstagram",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "IntegrationMessenger",
+        "userInfo"
+      ],
+      "writes": [
+        "s|col|public.IntegrationMessenger.userInfo",
+        "n|col|public.IntegrationMessenger.userInfo",
+        "e|col|public.IntegrationMessenger.userInfo"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationMessenger",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "AIConversationEmbedding",
+        "AIConversationEmbedding_conversationId_idx"
+      ],
+      "writes": [
+        "s|idx|public.AIConversationEmbedding_conversationId_idx",
+        "n|idx|public.AIConversationEmbedding_conversationId_idx",
+        "e|idx|public.AIConversationEmbedding_conversationId_idx",
+        "n|rel|public.AIConversationEmbedding_conversationId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.AIConversationEmbedding",
+        "n|sch|public",
+        "n|col|public.AIConversationEmbedding.conversationId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "AIConversationSource",
+        "AIConversationSource_conversationId_idx"
+      ],
+      "writes": [
+        "s|idx|public.AIConversationSource_conversationId_idx",
+        "n|idx|public.AIConversationSource_conversationId_idx",
+        "e|idx|public.AIConversationSource_conversationId_idx",
+        "n|rel|public.AIConversationSource_conversationId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.AIConversationSource",
+        "n|sch|public",
+        "n|col|public.AIConversationSource.conversationId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "ContactNote",
+        "ContactNote_contactId_idx"
+      ],
+      "writes": [
+        "s|idx|public.ContactNote_contactId_idx",
+        "n|idx|public.ContactNote_contactId_idx",
+        "e|idx|public.ContactNote_contactId_idx",
+        "n|rel|public.ContactNote_contactId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.ContactNote",
+        "n|sch|public",
+        "n|col|public.ContactNote.contactId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "ContactOnSmartDelay",
+        "ContactOnSmartDelay_conversationId_idx"
+      ],
+      "writes": [
+        "s|idx|public.ContactOnSmartDelay_conversationId_idx",
+        "n|idx|public.ContactOnSmartDelay_conversationId_idx",
+        "e|idx|public.ContactOnSmartDelay_conversationId_idx",
+        "n|rel|public.ContactOnSmartDelay_conversationId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.ContactOnSmartDelay",
+        "n|sch|public",
+        "n|col|public.ContactOnSmartDelay.conversationId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "FBCommentAutomationReply",
+        "FBCommentAutomationReply_contactId_idx"
+      ],
+      "writes": [
+        "s|idx|public.FBCommentAutomationReply_contactId_idx",
+        "n|idx|public.FBCommentAutomationReply_contactId_idx",
+        "e|idx|public.FBCommentAutomationReply_contactId_idx",
+        "n|rel|public.FBCommentAutomationReply_contactId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.FBCommentAutomationReply",
+        "n|sch|public",
+        "n|col|public.FBCommentAutomationReply.contactId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "FlowRun",
+        "FlowRun_conversationId_idx"
+      ],
+      "writes": [
+        "s|idx|public.FlowRun_conversationId_idx",
+        "n|idx|public.FlowRun_conversationId_idx",
+        "e|idx|public.FlowRun_conversationId_idx",
+        "n|rel|public.FlowRun_conversationId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.FlowRun",
+        "n|sch|public",
+        "n|col|public.FlowRun.conversationId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "MessageCleanup",
+        "MessageCleanup_inboxId_sourceId_key"
+      ],
+      "writes": [
+        "s|idx|public.MessageCleanup_inboxId_sourceId_key",
+        "n|idx|public.MessageCleanup_inboxId_sourceId_key",
+        "e|idx|public.MessageCleanup_inboxId_sourceId_key",
+        "n|rel|public.MessageCleanup_inboxId_sourceId_key"
+      ],
+      "reads": [
+        "n|tbl|public.MessageCleanup",
+        "n|sch|public",
+        "n|col|public.MessageCleanup.inboxId",
+        "n|col|public.MessageCleanup.sourceId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "MessageCleanup",
+        "MessageCleanup_status_createdAt_idx"
+      ],
+      "writes": [
+        "s|idx|public.MessageCleanup_status_createdAt_idx",
+        "n|idx|public.MessageCleanup_status_createdAt_idx",
+        "e|idx|public.MessageCleanup_status_createdAt_idx",
+        "n|rel|public.MessageCleanup_status_createdAt_idx"
+      ],
+      "reads": [
+        "n|tbl|public.MessageCleanup",
+        "n|sch|public",
+        "n|col|public.MessageCleanup.status",
+        "n|col|public.MessageCleanup.createdAt"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "MessageCleanup",
+        "MessageCleanup_workspaceId_idx"
+      ],
+      "writes": [
+        "s|idx|public.MessageCleanup_workspaceId_idx",
+        "n|idx|public.MessageCleanup_workspaceId_idx",
+        "e|idx|public.MessageCleanup_workspaceId_idx",
+        "n|rel|public.MessageCleanup_workspaceId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.MessageCleanup",
+        "n|sch|public",
+        "n|col|public.MessageCleanup.workspaceId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "SequenceDispatch",
+        "SequenceDispatch_contactId_idx"
+      ],
+      "writes": [
+        "s|idx|public.SequenceDispatch_contactId_idx",
+        "n|idx|public.SequenceDispatch_contactId_idx",
+        "e|idx|public.SequenceDispatch_contactId_idx",
+        "n|rel|public.SequenceDispatch_contactId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.SequenceDispatch",
+        "n|sch|public",
+        "n|col|public.SequenceDispatch.contactId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "TriggerExecution",
+        "TriggerExecution_contactId_idx"
+      ],
+      "writes": [
+        "s|idx|public.TriggerExecution_contactId_idx",
+        "n|idx|public.TriggerExecution_contactId_idx",
+        "e|idx|public.TriggerExecution_contactId_idx",
+        "n|rel|public.TriggerExecution_contactId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.TriggerExecution",
+        "n|sch|public",
+        "n|col|public.TriggerExecution.contactId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "WebhookExecution",
+        "WebhookExecution_contactId_idx"
+      ],
+      "writes": [
+        "s|idx|public.WebhookExecution_contactId_idx",
+        "n|idx|public.WebhookExecution_contactId_idx",
+        "e|idx|public.WebhookExecution_contactId_idx",
+        "n|rel|public.WebhookExecution_contactId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.WebhookExecution",
+        "n|sch|public",
+        "n|col|public.WebhookExecution.contactId"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "MessageCleanup",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "MessageCleanupStatus",
+        "values": [
+          "pending",
+          "processing",
+          "completed",
+          "failed"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationInstagram",
+        "name": "userInfo",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMessenger",
+        "name": "userInfo",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "MessageCleanup",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "MessageCleanup",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "MessageCleanup",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "MessageCleanup",
+        "name": "workspaceId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "MessageCleanup",
+        "name": "contactId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "MessageCleanup",
+        "name": "contactInboxId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "MessageCleanup",
+        "name": "inboxId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "MessageCleanup",
+        "name": "sourceId",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "MessageCleanup",
+        "name": "conversationIds",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "MessageCleanup",
+        "name": "sinceTime",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "MessageCleanup",
+        "name": "deletedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "MessageCleanup",
+        "name": "status",
+        "type": "MessageCleanupStatus",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'pending'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "MessageCleanup",
+        "name": "attempts",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "MessageCleanup",
+        "name": "lastError",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "MessageCleanup",
+        "name": "processedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AIConversationEmbedding",
+        "name": "AIConversationEmbedding_conversationId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "conversationId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AIConversationSource",
+        "name": "AIConversationSource_conversationId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "conversationId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactNote",
+        "name": "ContactNote_contactId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "contactId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactOnSmartDelay",
+        "name": "ContactOnSmartDelay_conversationId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "conversationId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "FBCommentAutomationReply",
+        "name": "FBCommentAutomationReply_contactId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "contactId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "FlowRun",
+        "name": "FlowRun_conversationId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "conversationId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "MessageCleanup",
+        "name": "MessageCleanup_inboxId_sourceId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "inboxId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "sourceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "MessageCleanup",
+        "name": "MessageCleanup_status_createdAt_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "createdAt",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "MessageCleanup",
+        "name": "MessageCleanup_workspaceId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "SequenceDispatch",
+        "name": "SequenceDispatch_contactId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "contactId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "TriggerExecution",
+        "name": "TriggerExecution_contactId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "contactId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "WebhookExecution",
+        "name": "WebhookExecution_contactId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "contactId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "MessageCleanup",
+        "name": "MessageCleanup_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"Attachment\",\"Attachment_workspaceId_Workspace_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"Attachment\",\"Attachment_conversationId_Conversation_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"Message\",\"Message_conversationId_Conversation_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"Message\",\"Message_contactInboxId_ContactInbox_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"Message\",\"Message_workspaceId_Workspace_id_fkey\"]"
+    }
+  ]
+}

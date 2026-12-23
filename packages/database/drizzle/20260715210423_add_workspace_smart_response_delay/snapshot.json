@@ -1,0 +1,47 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "2d30b104-461e-408b-a176-086849fa613b",
+  "prevIds": [
+    "7cdd16f4-ac5f-4dd4-8d48-b60257ef74ee"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Workspace",
+        "smartResponseDelaySeconds"
+      ],
+      "writes": [
+        "s|col|public.Workspace.smartResponseDelaySeconds",
+        "n|col|public.Workspace.smartResponseDelaySeconds",
+        "e|col|public.Workspace.smartResponseDelaySeconds"
+      ],
+      "reads": [
+        "n|tbl|public.Workspace",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Workspace",
+        "name": "smartResponseDelaySeconds",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "ec928099-855b-4bb1-bdd3-ec08eefcfb5e",
+  "prevIds": [
+    "92fa1eef-bd97-4879-bf43-a3c2e605ca87"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "coexistChannel"
+      ],
+      "writes": [
+        "s|enum|public.coexistChannel"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Tenant",
+        "hiddenChannels"
+      ],
+      "writes": [
+        "s|col|public.Tenant.hiddenChannels",
+        "n|col|public.Tenant.hiddenChannels",
+        "e|col|public.Tenant.hiddenChannels"
+      ],
+      "reads": [
+        "n|tbl|public.Tenant",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "IntegrationInstagram",
+        "coexistEnabled"
+      ],
+      "writes": [
+        "s|col|public.IntegrationInstagram.coexistEnabled",
+        "n|col|public.IntegrationInstagram.coexistEnabled",
+        "e|col|public.IntegrationInstagram.coexistEnabled"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationInstagram",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Tenant",
+        "name": "hiddenChannels",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationInstagram",
+        "name": "coexistEnabled",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"public\",\"coexistChannel\"]",
+      "set": {
+        "values": [
+          "whatsapp",
+          "messenger",
+          "instagram"
+        ]
+      }
+    }
+  ]
+}

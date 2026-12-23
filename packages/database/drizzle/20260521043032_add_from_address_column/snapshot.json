@@ -1,0 +1,424 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "e6d1a57c-8356-498b-8cbd-ab32458c3a62",
+  "prevIds": [
+    "55e6f433-e771-4e4e-9389-397aef35c874"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Import"
+      ],
+      "writes": [
+        "s|fk|public.Import.Import_fileId_File_id_fkey",
+        "n|fk|public.Import.Import_fileId_File_id_fkey",
+        "e|fk|public.Import.Import_fileId_File_id_fkey",
+        "n|con|public.Import.Import_fileId_File_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.Import",
+        "n|sch|public",
+        "e|col|public.Import.fileId"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "File"
+      ],
+      "writes": [
+        "s|tbl|public.File",
+        "n|tbl|public.File",
+        "e|tbl|public.File",
+        "n|rel|public.File",
+        "n|type|public.File"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "Import"
+      ],
+      "writes": [
+        "s|tbl|public.Import",
+        "n|tbl|public.Import",
+        "e|tbl|public.Import",
+        "n|rel|public.Import",
+        "n|type|public.Import"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "IntegrationSmtp",
+        "fromAddress"
+      ],
+      "writes": [
+        "s|col|public.IntegrationSmtp.fromAddress",
+        "n|col|public.IntegrationSmtp.fromAddress",
+        "e|col|public.IntegrationSmtp.fromAddress"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationSmtp",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Contact",
+        "emailOptIn"
+      ],
+      "writes": [
+        "s|colprop|public.Contact.emailOptIn.default"
+      ],
+      "reads": [
+        "n|tbl|public.Contact",
+        "n|sch|public",
+        "n|col|public.Contact.emailOptIn"
+      ],
+      "sqlHash": "17034e0eea0cc6e0"
+    },
+    {
+      "statementType": "drop_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "fileContextType"
+      ],
+      "writes": [
+        "s|enum|public.fileContextType",
+        "n|enum|public.fileContextType",
+        "e|enum|public.fileContextType",
+        "n|type|public.fileContextType"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "fileStatus"
+      ],
+      "writes": [
+        "s|enum|public.fileStatus",
+        "n|enum|public.fileStatus",
+        "e|enum|public.fileStatus",
+        "n|type|public.fileStatus"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "importFormat"
+      ],
+      "writes": [
+        "s|enum|public.importFormat",
+        "n|enum|public.importFormat",
+        "e|enum|public.importFormat",
+        "n|type|public.importFormat"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "importStatus"
+      ],
+      "writes": [
+        "s|enum|public.importStatus",
+        "n|enum|public.importStatus",
+        "e|enum|public.importStatus",
+        "n|type|public.importStatus"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "importType"
+      ],
+      "writes": [
+        "s|enum|public.importType",
+        "n|enum|public.importType",
+        "e|enum|public.importType",
+        "n|type|public.importType"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationSmtp",
+        "name": "fromAddress",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"File\"]"
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"Import\"]"
+    },
+    {
+      "op": "drop",
+      "key": "enums\u0000[\"public\",\"fileContextType\"]"
+    },
+    {
+      "op": "drop",
+      "key": "enums\u0000[\"public\",\"fileStatus\"]"
+    },
+    {
+      "op": "drop",
+      "key": "enums\u0000[\"public\",\"importFormat\"]"
+    },
+    {
+      "op": "drop",
+      "key": "enums\u0000[\"public\",\"importStatus\"]"
+    },
+    {
+      "op": "drop",
+      "key": "enums\u0000[\"public\",\"importType\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"File\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"File\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"File\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"File\",\"workspaceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"File\",\"userId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"File\",\"contextType\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"File\",\"subType\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"File\",\"path\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"File\",\"fileName\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"File\",\"mimeType\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"File\",\"fileSize\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"File\",\"status\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"File\",\"meta\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"File\",\"uploadedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Import\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Import\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Import\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Import\",\"workspaceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Import\",\"inboxId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Import\",\"userId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Import\",\"fileId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Import\",\"type\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Import\",\"format\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Import\",\"status\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Import\",\"meta\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Import\",\"totalCount\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Import\",\"processedCount\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Import\",\"successCount\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Import\",\"failedCount\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Import\",\"errorMessage\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Import\",\"completedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"File_path_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"File_workspaceId_contextType_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"File_workspaceId_subType_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"Import_workspaceId_status_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"Import_workspaceId_type_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"Import_inboxId_type_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"Import_fileId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"File\",\"File_workspaceId_Workspace_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"File\",\"File_userId_User_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"Import\",\"Import_workspaceId_Workspace_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"Import\",\"Import_inboxId_Inbox_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"Import\",\"Import_userId_User_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"Import\",\"Import_fileId_File_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"File\",\"File_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"Import\",\"Import_pkey\"]"
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"Contact\",\"emailOptIn\"]",
+      "set": {
+        "default": "true"
+      }
+    }
+  ]
+}

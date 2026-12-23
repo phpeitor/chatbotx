@@ -1,0 +1,217 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "3dc46317-370a-4fbf-9a1b-d601b9e47e62",
+  "prevIds": [
+    "b96cdbd6-8f39-4625-aa36-1467e13e35ed"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Account",
+        "tenantId"
+      ],
+      "writes": [
+        "s|col|public.Account.tenantId",
+        "n|col|public.Account.tenantId",
+        "e|col|public.Account.tenantId"
+      ],
+      "reads": [
+        "n|tbl|public.Account",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "UserQuota",
+        "planName"
+      ],
+      "writes": [
+        "s|col|public.UserQuota.planName",
+        "n|col|public.UserQuota.planName",
+        "e|col|public.UserQuota.planName"
+      ],
+      "reads": [
+        "n|tbl|public.UserQuota",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "UserQuota",
+        "planStatus"
+      ],
+      "writes": [
+        "s|col|public.UserQuota.planStatus",
+        "n|col|public.UserQuota.planStatus",
+        "e|col|public.UserQuota.planStatus"
+      ],
+      "reads": [
+        "n|tbl|public.UserQuota",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Account",
+        "Account_providerId_accountId_tenantId_idx"
+      ],
+      "writes": [
+        "s|idx|public.Account_providerId_accountId_tenantId_idx",
+        "n|idx|public.Account_providerId_accountId_tenantId_idx",
+        "e|idx|public.Account_providerId_accountId_tenantId_idx",
+        "n|rel|public.Account_providerId_accountId_tenantId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.Account",
+        "n|sch|public",
+        "n|col|public.Account.providerId",
+        "n|col|public.Account.accountId",
+        "n|col|public.Account.tenantId"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Account"
+      ],
+      "writes": [
+        "s|fk|public.Account.Account_tenantId_Tenant_id_fkey",
+        "n|fk|public.Account.Account_tenantId_Tenant_id_fkey",
+        "e|fk|public.Account.Account_tenantId_Tenant_id_fkey",
+        "n|con|public.Account.Account_tenantId_Tenant_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.Account",
+        "n|sch|public",
+        "n|tbl|public.Tenant",
+        "n|sch|public",
+        "n|col|public.Account.tenantId",
+        "n|col|public.Tenant.id",
+        "e|uniqueness|public.Tenant.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Account",
+        "name": "tenantId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserQuota",
+        "name": "planName",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserQuota",
+        "name": "planStatus",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Account",
+        "name": "Account_providerId_accountId_tenantId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "providerId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "accountId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "tenantId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Account",
+        "name": "Account_tenantId_Tenant_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "tenantId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Tenant",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    }
+  ]
+}

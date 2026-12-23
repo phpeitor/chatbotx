@@ -1,0 +1,80 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "19e1855e-0332-4ff4-9ded-cf482a883e29",
+  "prevIds": [
+    "634362cd-a073-46ad-882d-bbac2c91aed7"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "SequenceDispatch",
+        "SequenceDispatch_workspace_sequence_step_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.SequenceDispatch_workspace_sequence_step_id_idx",
+        "n|idx|public.SequenceDispatch_workspace_sequence_step_id_idx",
+        "e|idx|public.SequenceDispatch_workspace_sequence_step_id_idx",
+        "n|rel|public.SequenceDispatch_workspace_sequence_step_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.SequenceDispatch",
+        "n|sch|public",
+        "n|col|public.SequenceDispatch.workspaceId",
+        "n|col|public.SequenceDispatch.sequenceId",
+        "n|col|public.SequenceDispatch.stepId",
+        "n|col|public.SequenceDispatch.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "SequenceDispatch",
+        "name": "SequenceDispatch_workspace_sequence_step_id_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "sequenceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "stepId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "4b35d03d-aabc-4691-9887-f1fdb8adc05a",
+  "prevIds": [
+    "9f87995b-ed61-4b6f-9d7a-2858cb60a537"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "lastUserInputType"
+      ],
+      "writes": [
+        "s|enum|public.lastUserInputType",
+        "n|enum|public.lastUserInputType",
+        "e|enum|public.lastUserInputType",
+        "n|type|public.lastUserInputType"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactInbox",
+        "lastUserInput"
+      ],
+      "writes": [
+        "s|col|public.ContactInbox.lastUserInput",
+        "n|col|public.ContactInbox.lastUserInput",
+        "e|col|public.ContactInbox.lastUserInput"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactInbox",
+        "lastUserInputType"
+      ],
+      "writes": [
+        "s|col|public.ContactInbox.lastUserInputType",
+        "n|col|public.ContactInbox.lastUserInputType",
+        "e|col|public.ContactInbox.lastUserInputType"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public",
+        "n|enum|public.lastUserInputType"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "QuestionnaireSubmission",
+        "lastAnsweredMessageId"
+      ],
+      "writes": [
+        "s|col|public.QuestionnaireSubmission.lastAnsweredMessageId",
+        "n|col|public.QuestionnaireSubmission.lastAnsweredMessageId",
+        "e|col|public.QuestionnaireSubmission.lastAnsweredMessageId"
+      ],
+      "reads": [
+        "n|tbl|public.QuestionnaireSubmission",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "lastUserInputType",
+        "values": [
+          "text",
+          "location",
+          "refLink",
+          "image",
+          "video",
+          "audio",
+          "gif",
+          "file"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactInbox",
+        "name": "lastUserInput",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactInbox",
+        "name": "lastUserInputType",
+        "type": "lastUserInputType",
+        "typeSchema": "public",
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "QuestionnaireSubmission",
+        "name": "lastAnsweredMessageId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

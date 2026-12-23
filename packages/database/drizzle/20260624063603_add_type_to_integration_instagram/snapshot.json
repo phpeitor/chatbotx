@@ -1,0 +1,960 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "5d2784e4-b457-4583-ad77-df2401c52532",
+  "prevIds": [
+    "7cf60676-e435-4d97-a470-1d09d3253d9a"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "ShardTimeRange"
+      ],
+      "writes": [
+        "s|fk|public.ShardTimeRange.ShardTimeRange_shardId_MessageShard_id_fkey",
+        "n|fk|public.ShardTimeRange.ShardTimeRange_shardId_MessageShard_id_fkey",
+        "e|fk|public.ShardTimeRange.ShardTimeRange_shardId_MessageShard_id_fkey",
+        "n|con|public.ShardTimeRange.ShardTimeRange_shardId_MessageShard_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.ShardTimeRange",
+        "n|sch|public",
+        "e|col|public.ShardTimeRange.shardId"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "MessageShard"
+      ],
+      "writes": [
+        "s|tbl|public.MessageShard",
+        "n|tbl|public.MessageShard",
+        "e|tbl|public.MessageShard",
+        "n|rel|public.MessageShard",
+        "n|type|public.MessageShard"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "ShardTimeRange"
+      ],
+      "writes": [
+        "s|tbl|public.ShardTimeRange",
+        "n|tbl|public.ShardTimeRange",
+        "e|tbl|public.ShardTimeRange",
+        "n|rel|public.ShardTimeRange",
+        "n|type|public.ShardTimeRange"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_unique",
+      "statementTarget": [
+        "table",
+        "public",
+        "Message"
+      ],
+      "writes": [
+        "s|uq|public.Message.Message_source_dedup_idx",
+        "n|uq|public.Message.Message_source_dedup_idx",
+        "e|uq|public.Message.Message_source_dedup_idx",
+        "n|con|public.Message.Message_source_dedup_idx",
+        "n|rel|public.Message_source_dedup_idx"
+      ],
+      "reads": [
+        "n|tbl|public.Message",
+        "n|sch|public",
+        "e|col|public.Message.contactInboxId",
+        "e|col|public.Message.sourceId",
+        "e|col|public.Message.createdAt"
+      ],
+      "sharedWrites": [
+        "e|uniqueness|public.Message.contactInboxId.createdAt.sourceId"
+      ]
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Attachment",
+        "Attachment_message_idx"
+      ],
+      "writes": [
+        "s|idx|public.Attachment_message_idx",
+        "n|idx|public.Attachment_message_idx",
+        "e|idx|public.Attachment_message_idx",
+        "n|rel|public.Attachment_message_idx"
+      ],
+      "reads": [
+        "e|tbl|public.Attachment",
+        "n|sch|public",
+        "e|col|public.Attachment.messageId",
+        "e|col|public.Attachment.messageCreatedAt"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Attachment",
+        "Attachment_workspaceId_createdAt_idx"
+      ],
+      "writes": [
+        "s|idx|public.Attachment_workspaceId_createdAt_idx",
+        "n|idx|public.Attachment_workspaceId_createdAt_idx",
+        "e|idx|public.Attachment_workspaceId_createdAt_idx",
+        "n|rel|public.Attachment_workspaceId_createdAt_idx"
+      ],
+      "reads": [
+        "e|tbl|public.Attachment",
+        "n|sch|public",
+        "e|col|public.Attachment.workspaceId",
+        "e|col|public.Attachment.createdAt"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Attachment",
+        "Attachment_conversationId_idx"
+      ],
+      "writes": [
+        "s|idx|public.Attachment_conversationId_idx",
+        "n|idx|public.Attachment_conversationId_idx",
+        "e|idx|public.Attachment_conversationId_idx",
+        "n|rel|public.Attachment_conversationId_idx"
+      ],
+      "reads": [
+        "e|tbl|public.Attachment",
+        "n|sch|public",
+        "e|col|public.Attachment.conversationId",
+        "e|col|public.Attachment.createdAt"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Message",
+        "Message_conversation_history_idx"
+      ],
+      "writes": [
+        "s|idx|public.Message_conversation_history_idx",
+        "n|idx|public.Message_conversation_history_idx",
+        "e|idx|public.Message_conversation_history_idx",
+        "n|rel|public.Message_conversation_history_idx"
+      ],
+      "reads": [
+        "e|tbl|public.Message",
+        "n|sch|public",
+        "e|col|public.Message.conversationId",
+        "e|col|public.Message.createdAt",
+        "e|col|public.Message.id"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Message",
+        "Message_workspace_created_idx"
+      ],
+      "writes": [
+        "s|idx|public.Message_workspace_created_idx",
+        "n|idx|public.Message_workspace_created_idx",
+        "e|idx|public.Message_workspace_created_idx",
+        "n|rel|public.Message_workspace_created_idx"
+      ],
+      "reads": [
+        "e|tbl|public.Message",
+        "n|sch|public",
+        "e|col|public.Message.workspaceId",
+        "e|col|public.Message.createdAt"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Message",
+        "Message_contactInboxId_sourceId_createdAt_idx"
+      ],
+      "writes": [
+        "s|idx|public.Message_contactInboxId_sourceId_createdAt_idx",
+        "n|idx|public.Message_contactInboxId_sourceId_createdAt_idx",
+        "e|idx|public.Message_contactInboxId_sourceId_createdAt_idx",
+        "n|rel|public.Message_contactInboxId_sourceId_createdAt_idx"
+      ],
+      "reads": [
+        "e|tbl|public.Message",
+        "n|sch|public",
+        "e|col|public.Message.contactInboxId",
+        "e|col|public.Message.sourceId",
+        "e|col|public.Message.createdAt"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "IntegrationInstagram",
+        "type"
+      ],
+      "writes": [
+        "s|col|public.IntegrationInstagram.type",
+        "n|col|public.IntegrationInstagram.type",
+        "e|col|public.IntegrationInstagram.type"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationInstagram",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Attachment",
+        "messageCreatedAt"
+      ],
+      "writes": [
+        "s|col|public.Attachment.messageCreatedAt",
+        "n|col|public.Attachment.messageCreatedAt",
+        "e|col|public.Attachment.messageCreatedAt"
+      ],
+      "reads": [
+        "n|tbl|public.Attachment",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_pk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Attachment"
+      ],
+      "writes": [
+        "s|pk|public.Attachment"
+      ],
+      "reads": [
+        "n|tbl|public.Attachment",
+        "n|sch|public",
+        "n|col|public.Attachment.id"
+      ],
+      "sharedWrites": [
+        "e|uniqueness|public.Attachment.createdAt.id"
+      ]
+    },
+    {
+      "statementType": "alter_pk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Message"
+      ],
+      "writes": [
+        "s|pk|public.Message"
+      ],
+      "reads": [
+        "n|tbl|public.Message",
+        "n|sch|public",
+        "n|col|public.Message.id"
+      ],
+      "sharedWrites": [
+        "e|uniqueness|public.Message.createdAt.id"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Conversation",
+        "lastActivityAt"
+      ],
+      "writes": [
+        "s|colprop|public.Conversation.lastActivityAt.notNull",
+        "s|colprop|public.Conversation.lastActivityAt.default"
+      ],
+      "reads": [
+        "n|tbl|public.Conversation",
+        "n|sch|public",
+        "n|col|public.Conversation.lastActivityAt"
+      ],
+      "sqlHash": "9debf29bf947f32c"
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Attachment",
+        "Attachment_workspaceId_idx"
+      ],
+      "writes": [
+        "s|idx|public.Attachment_workspaceId_idx",
+        "n|idx|public.Attachment_workspaceId_idx",
+        "e|idx|public.Attachment_workspaceId_idx",
+        "n|rel|public.Attachment_workspaceId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.Attachment",
+        "n|sch|public",
+        "n|col|public.Attachment.workspaceId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Attachment",
+        "Attachment_messageId_idx"
+      ],
+      "writes": [
+        "s|idx|public.Attachment_messageId_idx",
+        "n|idx|public.Attachment_messageId_idx",
+        "e|idx|public.Attachment_messageId_idx",
+        "n|rel|public.Attachment_messageId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.Attachment",
+        "n|sch|public",
+        "n|col|public.Attachment.messageId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Message",
+        "Message_workspaceId_idx"
+      ],
+      "writes": [
+        "s|idx|public.Message_workspaceId_idx",
+        "n|idx|public.Message_workspaceId_idx",
+        "e|idx|public.Message_workspaceId_idx",
+        "n|rel|public.Message_workspaceId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.Message",
+        "n|sch|public",
+        "n|col|public.Message.workspaceId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Message",
+        "Message_contactInboxId_sourceId_key"
+      ],
+      "writes": [
+        "s|idx|public.Message_contactInboxId_sourceId_key",
+        "n|idx|public.Message_contactInboxId_sourceId_key",
+        "e|idx|public.Message_contactInboxId_sourceId_key",
+        "n|rel|public.Message_contactInboxId_sourceId_key"
+      ],
+      "reads": [
+        "n|tbl|public.Message",
+        "n|sch|public",
+        "n|col|public.Message.contactInboxId",
+        "n|col|public.Message.sourceId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Message",
+        "Message_conversationId_idx"
+      ],
+      "writes": [
+        "s|idx|public.Message_conversationId_idx",
+        "n|idx|public.Message_conversationId_idx",
+        "e|idx|public.Message_conversationId_idx",
+        "n|rel|public.Message_conversationId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.Message",
+        "n|sch|public",
+        "n|col|public.Message.conversationId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Message",
+        "Message_inboxId_idx"
+      ],
+      "writes": [
+        "s|idx|public.Message_inboxId_idx",
+        "n|idx|public.Message_inboxId_idx",
+        "e|idx|public.Message_inboxId_idx",
+        "n|rel|public.Message_inboxId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.Message",
+        "n|sch|public",
+        "n|col|public.Message.contactInboxId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Message",
+        "Message_senderType_senderId_idx"
+      ],
+      "writes": [
+        "s|idx|public.Message_senderType_senderId_idx",
+        "n|idx|public.Message_senderType_senderId_idx",
+        "e|idx|public.Message_senderType_senderId_idx",
+        "n|rel|public.Message_senderType_senderId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.Message",
+        "n|sch|public",
+        "n|col|public.Message.senderType",
+        "n|col|public.Message.senderId"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "AIConversationSource"
+      ],
+      "writes": [
+        "s|fk|public.AIConversationSource.AIConversationSource_messageId_Message_id_fkey",
+        "n|fk|public.AIConversationSource.AIConversationSource_messageId_Message_id_fkey",
+        "e|fk|public.AIConversationSource.AIConversationSource_messageId_Message_id_fkey",
+        "n|con|public.AIConversationSource.AIConversationSource_messageId_Message_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.AIConversationSource",
+        "n|sch|public",
+        "n|tbl|public.Message",
+        "n|sch|public",
+        "n|col|public.AIConversationSource.messageId",
+        "n|col|public.Message.id",
+        "e|uniqueness|public.Message.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "AIConversationSource"
+      ],
+      "writes": [
+        "s|fk|public.AIConversationSource.AIConversationSource_attachmentId_Attachment_id_fkey",
+        "n|fk|public.AIConversationSource.AIConversationSource_attachmentId_Attachment_id_fkey",
+        "e|fk|public.AIConversationSource.AIConversationSource_attachmentId_Attachment_id_fkey",
+        "n|con|public.AIConversationSource.AIConversationSource_attachmentId_Attachment_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.AIConversationSource",
+        "n|sch|public",
+        "n|tbl|public.Attachment",
+        "n|sch|public",
+        "n|col|public.AIConversationSource.attachmentId",
+        "n|col|public.Attachment.id",
+        "e|uniqueness|public.Attachment.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Attachment"
+      ],
+      "writes": [
+        "s|fk|public.Attachment.Attachment_messageId_Message_id_fkey",
+        "n|fk|public.Attachment.Attachment_messageId_Message_id_fkey",
+        "e|fk|public.Attachment.Attachment_messageId_Message_id_fkey",
+        "n|con|public.Attachment.Attachment_messageId_Message_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.Attachment",
+        "n|sch|public",
+        "n|tbl|public.Message",
+        "n|sch|public",
+        "n|col|public.Attachment.messageId",
+        "n|col|public.Message.id",
+        "e|uniqueness|public.Message.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationInstagram",
+        "name": "type",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'instagram'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Attachment",
+        "name": "Attachment_workspaceId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Attachment",
+        "name": "Attachment_messageId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "messageId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Message",
+        "name": "Message_workspaceId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Message",
+        "name": "Message_contactInboxId_sourceId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "contactInboxId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "sourceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Message",
+        "name": "Message_conversationId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "conversationId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Message",
+        "name": "Message_inboxId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "contactInboxId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Message",
+        "name": "Message_senderType_senderId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "senderType",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "senderId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AIConversationSource",
+        "name": "AIConversationSource_messageId_Message_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "messageId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Message",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "AIConversationSource",
+        "name": "AIConversationSource_attachmentId_Attachment_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "attachmentId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Attachment",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Attachment",
+        "name": "Attachment_messageId_Message_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "messageId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Message",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"MessageShard\"]"
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"ShardTimeRange\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Attachment\",\"messageCreatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessageShard\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessageShard\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessageShard\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessageShard\",\"name\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessageShard\",\"host\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessageShard\",\"port\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessageShard\",\"database\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessageShard\",\"user\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessageShard\",\"credentialRef\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessageShard\",\"sslMode\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessageShard\",\"isActive\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessageShard\",\"isMain\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessageShard\",\"shardKey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessageShard\",\"readHost\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"MessageShard\",\"readPort\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ShardTimeRange\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ShardTimeRange\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ShardTimeRange\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ShardTimeRange\",\"shardId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ShardTimeRange\",\"startTime\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ShardTimeRange\",\"endTime\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"Attachment_message_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"Attachment_workspaceId_createdAt_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"Attachment_conversationId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"Message_conversation_history_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"Message_workspace_created_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"Message_contactInboxId_sourceId_createdAt_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"MessageShard_isActive_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"MessageShard_shardKey_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"ShardTimeRange_time_lookup_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"ShardTimeRange_shardId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"ShardTimeRange\",\"ShardTimeRange_shardId_MessageShard_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"MessageShard\",\"MessageShard_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"ShardTimeRange\",\"ShardTimeRange_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "uniques\u0000[\"public\",\"Message\",\"Message_source_dedup_idx\"]"
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"Conversation\",\"lastActivityAt\"]",
+      "set": {
+        "notNull": true,
+        "default": "now()"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "pks\u0000[\"public\",\"Attachment\",\"Attachment_pkey\"]",
+      "set": {
+        "columns": [
+          "id"
+        ]
+      }
+    },
+    {
+      "op": "alter",
+      "key": "pks\u0000[\"public\",\"Message\",\"Message_pkey\"]",
+      "set": {
+        "columns": [
+          "id"
+        ]
+      }
+    }
+  ]
+}

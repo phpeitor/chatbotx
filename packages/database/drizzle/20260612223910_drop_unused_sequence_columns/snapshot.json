@@ -1,0 +1,233 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "dfef6603-9df4-49bc-ada2-fbd6a0335f89",
+  "prevIds": [
+    "ae8234fe-af15-410f-bc0e-70b95c5d4685"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationDrip"
+      ],
+      "writes": [
+        "s|tbl|public.IntegrationDrip",
+        "n|tbl|public.IntegrationDrip",
+        "e|tbl|public.IntegrationDrip",
+        "n|rel|public.IntegrationDrip",
+        "n|type|public.IntegrationDrip"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactOnBroadcast",
+        "delivered"
+      ],
+      "writes": [
+        "s|col|public.ContactOnBroadcast.delivered",
+        "n|col|public.ContactOnBroadcast.delivered",
+        "e|col|public.ContactOnBroadcast.delivered"
+      ],
+      "reads": [
+        "n|tbl|public.ContactOnBroadcast",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactOnBroadcast",
+        "seen"
+      ],
+      "writes": [
+        "s|col|public.ContactOnBroadcast.seen",
+        "n|col|public.ContactOnBroadcast.seen",
+        "e|col|public.ContactOnBroadcast.seen"
+      ],
+      "reads": [
+        "n|tbl|public.ContactOnBroadcast",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactOnBroadcast",
+        "clicked"
+      ],
+      "writes": [
+        "s|col|public.ContactOnBroadcast.clicked",
+        "n|col|public.ContactOnBroadcast.clicked",
+        "e|col|public.ContactOnBroadcast.clicked"
+      ],
+      "reads": [
+        "n|tbl|public.ContactOnBroadcast",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactOnBroadcast",
+        "failed"
+      ],
+      "writes": [
+        "s|col|public.ContactOnBroadcast.failed",
+        "n|col|public.ContactOnBroadcast.failed",
+        "e|col|public.ContactOnBroadcast.failed"
+      ],
+      "reads": [
+        "n|tbl|public.ContactOnBroadcast",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactOnSequence",
+        "errorCount"
+      ],
+      "writes": [
+        "s|col|public.ContactOnSequence.errorCount",
+        "n|col|public.ContactOnSequence.errorCount",
+        "e|col|public.ContactOnSequence.errorCount"
+      ],
+      "reads": [
+        "n|tbl|public.ContactOnSequence",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Sequence",
+        "openRate"
+      ],
+      "writes": [
+        "s|col|public.Sequence.openRate",
+        "n|col|public.Sequence.openRate",
+        "e|col|public.Sequence.openRate"
+      ],
+      "reads": [
+        "n|tbl|public.Sequence",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Sequence",
+        "ctr"
+      ],
+      "writes": [
+        "s|col|public.Sequence.ctr",
+        "n|col|public.Sequence.ctr",
+        "e|col|public.Sequence.ctr"
+      ],
+      "reads": [
+        "n|tbl|public.Sequence",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"IntegrationDrip\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactOnBroadcast\",\"delivered\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactOnBroadcast\",\"seen\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactOnBroadcast\",\"clicked\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactOnBroadcast\",\"failed\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactOnSequence\",\"errorCount\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Sequence\",\"openRate\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Sequence\",\"ctr\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationDrip\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationDrip\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationDrip\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationDrip\",\"workspaceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationDrip\",\"integrationId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationDrip\",\"auth\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"IntegrationDrip_integrationId_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"IntegrationDrip_workspaceId_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"IntegrationDrip\",\"IntegrationDrip_workspaceId_Workspace_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"IntegrationDrip\",\"IntegrationDrip_integrationId_Integration_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"IntegrationDrip\",\"IntegrationDrip_pkey\"]"
+    }
+  ]
+}

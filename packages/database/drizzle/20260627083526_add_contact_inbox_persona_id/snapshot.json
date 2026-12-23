@@ -1,0 +1,304 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "4931c1a0-d24a-4e2a-b202-77f714965fa0",
+  "prevIds": [
+    "261fead2-dff1-424f-a823-f1fc04b2b426"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "UserPersistentMenu"
+      ],
+      "writes": [
+        "s|tbl|public.UserPersistentMenu",
+        "n|tbl|public.UserPersistentMenu",
+        "e|tbl|public.UserPersistentMenu",
+        "n|rel|public.UserPersistentMenu",
+        "n|type|public.UserPersistentMenu",
+        "n|rel|public.UserPersistentMenu_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "User",
+        "mustChangePassword"
+      ],
+      "writes": [
+        "s|col|public.User.mustChangePassword",
+        "n|col|public.User.mustChangePassword",
+        "e|col|public.User.mustChangePassword"
+      ],
+      "reads": [
+        "n|tbl|public.User",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactInbox",
+        "personaId"
+      ],
+      "writes": [
+        "s|col|public.ContactInbox.personaId",
+        "n|col|public.ContactInbox.personaId",
+        "e|col|public.ContactInbox.personaId"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "UserPersistentMenu",
+        "UserPersistentMenu_workspaceId_idx"
+      ],
+      "writes": [
+        "s|idx|public.UserPersistentMenu_workspaceId_idx",
+        "n|idx|public.UserPersistentMenu_workspaceId_idx",
+        "e|idx|public.UserPersistentMenu_workspaceId_idx",
+        "n|rel|public.UserPersistentMenu_workspaceId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.UserPersistentMenu",
+        "n|sch|public",
+        "n|col|public.UserPersistentMenu.workspaceId"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "UserPersistentMenu"
+      ],
+      "writes": [
+        "s|fk|public.UserPersistentMenu.UserPersistentMenu_workspaceId_Workspace_id_fkey",
+        "n|fk|public.UserPersistentMenu.UserPersistentMenu_workspaceId_Workspace_id_fkey",
+        "e|fk|public.UserPersistentMenu.UserPersistentMenu_workspaceId_Workspace_id_fkey",
+        "n|con|public.UserPersistentMenu.UserPersistentMenu_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.UserPersistentMenu",
+        "n|sch|public",
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.UserPersistentMenu.workspaceId",
+        "n|col|public.Workspace.id",
+        "e|uniqueness|public.Workspace.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "UserPersistentMenu",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "User",
+        "name": "mustChangePassword",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactInbox",
+        "name": "personaId",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserPersistentMenu",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserPersistentMenu",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserPersistentMenu",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserPersistentMenu",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserPersistentMenu",
+        "name": "menus",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserPersistentMenu",
+        "name": "workspaceId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserPersistentMenu",
+        "name": "UserPersistentMenu_workspaceId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserPersistentMenu",
+        "name": "UserPersistentMenu_workspaceId_Workspace_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspaceId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Workspace",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "UserPersistentMenu",
+        "name": "UserPersistentMenu_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    }
+  ]
+}

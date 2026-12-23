@@ -1,0 +1,1898 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "a6fa6865-9968-40db-9cc5-5773fad8e2d4",
+  "prevIds": [
+    "d8c00393-1f0e-406c-903c-4690d3a87ed8"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "CustomDomain"
+      ],
+      "writes": [
+        "s|tbl|public.CustomDomain",
+        "n|tbl|public.CustomDomain",
+        "e|tbl|public.CustomDomain",
+        "n|rel|public.CustomDomain",
+        "n|type|public.CustomDomain",
+        "n|rel|public.CustomDomain_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "PlatformSetting"
+      ],
+      "writes": [
+        "s|tbl|public.PlatformSetting",
+        "n|tbl|public.PlatformSetting",
+        "e|tbl|public.PlatformSetting",
+        "n|rel|public.PlatformSetting",
+        "n|type|public.PlatformSetting",
+        "n|rel|public.PlatformSetting_pkey",
+        "n|rel|public.PlatformSetting_userId_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "PlatformCredential"
+      ],
+      "writes": [
+        "s|tbl|public.PlatformCredential",
+        "n|tbl|public.PlatformCredential",
+        "e|tbl|public.PlatformCredential",
+        "n|rel|public.PlatformCredential",
+        "n|type|public.PlatformCredential",
+        "n|rel|public.Credential_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Workspace"
+      ],
+      "writes": [
+        "s|fk|public.Workspace.Workspace_organizationId_Organization_id_fkey",
+        "n|fk|public.Workspace.Workspace_organizationId_Organization_id_fkey",
+        "e|fk|public.Workspace.Workspace_organizationId_Organization_id_fkey",
+        "n|con|public.Workspace.Workspace_organizationId_Organization_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "e|col|public.Workspace.organizationId"
+      ]
+    },
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Invitation"
+      ],
+      "writes": [
+        "s|fk|public.Invitation.Invitation_organizationId_Organization_id_fkey",
+        "n|fk|public.Invitation.Invitation_organizationId_Organization_id_fkey",
+        "e|fk|public.Invitation.Invitation_organizationId_Organization_id_fkey",
+        "n|con|public.Invitation.Invitation_organizationId_Organization_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.Invitation",
+        "n|sch|public",
+        "e|col|public.Invitation.organizationId"
+      ]
+    },
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Plan"
+      ],
+      "writes": [
+        "s|fk|public.Plan.Plan_organizationId_fkey",
+        "n|fk|public.Plan.Plan_organizationId_fkey",
+        "e|fk|public.Plan.Plan_organizationId_fkey",
+        "n|con|public.Plan.Plan_organizationId_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.Plan",
+        "n|sch|public",
+        "e|col|public.Plan.organizationId"
+      ]
+    },
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "OrganizationCredential"
+      ],
+      "writes": [
+        "s|fk|public.OrganizationCredential.OrganizationCredential_organizationId_Organization_id_fkey",
+        "n|fk|public.OrganizationCredential.OrganizationCredential_organizationId_Organization_id_fkey",
+        "e|fk|public.OrganizationCredential.OrganizationCredential_organizationId_Organization_id_fkey",
+        "n|con|public.OrganizationCredential.OrganizationCredential_organizationId_Organization_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.OrganizationCredential",
+        "n|sch|public",
+        "e|col|public.OrganizationCredential.organizationId"
+      ]
+    },
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "OrganizationMember"
+      ],
+      "writes": [
+        "s|fk|public.OrganizationMember.OrganizationMember_organizationId_Organization_id_fkey",
+        "n|fk|public.OrganizationMember.OrganizationMember_organizationId_Organization_id_fkey",
+        "e|fk|public.OrganizationMember.OrganizationMember_organizationId_Organization_id_fkey",
+        "n|con|public.OrganizationMember.OrganizationMember_organizationId_Organization_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.OrganizationMember",
+        "n|sch|public",
+        "e|col|public.OrganizationMember.organizationId"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "Plan"
+      ],
+      "writes": [
+        "s|tbl|public.Plan",
+        "n|tbl|public.Plan",
+        "e|tbl|public.Plan",
+        "n|rel|public.Plan",
+        "n|type|public.Plan"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "Subscription"
+      ],
+      "writes": [
+        "s|tbl|public.Subscription",
+        "n|tbl|public.Subscription",
+        "e|tbl|public.Subscription",
+        "n|rel|public.Subscription",
+        "n|type|public.Subscription"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "Organization"
+      ],
+      "writes": [
+        "s|tbl|public.Organization",
+        "n|tbl|public.Organization",
+        "e|tbl|public.Organization",
+        "n|rel|public.Organization",
+        "n|type|public.Organization"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "OrganizationCredential"
+      ],
+      "writes": [
+        "s|tbl|public.OrganizationCredential",
+        "n|tbl|public.OrganizationCredential",
+        "e|tbl|public.OrganizationCredential",
+        "n|rel|public.OrganizationCredential",
+        "n|type|public.OrganizationCredential"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "OrganizationMember"
+      ],
+      "writes": [
+        "s|tbl|public.OrganizationMember",
+        "n|tbl|public.OrganizationMember",
+        "e|tbl|public.OrganizationMember",
+        "n|rel|public.OrganizationMember",
+        "n|type|public.OrganizationMember"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Contact",
+        "idx_contact_broadcast_subscribed_at"
+      ],
+      "writes": [
+        "s|idx|public.idx_contact_broadcast_subscribed_at",
+        "n|idx|public.idx_contact_broadcast_subscribed_at",
+        "e|idx|public.idx_contact_broadcast_subscribed_at",
+        "n|rel|public.idx_contact_broadcast_subscribed_at"
+      ],
+      "reads": [
+        "e|tbl|public.Contact",
+        "n|sch|public",
+        "e|col|public.Contact.broadcastSubscribedAt"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Workspace",
+        "ownerId"
+      ],
+      "writes": [
+        "s|col|public.Workspace.ownerId",
+        "n|col|public.Workspace.ownerId",
+        "e|col|public.Workspace.ownerId"
+      ],
+      "reads": [
+        "n|tbl|public.Workspace",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Workspace",
+        "organizationId"
+      ],
+      "writes": [
+        "s|col|public.Workspace.organizationId",
+        "n|col|public.Workspace.organizationId",
+        "e|col|public.Workspace.organizationId"
+      ],
+      "reads": [
+        "n|tbl|public.Workspace",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Workspace",
+        "plan"
+      ],
+      "writes": [
+        "s|col|public.Workspace.plan",
+        "n|col|public.Workspace.plan",
+        "e|col|public.Workspace.plan"
+      ],
+      "reads": [
+        "n|tbl|public.Workspace",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Invitation",
+        "organizationId"
+      ],
+      "writes": [
+        "s|col|public.Invitation.organizationId",
+        "n|col|public.Invitation.organizationId",
+        "e|col|public.Invitation.organizationId"
+      ],
+      "reads": [
+        "n|tbl|public.Invitation",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Contact",
+        "broadcastSubscribedAt"
+      ],
+      "writes": [
+        "s|col|public.Contact.broadcastSubscribedAt",
+        "n|col|public.Contact.broadcastSubscribedAt",
+        "e|col|public.Contact.broadcastSubscribedAt"
+      ],
+      "reads": [
+        "n|tbl|public.Contact",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "CustomDomain",
+        "CustomDomain_userId_key"
+      ],
+      "writes": [
+        "s|idx|public.CustomDomain_userId_key",
+        "n|idx|public.CustomDomain_userId_key",
+        "e|idx|public.CustomDomain_userId_key",
+        "n|rel|public.CustomDomain_userId_key"
+      ],
+      "reads": [
+        "n|tbl|public.CustomDomain",
+        "n|sch|public",
+        "n|col|public.CustomDomain.userId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "CustomDomain",
+        "CustomDomain_domain_key"
+      ],
+      "writes": [
+        "s|idx|public.CustomDomain_domain_key",
+        "n|idx|public.CustomDomain_domain_key",
+        "e|idx|public.CustomDomain_domain_key",
+        "n|rel|public.CustomDomain_domain_key"
+      ],
+      "reads": [
+        "n|tbl|public.CustomDomain",
+        "n|sch|public",
+        "n|col|public.CustomDomain.domain"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "CustomDomain",
+        "CustomDomain_status_idx"
+      ],
+      "writes": [
+        "s|idx|public.CustomDomain_status_idx",
+        "n|idx|public.CustomDomain_status_idx",
+        "e|idx|public.CustomDomain_status_idx",
+        "n|rel|public.CustomDomain_status_idx"
+      ],
+      "reads": [
+        "n|tbl|public.CustomDomain",
+        "n|sch|public",
+        "n|col|public.CustomDomain.status"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "PlatformCredential",
+        "PlatformCredential_user_type_livemode_key"
+      ],
+      "writes": [
+        "s|idx|public.PlatformCredential_user_type_livemode_key",
+        "n|idx|public.PlatformCredential_user_type_livemode_key",
+        "e|idx|public.PlatformCredential_user_type_livemode_key",
+        "n|rel|public.PlatformCredential_user_type_livemode_key"
+      ],
+      "reads": [
+        "n|tbl|public.PlatformCredential",
+        "n|sch|public",
+        "n|col|public.PlatformCredential.userId",
+        "n|col|public.PlatformCredential.type",
+        "n|col|public.PlatformCredential.livemode"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "PlatformCredential",
+        "PlatformCredential_platform_type_livemode_key"
+      ],
+      "writes": [
+        "s|idx|public.PlatformCredential_platform_type_livemode_key",
+        "n|idx|public.PlatformCredential_platform_type_livemode_key",
+        "e|idx|public.PlatformCredential_platform_type_livemode_key",
+        "n|rel|public.PlatformCredential_platform_type_livemode_key"
+      ],
+      "reads": [
+        "n|tbl|public.PlatformCredential",
+        "n|sch|public",
+        "n|col|public.PlatformCredential.type",
+        "n|col|public.PlatformCredential.livemode"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "PlatformCredential",
+        "PlatformCredential_userId_idx"
+      ],
+      "writes": [
+        "s|idx|public.PlatformCredential_userId_idx",
+        "n|idx|public.PlatformCredential_userId_idx",
+        "e|idx|public.PlatformCredential_userId_idx",
+        "n|rel|public.PlatformCredential_userId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.PlatformCredential",
+        "n|sch|public",
+        "n|col|public.PlatformCredential.userId"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "PlatformSetting"
+      ],
+      "writes": [
+        "s|fk|public.PlatformSetting.PlatformSetting_userId_User_id_fkey",
+        "n|fk|public.PlatformSetting.PlatformSetting_userId_User_id_fkey",
+        "e|fk|public.PlatformSetting.PlatformSetting_userId_User_id_fkey",
+        "n|con|public.PlatformSetting.PlatformSetting_userId_User_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.PlatformSetting",
+        "n|sch|public",
+        "n|tbl|public.User",
+        "n|sch|public",
+        "n|col|public.PlatformSetting.userId",
+        "n|col|public.User.id",
+        "e|uniqueness|public.User.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "PlatformCredential"
+      ],
+      "writes": [
+        "s|fk|public.PlatformCredential.Credential_userId_User_id_fkey",
+        "n|fk|public.PlatformCredential.Credential_userId_User_id_fkey",
+        "e|fk|public.PlatformCredential.Credential_userId_User_id_fkey",
+        "n|con|public.PlatformCredential.Credential_userId_User_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.PlatformCredential",
+        "n|sch|public",
+        "n|tbl|public.User",
+        "n|sch|public",
+        "n|col|public.PlatformCredential.userId",
+        "n|col|public.User.id",
+        "e|uniqueness|public.User.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Workspace"
+      ],
+      "writes": [
+        "s|fk|public.Workspace.Workspace_userId_User_id_fkey",
+        "n|fk|public.Workspace.Workspace_userId_User_id_fkey",
+        "e|fk|public.Workspace.Workspace_userId_User_id_fkey",
+        "n|con|public.Workspace.Workspace_userId_User_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|tbl|public.User",
+        "n|sch|public",
+        "n|col|public.Workspace.ownerId",
+        "n|col|public.User.id",
+        "e|uniqueness|public.User.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "CustomDomain",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "PlatformSetting",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "PlatformCredential",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "CustomDomain",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "CustomDomain",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "CustomDomain",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "CustomDomain",
+        "name": "userId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "CustomDomain",
+        "name": "domain",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "CustomDomain",
+        "name": "status",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'pending'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "CustomDomain",
+        "name": "txtRecord",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "CustomDomain",
+        "name": "verifiedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformSetting",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformSetting",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformSetting",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformSetting",
+        "name": "userId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformSetting",
+        "name": "brandName",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformSetting",
+        "name": "logoLightPath",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformSetting",
+        "name": "logoDarkPath",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformSetting",
+        "name": "faviconPath",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformSetting",
+        "name": "primaryColor",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformSetting",
+        "name": "accentColor",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformSetting",
+        "name": "supportEmail",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformSetting",
+        "name": "supportUrl",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformSetting",
+        "name": "showPoweredBy",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformSetting",
+        "name": "customCss",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformSetting",
+        "name": "customJs",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformSetting",
+        "name": "jsEnabled",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformSetting",
+        "name": "cssVersion",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformSetting",
+        "name": "jsVersion",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformSetting",
+        "name": "isEnabled",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformSetting",
+        "name": "disabledReason",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformSetting",
+        "name": "policyUrl",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformSetting",
+        "name": "termsOfServiceUrl",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformCredential",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformCredential",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformCredential",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformCredential",
+        "name": "userId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformCredential",
+        "name": "type",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformCredential",
+        "name": "publicConfig",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformCredential",
+        "name": "value",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformCredential",
+        "name": "livemode",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformCredential",
+        "name": "usePlatformCredential",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformCredential",
+        "name": "isVerified",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformCredential",
+        "name": "verifiedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformCredential",
+        "name": "lastUsedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Workspace",
+        "name": "ownerId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "CustomDomain",
+        "name": "CustomDomain_userId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "userId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "CustomDomain",
+        "name": "CustomDomain_domain_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "domain",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "CustomDomain",
+        "name": "CustomDomain_status_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformCredential",
+        "name": "PlatformCredential_user_type_livemode_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "userId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "type",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "livemode",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "\"userId\" IS NOT NULL",
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformCredential",
+        "name": "PlatformCredential_platform_type_livemode_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "type",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "livemode",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "\"userId\" IS NULL",
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformCredential",
+        "name": "PlatformCredential_userId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "userId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformSetting",
+        "name": "PlatformSetting_userId_User_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "userId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "User",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformCredential",
+        "name": "Credential_userId_User_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "userId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "User",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Workspace",
+        "name": "Workspace_userId_User_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "ownerId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "User",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "CustomDomain",
+        "name": "CustomDomain_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformSetting",
+        "name": "PlatformSetting_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformCredential",
+        "name": "Credential_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformSetting",
+        "name": "PlatformSetting_userId_key",
+        "nameExplicit": false,
+        "columns": [
+          "userId"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"Plan\"]"
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"Subscription\"]"
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"Organization\"]"
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"OrganizationCredential\"]"
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"OrganizationMember\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Invitation\",\"organizationId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Contact\",\"broadcastSubscribedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Plan\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Plan\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Plan\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Plan\",\"name\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Plan\",\"description\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Plan\",\"price\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Plan\",\"priceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Plan\",\"annualDiscountPrice\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Plan\",\"annualDiscountPriceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Plan\",\"limits\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Plan\",\"freeTrial\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Plan\",\"currency\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Plan\",\"marketingFeatures\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Plan\",\"organizationId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Subscription\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Subscription\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Subscription\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Subscription\",\"plan\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Subscription\",\"referenceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Subscription\",\"stripeCustomerId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Subscription\",\"stripeSubscriptionId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Subscription\",\"status\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Subscription\",\"periodStart\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Subscription\",\"periodEnd\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Subscription\",\"cancelAtPeriodEnd\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Subscription\",\"cancelAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Subscription\",\"canceledAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Subscription\",\"endedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Subscription\",\"seats\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Subscription\",\"trialStart\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Subscription\",\"trialEnd\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Subscription\",\"billingInterval\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Subscription\",\"stripeScheduleId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Organization\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Organization\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Organization\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Organization\",\"name\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Organization\",\"slug\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Organization\",\"logo\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Organization\",\"metadata\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Organization\",\"domain\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Organization\",\"appUrl\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Organization\",\"wsUrl\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Organization\",\"assetUrl\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Organization\",\"supportEmail\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Organization\",\"settings\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Organization\",\"defaultMaxContacts\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Organization\",\"theme\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Organization\",\"customJS\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Organization\",\"customCSS\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"OrganizationCredential\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"OrganizationCredential\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"OrganizationCredential\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"OrganizationCredential\",\"organizationId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"OrganizationCredential\",\"type\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"OrganizationCredential\",\"publicConfig\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"OrganizationCredential\",\"value\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"OrganizationMember\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"OrganizationMember\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"OrganizationMember\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"OrganizationMember\",\"role\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"OrganizationMember\",\"organizationId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"OrganizationMember\",\"userId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Workspace\",\"organizationId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Workspace\",\"plan\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"idx_contact_broadcast_subscribed_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"Organization_domain_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"Organization_slug_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"OrganizationCredential_organizationId_type_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"OrganizationCredential_organizationId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"Invitation\",\"Invitation_organizationId_Organization_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"Plan\",\"Plan_organizationId_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"OrganizationCredential\",\"OrganizationCredential_organizationId_Organization_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"OrganizationMember\",\"OrganizationMember_organizationId_Organization_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"OrganizationMember\",\"OrganizationMember_userId_User_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"Workspace\",\"Workspace_organizationId_Organization_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"Plan\",\"Plan_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"Subscription\",\"Subscription_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"Organization\",\"Organization_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"OrganizationCredential\",\"OrganizationCredential_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"OrganizationMember\",\"OrganizationMember_pkey\"]"
+    }
+  ]
+}

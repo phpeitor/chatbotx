@@ -1,0 +1,47 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "7cdd16f4-ac5f-4dd4-8d48-b60257ef74ee",
+  "prevIds": [
+    "2e8c9ec0-59e9-4135-a158-ac6d6e606144"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Tenant",
+        "accountCredentialsEmailTemplate"
+      ],
+      "writes": [
+        "s|col|public.Tenant.accountCredentialsEmailTemplate",
+        "n|col|public.Tenant.accountCredentialsEmailTemplate",
+        "e|col|public.Tenant.accountCredentialsEmailTemplate"
+      ],
+      "reads": [
+        "n|tbl|public.Tenant",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Tenant",
+        "name": "accountCredentialsEmailTemplate",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

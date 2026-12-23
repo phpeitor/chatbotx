@@ -1,0 +1,47 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "99ff8f31-712a-4292-b51d-ce8645b956a3",
+  "prevIds": [
+    "59ce3d3c-d121-4908-8d9e-37ab7d30d5f8"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "IntegrationWhatsapp",
+        "verificationCodeRequestedAt"
+      ],
+      "writes": [
+        "s|col|public.IntegrationWhatsapp.verificationCodeRequestedAt",
+        "n|col|public.IntegrationWhatsapp.verificationCodeRequestedAt",
+        "e|col|public.IntegrationWhatsapp.verificationCodeRequestedAt"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationWhatsapp",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationWhatsapp",
+        "name": "verificationCodeRequestedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

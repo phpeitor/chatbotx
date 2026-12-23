@@ -1,0 +1,616 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "8d19c5f4-a41e-4c45-908f-de3344466a2d",
+  "prevIds": [
+    "32da363a-05a9-4417-a168-fd1b11c74a75"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "ProductAddon"
+      ],
+      "writes": [
+        "s|fk|public.ProductAddon.ProductAddon_productId_Product_id_fkey",
+        "n|fk|public.ProductAddon.ProductAddon_productId_Product_id_fkey",
+        "e|fk|public.ProductAddon.ProductAddon_productId_Product_id_fkey",
+        "n|con|public.ProductAddon.ProductAddon_productId_Product_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.ProductAddon",
+        "n|sch|public",
+        "e|col|public.ProductAddon.productId"
+      ]
+    },
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "ProductVariant"
+      ],
+      "writes": [
+        "s|fk|public.ProductVariant.ProductVariant_productId_Product_id_fkey",
+        "n|fk|public.ProductVariant.ProductVariant_productId_Product_id_fkey",
+        "e|fk|public.ProductVariant.ProductVariant_productId_Product_id_fkey",
+        "n|con|public.ProductVariant.ProductVariant_productId_Product_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.ProductVariant",
+        "n|sch|public",
+        "e|col|public.ProductVariant.productId"
+      ]
+    },
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "ProductVariantOption"
+      ],
+      "writes": [
+        "s|fk|public.ProductVariantOption.ProductVariantOption_productId_Product_id_fkey",
+        "n|fk|public.ProductVariantOption.ProductVariantOption_productId_Product_id_fkey",
+        "e|fk|public.ProductVariantOption.ProductVariantOption_productId_Product_id_fkey",
+        "n|con|public.ProductVariantOption.ProductVariantOption_productId_Product_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.ProductVariantOption",
+        "n|sch|public",
+        "e|col|public.ProductVariantOption.productId"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "Product"
+      ],
+      "writes": [
+        "s|tbl|public.Product",
+        "n|tbl|public.Product",
+        "e|tbl|public.Product",
+        "n|rel|public.Product",
+        "n|type|public.Product"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "ProductAddon"
+      ],
+      "writes": [
+        "s|tbl|public.ProductAddon",
+        "n|tbl|public.ProductAddon",
+        "e|tbl|public.ProductAddon",
+        "n|rel|public.ProductAddon",
+        "n|type|public.ProductAddon"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "ProductVariant"
+      ],
+      "writes": [
+        "s|tbl|public.ProductVariant",
+        "n|tbl|public.ProductVariant",
+        "e|tbl|public.ProductVariant",
+        "n|rel|public.ProductVariant",
+        "n|type|public.ProductVariant"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "ProductVariantOption"
+      ],
+      "writes": [
+        "s|tbl|public.ProductVariantOption",
+        "n|tbl|public.ProductVariantOption",
+        "e|tbl|public.ProductVariantOption",
+        "n|rel|public.ProductVariantOption",
+        "n|type|public.ProductVariantOption"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "WhatsappFlow",
+        "categories"
+      ],
+      "writes": [
+        "s|col|public.WhatsappFlow.categories",
+        "n|col|public.WhatsappFlow.categories",
+        "e|col|public.WhatsappFlow.categories"
+      ],
+      "reads": [
+        "n|tbl|public.WhatsappFlow",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "WhatsappFlow",
+        "validationErrors"
+      ],
+      "writes": [
+        "s|col|public.WhatsappFlow.validationErrors",
+        "n|col|public.WhatsappFlow.validationErrors",
+        "e|col|public.WhatsappFlow.validationErrors"
+      ],
+      "reads": [
+        "n|tbl|public.WhatsappFlow",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "WhatsappFlow",
+        "completedCount"
+      ],
+      "writes": [
+        "s|col|public.WhatsappFlow.completedCount",
+        "n|col|public.WhatsappFlow.completedCount",
+        "e|col|public.WhatsappFlow.completedCount"
+      ],
+      "reads": [
+        "n|tbl|public.WhatsappFlow",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "WhatsappFlow",
+        "screens"
+      ],
+      "writes": [
+        "s|col|public.WhatsappFlow.screens",
+        "n|col|public.WhatsappFlow.screens",
+        "e|col|public.WhatsappFlow.screens"
+      ],
+      "reads": [
+        "n|tbl|public.WhatsappFlow",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "WhatsappFlow",
+        "isCompleted"
+      ],
+      "writes": [
+        "s|col|public.WhatsappFlow.isCompleted",
+        "n|col|public.WhatsappFlow.isCompleted",
+        "e|col|public.WhatsappFlow.isCompleted"
+      ],
+      "reads": [
+        "n|tbl|public.WhatsappFlow",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "WhatsappFlow",
+        "WhatsappFlow_integrationWhatsappId_sourceId_key"
+      ],
+      "writes": [
+        "s|idx|public.WhatsappFlow_integrationWhatsappId_sourceId_key",
+        "n|idx|public.WhatsappFlow_integrationWhatsappId_sourceId_key",
+        "e|idx|public.WhatsappFlow_integrationWhatsappId_sourceId_key",
+        "n|rel|public.WhatsappFlow_integrationWhatsappId_sourceId_key"
+      ],
+      "reads": [
+        "n|tbl|public.WhatsappFlow",
+        "n|sch|public",
+        "n|col|public.WhatsappFlow.integrationWhatsappId",
+        "n|col|public.WhatsappFlow.sourceId"
+      ]
+    },
+    {
+      "statementType": "drop_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "inventoryPolicy"
+      ],
+      "writes": [
+        "s|enum|public.inventoryPolicy",
+        "n|enum|public.inventoryPolicy",
+        "e|enum|public.inventoryPolicy",
+        "n|type|public.inventoryPolicy"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "WhatsappFlow",
+        "name": "categories",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'[]'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "WhatsappFlow",
+        "name": "validationErrors",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'[]'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "WhatsappFlow",
+        "name": "completedCount",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "WhatsappFlow",
+        "name": "screens",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'[]'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "WhatsappFlow",
+        "name": "WhatsappFlow_integrationWhatsappId_sourceId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "integrationWhatsappId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "sourceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"Product\"]"
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"ProductAddon\"]"
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"ProductVariant\"]"
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"ProductVariantOption\"]"
+    },
+    {
+      "op": "drop",
+      "key": "enums\u0000[\"public\",\"inventoryPolicy\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"WhatsappFlow\",\"isCompleted\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Product\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Product\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Product\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Product\",\"name\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Product\",\"shortDescription\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Product\",\"longDescription\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Product\",\"price\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Product\",\"taxes\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Product\",\"discount\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Product\",\"sku\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Product\",\"inventoryPolicy\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Product\",\"inventoryQuantity\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Product\",\"allowOutOfStockPurchase\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Product\",\"images\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Product\",\"tags\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Product\",\"vendor\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Product\",\"rank\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Product\",\"category\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Product\",\"subcategory\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Product\",\"isActive\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Product\",\"isSearchable\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Product\",\"allowSpecialRequest\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Product\",\"isAddonOnly\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Product\",\"workspaceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ProductAddon\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ProductAddon\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ProductAddon\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ProductAddon\",\"productId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ProductAddon\",\"name\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ProductAddon\",\"maxSelections\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ProductAddon\",\"addonProductIds\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ProductVariant\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ProductVariant\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ProductVariant\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ProductVariant\",\"productId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ProductVariant\",\"combination\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ProductVariant\",\"price\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ProductVariant\",\"isEnabled\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ProductVariantOption\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ProductVariantOption\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ProductVariantOption\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ProductVariantOption\",\"productId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ProductVariantOption\",\"name\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ProductVariantOption\",\"values\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ProductVariantOption\",\"position\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"Product_workspaceId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"ProductAddon_productId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"ProductVariant_productId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"ProductVariantOption_productId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"Product\",\"Product_workspaceId_Workspace_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"ProductAddon\",\"ProductAddon_productId_Product_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"ProductVariant\",\"ProductVariant_productId_Product_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"ProductVariantOption\",\"ProductVariantOption_productId_Product_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"Product\",\"Product_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"ProductAddon\",\"ProductAddon_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"ProductVariant\",\"ProductVariant_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"ProductVariantOption\",\"ProductVariantOption_pkey\"]"
+    }
+  ]
+}

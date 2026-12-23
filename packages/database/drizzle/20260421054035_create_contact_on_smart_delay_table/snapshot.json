@@ -1,0 +1,590 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "98045d7c-e972-420e-937f-9cf4d92e6076",
+  "prevIds": [
+    "110fa9db-f81e-4b46-9bc6-6de4f6a715b8"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "status"
+      ],
+      "writes": [
+        "s|enum|public.status",
+        "n|enum|public.status",
+        "e|enum|public.status",
+        "n|type|public.status"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "type"
+      ],
+      "writes": [
+        "s|enum|public.type",
+        "n|enum|public.type",
+        "e|enum|public.type",
+        "n|type|public.type"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "ContactOnSmartDelay"
+      ],
+      "writes": [
+        "s|tbl|public.ContactOnSmartDelay",
+        "n|tbl|public.ContactOnSmartDelay",
+        "e|tbl|public.ContactOnSmartDelay",
+        "n|rel|public.ContactOnSmartDelay",
+        "n|type|public.ContactOnSmartDelay",
+        "n|rel|public.ContactOnSmartDelay_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.type",
+        "n|enum|public.status"
+      ]
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Broadcast",
+        "Broadcast_status_idx"
+      ],
+      "writes": [
+        "s|idx|public.Broadcast_status_idx",
+        "n|idx|public.Broadcast_status_idx",
+        "e|idx|public.Broadcast_status_idx",
+        "n|rel|public.Broadcast_status_idx"
+      ],
+      "reads": [
+        "e|tbl|public.Broadcast",
+        "n|sch|public",
+        "e|col|public.Broadcast.status"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "recreate_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "broadcastStatus"
+      ],
+      "writes": [
+        "s|enum|public.broadcastStatus",
+        "n|enum|public.broadcastStatus",
+        "e|enum|public.broadcastStatus",
+        "n|type|public.broadcastStatus",
+        "s|colprop|public.Broadcast.status.type",
+        "s|colprop|public.Broadcast.status.default"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|tbl|public.Broadcast",
+        "n|sch|public",
+        "n|col|public.Broadcast.status"
+      ],
+      "sqlHash": "4ad35bf539e2dc58"
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Broadcast",
+        "contactCount"
+      ],
+      "writes": [
+        "s|col|public.Broadcast.contactCount",
+        "n|col|public.Broadcast.contactCount",
+        "e|col|public.Broadcast.contactCount"
+      ],
+      "reads": [
+        "n|tbl|public.Broadcast",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "ContactOnSmartDelay",
+        "ContactOnSmartDelay_workspaceId_flowId_contactInboxId_stepId_idx"
+      ],
+      "writes": [
+        "s|idx|public.ContactOnSmartDelay_workspaceId_flowId_contactInboxId_stepId_idx",
+        "n|idx|public.ContactOnSmartDelay_workspaceId_flowId_contactInboxId_stepId_idx",
+        "e|idx|public.ContactOnSmartDelay_workspaceId_flowId_contactInboxId_stepId_idx",
+        "n|rel|public.ContactOnSmartDelay_workspaceId_flowId_contactInboxId_stepId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.ContactOnSmartDelay",
+        "n|sch|public",
+        "n|col|public.ContactOnSmartDelay.workspaceId",
+        "n|col|public.ContactOnSmartDelay.flowId",
+        "n|col|public.ContactOnSmartDelay.contactInboxId",
+        "n|col|public.ContactOnSmartDelay.stepId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "ContactOnSmartDelay",
+        "ContactOnSmartDelay_status_triggerAt_idx"
+      ],
+      "writes": [
+        "s|idx|public.ContactOnSmartDelay_status_triggerAt_idx",
+        "n|idx|public.ContactOnSmartDelay_status_triggerAt_idx",
+        "e|idx|public.ContactOnSmartDelay_status_triggerAt_idx",
+        "n|rel|public.ContactOnSmartDelay_status_triggerAt_idx"
+      ],
+      "reads": [
+        "n|tbl|public.ContactOnSmartDelay",
+        "n|sch|public",
+        "n|col|public.ContactOnSmartDelay.status",
+        "n|col|public.ContactOnSmartDelay.triggerAt"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "ContactOnSmartDelay"
+      ],
+      "writes": [
+        "s|fk|public.ContactOnSmartDelay.ContactOnSmartDelay_workspaceId_Workspace_id_fkey",
+        "n|fk|public.ContactOnSmartDelay.ContactOnSmartDelay_workspaceId_Workspace_id_fkey",
+        "e|fk|public.ContactOnSmartDelay.ContactOnSmartDelay_workspaceId_Workspace_id_fkey",
+        "n|con|public.ContactOnSmartDelay.ContactOnSmartDelay_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.ContactOnSmartDelay",
+        "n|sch|public",
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.ContactOnSmartDelay.workspaceId",
+        "n|col|public.Workspace.id",
+        "e|uniqueness|public.Workspace.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "ContactOnSmartDelay"
+      ],
+      "writes": [
+        "s|fk|public.ContactOnSmartDelay.ContactOnSmartDelay_conversationId_Conversation_id_fkey",
+        "n|fk|public.ContactOnSmartDelay.ContactOnSmartDelay_conversationId_Conversation_id_fkey",
+        "e|fk|public.ContactOnSmartDelay.ContactOnSmartDelay_conversationId_Conversation_id_fkey",
+        "n|con|public.ContactOnSmartDelay.ContactOnSmartDelay_conversationId_Conversation_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.ContactOnSmartDelay",
+        "n|sch|public",
+        "n|tbl|public.Conversation",
+        "n|sch|public",
+        "n|col|public.ContactOnSmartDelay.conversationId",
+        "n|col|public.Conversation.id",
+        "e|uniqueness|public.Conversation.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "ContactOnSmartDelay",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "status",
+        "values": [
+          "pending",
+          "completed",
+          "failed"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "type",
+        "values": [
+          "waitNode"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactOnSmartDelay",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactOnSmartDelay",
+        "name": "workspaceId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactOnSmartDelay",
+        "name": "flowId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactOnSmartDelay",
+        "name": "flowVersionId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactOnSmartDelay",
+        "name": "contactInboxId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactOnSmartDelay",
+        "name": "conversationId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactOnSmartDelay",
+        "name": "nodeId",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactOnSmartDelay",
+        "name": "stepId",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactOnSmartDelay",
+        "name": "type",
+        "type": "type",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactOnSmartDelay",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactOnSmartDelay",
+        "name": "triggerAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactOnSmartDelay",
+        "name": "status",
+        "type": "status",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'pending'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactOnSmartDelay",
+        "name": "ContactOnSmartDelay_workspaceId_flowId_contactInboxId_stepId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "flowId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "contactInboxId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "stepId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactOnSmartDelay",
+        "name": "ContactOnSmartDelay_status_triggerAt_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "triggerAt",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactOnSmartDelay",
+        "name": "ContactOnSmartDelay_workspaceId_Workspace_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspaceId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Workspace",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactOnSmartDelay",
+        "name": "ContactOnSmartDelay_conversationId_Conversation_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "conversationId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Conversation",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactOnSmartDelay",
+        "name": "ContactOnSmartDelay_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Broadcast\",\"contactCount\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"Broadcast_status_idx\"]"
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"public\",\"broadcastStatus\"]",
+      "set": {
+        "values": [
+          "scheduled",
+          "sent"
+        ]
+      }
+    }
+  ]
+}

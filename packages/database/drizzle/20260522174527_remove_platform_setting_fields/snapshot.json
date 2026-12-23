@@ -1,0 +1,223 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "591f65bb-3688-4d0a-8146-d0bcb53f868c",
+  "prevIds": [
+    "a6fa6865-9968-40db-9cc5-5773fad8e2d4"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "PlatformSetting",
+        "theme"
+      ],
+      "writes": [
+        "s|col|public.PlatformSetting.theme",
+        "n|col|public.PlatformSetting.theme",
+        "e|col|public.PlatformSetting.theme"
+      ],
+      "reads": [
+        "n|tbl|public.PlatformSetting",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "PlatformSetting",
+        "primaryColor"
+      ],
+      "writes": [
+        "s|col|public.PlatformSetting.primaryColor",
+        "n|col|public.PlatformSetting.primaryColor",
+        "e|col|public.PlatformSetting.primaryColor"
+      ],
+      "reads": [
+        "n|tbl|public.PlatformSetting",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "PlatformSetting",
+        "accentColor"
+      ],
+      "writes": [
+        "s|col|public.PlatformSetting.accentColor",
+        "n|col|public.PlatformSetting.accentColor",
+        "e|col|public.PlatformSetting.accentColor"
+      ],
+      "reads": [
+        "n|tbl|public.PlatformSetting",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "PlatformSetting",
+        "supportEmail"
+      ],
+      "writes": [
+        "s|col|public.PlatformSetting.supportEmail",
+        "n|col|public.PlatformSetting.supportEmail",
+        "e|col|public.PlatformSetting.supportEmail"
+      ],
+      "reads": [
+        "n|tbl|public.PlatformSetting",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "PlatformSetting",
+        "supportUrl"
+      ],
+      "writes": [
+        "s|col|public.PlatformSetting.supportUrl",
+        "n|col|public.PlatformSetting.supportUrl",
+        "e|col|public.PlatformSetting.supportUrl"
+      ],
+      "reads": [
+        "n|tbl|public.PlatformSetting",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "PlatformSetting",
+        "showPoweredBy"
+      ],
+      "writes": [
+        "s|col|public.PlatformSetting.showPoweredBy",
+        "n|col|public.PlatformSetting.showPoweredBy",
+        "e|col|public.PlatformSetting.showPoweredBy"
+      ],
+      "reads": [
+        "n|tbl|public.PlatformSetting",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "PlatformSetting",
+        "jsEnabled"
+      ],
+      "writes": [
+        "s|col|public.PlatformSetting.jsEnabled",
+        "n|col|public.PlatformSetting.jsEnabled",
+        "e|col|public.PlatformSetting.jsEnabled"
+      ],
+      "reads": [
+        "n|tbl|public.PlatformSetting",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "PlatformSetting",
+        "cssVersion"
+      ],
+      "writes": [
+        "s|col|public.PlatformSetting.cssVersion",
+        "n|col|public.PlatformSetting.cssVersion",
+        "e|col|public.PlatformSetting.cssVersion"
+      ],
+      "reads": [
+        "n|tbl|public.PlatformSetting",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "PlatformSetting",
+        "jsVersion"
+      ],
+      "writes": [
+        "s|col|public.PlatformSetting.jsVersion",
+        "n|col|public.PlatformSetting.jsVersion",
+        "e|col|public.PlatformSetting.jsVersion"
+      ],
+      "reads": [
+        "n|tbl|public.PlatformSetting",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "PlatformSetting",
+        "name": "theme",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformSetting\",\"primaryColor\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformSetting\",\"accentColor\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformSetting\",\"supportEmail\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformSetting\",\"supportUrl\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformSetting\",\"showPoweredBy\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformSetting\",\"jsEnabled\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformSetting\",\"cssVersion\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"PlatformSetting\",\"jsVersion\"]"
+    }
+  ]
+}

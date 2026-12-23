@@ -1,0 +1,106 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "776910fa-c357-4466-b698-cc774005a152",
+  "prevIds": [
+    "611f376a-9a67-4f5c-9ca8-b2dba6172e6c"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Conversation",
+        "botResumeAt"
+      ],
+      "writes": [
+        "s|col|public.Conversation.botResumeAt",
+        "n|col|public.Conversation.botResumeAt",
+        "e|col|public.Conversation.botResumeAt"
+      ],
+      "reads": [
+        "n|tbl|public.Conversation",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "IntegrationMessenger",
+        "personaId"
+      ],
+      "writes": [
+        "s|col|public.IntegrationMessenger.personaId",
+        "n|col|public.IntegrationMessenger.personaId",
+        "e|col|public.IntegrationMessenger.personaId"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationMessenger",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Conversation",
+        "botEnabled"
+      ],
+      "writes": [
+        "s|colprop|public.Conversation.botEnabled.default"
+      ],
+      "reads": [
+        "n|tbl|public.Conversation",
+        "n|sch|public",
+        "n|col|public.Conversation.botEnabled"
+      ],
+      "sqlHash": "0af902567e7d2644"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Conversation",
+        "name": "botResumeAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMessenger",
+        "name": "personaId",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"Conversation\",\"botEnabled\"]",
+      "set": {
+        "default": "true"
+      }
+    }
+  ]
+}

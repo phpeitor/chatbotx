@@ -1,0 +1,56 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "c9c695f6-c505-4f14-a843-c9dfd41b3c23",
+  "prevIds": [
+    "99ff8f31-712a-4292-b51d-ce8645b956a3"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "IntegrationWhatsapp",
+        "IntegrationWhatsapp_phoneNumberId_key"
+      ],
+      "writes": [
+        "s|idx|public.IntegrationWhatsapp_phoneNumberId_key",
+        "n|idx|public.IntegrationWhatsapp_phoneNumberId_key",
+        "e|idx|public.IntegrationWhatsapp_phoneNumberId_key",
+        "n|rel|public.IntegrationWhatsapp_phoneNumberId_key"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationWhatsapp",
+        "n|sch|public",
+        "n|col|public.IntegrationWhatsapp.phoneNumberId"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationWhatsapp",
+        "name": "IntegrationWhatsapp_phoneNumberId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "phoneNumberId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    }
+  ]
+}

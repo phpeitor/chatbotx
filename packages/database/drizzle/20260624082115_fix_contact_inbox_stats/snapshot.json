@@ -1,0 +1,35 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "11221d78-1849-48c7-9c9d-97aa2f028a50",
+  "prevIds": [
+    "29f017a0-7b1d-4687-8017-e13503fba60b"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "User",
+        "mustChangePassword"
+      ],
+      "writes": [
+        "s|col|public.User.mustChangePassword",
+        "n|col|public.User.mustChangePassword",
+        "e|col|public.User.mustChangePassword"
+      ],
+      "reads": [
+        "n|tbl|public.User",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"User\",\"mustChangePassword\"]"
+    }
+  ]
+}

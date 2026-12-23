@@ -1,0 +1,113 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "4b0f1294-b928-4d3c-bde0-89f4bb143e13",
+  "prevIds": [
+    "09ed3cf2-078f-4ad2-9686-1a5f05cd8385"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "IntegrationWhatsapp",
+        "displayPhoneNumber"
+      ],
+      "writes": [
+        "s|col|public.IntegrationWhatsapp.displayPhoneNumber",
+        "n|col|public.IntegrationWhatsapp.displayPhoneNumber",
+        "e|col|public.IntegrationWhatsapp.displayPhoneNumber"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationWhatsapp",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Organization",
+        "appUrl"
+      ],
+      "writes": [
+        "s|col|public.Organization.appUrl",
+        "n|col|public.Organization.appUrl",
+        "e|col|public.Organization.appUrl"
+      ],
+      "reads": [
+        "n|tbl|public.Organization",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Organization",
+        "wsUrl"
+      ],
+      "writes": [
+        "s|col|public.Organization.wsUrl",
+        "n|col|public.Organization.wsUrl",
+        "e|col|public.Organization.wsUrl"
+      ],
+      "reads": [
+        "n|tbl|public.Organization",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Organization",
+        "assetUrl"
+      ],
+      "writes": [
+        "s|col|public.Organization.assetUrl",
+        "n|col|public.Organization.assetUrl",
+        "e|col|public.Organization.assetUrl"
+      ],
+      "reads": [
+        "n|tbl|public.Organization",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationWhatsapp",
+        "name": "displayPhoneNumber",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "''",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Organization\",\"appUrl\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Organization\",\"wsUrl\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Organization\",\"assetUrl\"]"
+    }
+  ]
+}

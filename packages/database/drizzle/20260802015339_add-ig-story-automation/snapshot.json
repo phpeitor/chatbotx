@@ -1,0 +1,538 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "4881e2af-9436-4814-8630-f7a554b2002b",
+  "prevIds": [
+    "cf9e3f5e-62c4-4d0c-accc-360cfec6a3bb"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "igStoryAutomationType"
+      ],
+      "writes": [
+        "s|enum|public.igStoryAutomationType",
+        "n|enum|public.igStoryAutomationType",
+        "e|enum|public.igStoryAutomationType",
+        "n|type|public.igStoryAutomationType"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "folderType"
+      ],
+      "writes": [
+        "s|enum|public.folderType"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "fbCommentAutomationType"
+      ],
+      "writes": [
+        "s|enum|public.fbCommentAutomationType"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "IgStoryAutomation"
+      ],
+      "writes": [
+        "s|tbl|public.IgStoryAutomation",
+        "n|tbl|public.IgStoryAutomation",
+        "e|tbl|public.IgStoryAutomation",
+        "n|rel|public.IgStoryAutomation",
+        "n|type|public.IgStoryAutomation",
+        "n|rel|public.IgStoryAutomation_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.igStoryAutomationType"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "IgStoryAutomation",
+        "IgStoryAutomation_workspaceId_idx"
+      ],
+      "writes": [
+        "s|idx|public.IgStoryAutomation_workspaceId_idx",
+        "n|idx|public.IgStoryAutomation_workspaceId_idx",
+        "e|idx|public.IgStoryAutomation_workspaceId_idx",
+        "n|rel|public.IgStoryAutomation_workspaceId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.IgStoryAutomation",
+        "n|sch|public",
+        "n|col|public.IgStoryAutomation.workspaceId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "IgStoryAutomation",
+        "IgStoryAutomation_folderId_idx"
+      ],
+      "writes": [
+        "s|idx|public.IgStoryAutomation_folderId_idx",
+        "n|idx|public.IgStoryAutomation_folderId_idx",
+        "e|idx|public.IgStoryAutomation_folderId_idx",
+        "n|rel|public.IgStoryAutomation_folderId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.IgStoryAutomation",
+        "n|sch|public",
+        "n|col|public.IgStoryAutomation.folderId"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "IgStoryAutomation"
+      ],
+      "writes": [
+        "s|fk|public.IgStoryAutomation.IgStoryAutomation_workspaceId_Workspace_id_fkey",
+        "n|fk|public.IgStoryAutomation.IgStoryAutomation_workspaceId_Workspace_id_fkey",
+        "e|fk|public.IgStoryAutomation.IgStoryAutomation_workspaceId_Workspace_id_fkey",
+        "n|con|public.IgStoryAutomation.IgStoryAutomation_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.IgStoryAutomation",
+        "n|sch|public",
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.IgStoryAutomation.workspaceId",
+        "n|col|public.Workspace.id",
+        "e|uniqueness|public.Workspace.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "IgStoryAutomation"
+      ],
+      "writes": [
+        "s|fk|public.IgStoryAutomation.IgStoryAutomation_folderId_Folder_id_fkey",
+        "n|fk|public.IgStoryAutomation.IgStoryAutomation_folderId_Folder_id_fkey",
+        "e|fk|public.IgStoryAutomation.IgStoryAutomation_folderId_Folder_id_fkey",
+        "n|con|public.IgStoryAutomation.IgStoryAutomation_folderId_Folder_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.IgStoryAutomation",
+        "n|sch|public",
+        "n|tbl|public.Folder",
+        "n|sch|public",
+        "n|col|public.IgStoryAutomation.folderId",
+        "n|col|public.Folder.id",
+        "e|uniqueness|public.Folder.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "IgStoryAutomation",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "igStoryAutomationType",
+        "values": [
+          "instagram",
+          "instagramFacebook"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IgStoryAutomation",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IgStoryAutomation",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IgStoryAutomation",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IgStoryAutomation",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IgStoryAutomation",
+        "name": "workspaceId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IgStoryAutomation",
+        "name": "folderId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IgStoryAutomation",
+        "name": "type",
+        "type": "igStoryAutomationType",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IgStoryAutomation",
+        "name": "isActive",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IgStoryAutomation",
+        "name": "startTime",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IgStoryAutomation",
+        "name": "endTime",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IgStoryAutomation",
+        "name": "repliesCount",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IgStoryAutomation",
+        "name": "story",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'{\"type\":\"all\",\"value\":[]}'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IgStoryAutomation",
+        "name": "reply",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'{\"type\":\"none\",\"value\":null}'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IgStoryAutomation",
+        "name": "includeKeywords",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'{\"type\":\"all\",\"value\":[]}'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IgStoryAutomation",
+        "name": "IgStoryAutomation_workspaceId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IgStoryAutomation",
+        "name": "IgStoryAutomation_folderId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "folderId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IgStoryAutomation",
+        "name": "IgStoryAutomation_workspaceId_Workspace_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspaceId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Workspace",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IgStoryAutomation",
+        "name": "IgStoryAutomation_folderId_Folder_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "folderId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Folder",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IgStoryAutomation",
+        "name": "IgStoryAutomation_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"public\",\"folderType\"]",
+      "set": {
+        "values": [
+          "tag",
+          "flow",
+          "customField",
+          "automatedResponse",
+          "trigger",
+          "webhook",
+          "sequence",
+          "emailTopic",
+          "fbComment",
+          "igComment",
+          "igStory"
+        ]
+      }
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"public\",\"fbCommentAutomationType\"]",
+      "set": {
+        "values": [
+          "messenger",
+          "instagram",
+          "instagramFacebook"
+        ]
+      }
+    }
+  ]
+}

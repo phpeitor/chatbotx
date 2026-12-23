@@ -1,0 +1,24 @@
+import { folderTypes } from "@chatbotx.io/database/partials"
+import type { ReactNode } from "react"
+import { FolderStoreProvider } from "@/features/folders/provider/folder-store-context"
+import { resolveGuardedWorkspaceId } from "@/lib/auth/require-workspace-permission"
+
+export default async function WebhooksLayout({
+  children,
+  params,
+}: {
+  children: ReactNode
+  params: Promise<{ workspaceId: string }>
+}) {
+  const workspaceId = await resolveGuardedWorkspaceId(params, "webhooks")
+
+  return (
+    <FolderStoreProvider
+      autoInitialize={true}
+      folderType={folderTypes.enum.webhook}
+      workspaceId={workspaceId}
+    >
+      {children}
+    </FolderStoreProvider>
+  )
+}

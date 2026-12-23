@@ -1,0 +1,732 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "d107f518-7842-478b-b507-e98e7a5d0f5c",
+  "prevIds": [
+    "10c80c01-2b75-42ba-925f-816278a21fcc"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "FBCommentAutomationReply"
+      ],
+      "writes": [
+        "s|fk|public.FBCommentAutomationReply.FBCommentAutomationReply_Q6yXIfuQcsD0_fkey",
+        "n|fk|public.FBCommentAutomationReply.FBCommentAutomationReply_Q6yXIfuQcsD0_fkey",
+        "e|fk|public.FBCommentAutomationReply.FBCommentAutomationReply_Q6yXIfuQcsD0_fkey",
+        "n|con|public.FBCommentAutomationReply.FBCommentAutomationReply_Q6yXIfuQcsD0_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.FBCommentAutomationReply",
+        "n|sch|public",
+        "e|col|public.FBCommentAutomationReply.automationId"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "FBCommentAutomation"
+      ],
+      "writes": [
+        "s|tbl|public.FBCommentAutomation",
+        "n|tbl|public.FBCommentAutomation",
+        "e|tbl|public.FBCommentAutomation",
+        "n|rel|public.FBCommentAutomation",
+        "n|type|public.FBCommentAutomation"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "FBCommentAutomationReply"
+      ],
+      "writes": [
+        "s|tbl|public.FBCommentAutomationReply",
+        "n|tbl|public.FBCommentAutomationReply",
+        "e|tbl|public.FBCommentAutomationReply",
+        "n|rel|public.FBCommentAutomationReply",
+        "n|type|public.FBCommentAutomationReply"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactInbox",
+        "firstInteractionAt"
+      ],
+      "writes": [
+        "s|col|public.ContactInbox.firstInteractionAt",
+        "n|col|public.ContactInbox.firstInteractionAt",
+        "e|col|public.ContactInbox.firstInteractionAt"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactInbox",
+        "lastOutboundMessageAt"
+      ],
+      "writes": [
+        "s|col|public.ContactInbox.lastOutboundMessageAt",
+        "n|col|public.ContactInbox.lastOutboundMessageAt",
+        "e|col|public.ContactInbox.lastOutboundMessageAt"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactInbox",
+        "referral"
+      ],
+      "writes": [
+        "s|col|public.ContactInbox.referral",
+        "n|col|public.ContactInbox.referral",
+        "e|col|public.ContactInbox.referral"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactInbox",
+        "lastCommentMessageId"
+      ],
+      "writes": [
+        "s|col|public.ContactInbox.lastCommentMessageId",
+        "n|col|public.ContactInbox.lastCommentMessageId",
+        "e|col|public.ContactInbox.lastCommentMessageId"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactInbox",
+        "lastCommentMessageAt"
+      ],
+      "writes": [
+        "s|col|public.ContactInbox.lastCommentMessageAt",
+        "n|col|public.ContactInbox.lastCommentMessageAt",
+        "e|col|public.ContactInbox.lastCommentMessageAt"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactInbox",
+        "consecutiveFailedReply"
+      ],
+      "writes": [
+        "s|col|public.ContactInbox.consecutiveFailedReply",
+        "n|col|public.ContactInbox.consecutiveFailedReply",
+        "e|col|public.ContactInbox.consecutiveFailedReply"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactInbox",
+        "lastInputFailure"
+      ],
+      "writes": [
+        "s|col|public.ContactInbox.lastInputFailure",
+        "n|col|public.ContactInbox.lastInputFailure",
+        "e|col|public.ContactInbox.lastInputFailure"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactInbox",
+        "lastErrorLog"
+      ],
+      "writes": [
+        "s|col|public.ContactInbox.lastErrorLog",
+        "n|col|public.ContactInbox.lastErrorLog",
+        "e|col|public.ContactInbox.lastErrorLog"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactInbox",
+        "lastBtnTitle"
+      ],
+      "writes": [
+        "s|col|public.ContactInbox.lastBtnTitle",
+        "n|col|public.ContactInbox.lastBtnTitle",
+        "e|col|public.ContactInbox.lastBtnTitle"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactInbox",
+        "webchatParentUrl"
+      ],
+      "writes": [
+        "s|col|public.ContactInbox.webchatParentUrl",
+        "n|col|public.ContactInbox.webchatParentUrl",
+        "e|col|public.ContactInbox.webchatParentUrl"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Conversation",
+        "lastStep"
+      ],
+      "writes": [
+        "s|col|public.Conversation.lastStep",
+        "n|col|public.Conversation.lastStep",
+        "e|col|public.Conversation.lastStep"
+      ],
+      "reads": [
+        "n|tbl|public.Conversation",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Conversation",
+        "currentStep"
+      ],
+      "writes": [
+        "s|col|public.Conversation.currentStep",
+        "n|col|public.Conversation.currentStep",
+        "e|col|public.Conversation.currentStep"
+      ],
+      "reads": [
+        "n|tbl|public.Conversation",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "recreate_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "folderType"
+      ],
+      "writes": [
+        "s|enum|public.folderType",
+        "n|enum|public.folderType",
+        "e|enum|public.folderType",
+        "n|type|public.folderType",
+        "s|colprop|public.Folder.folderType.type",
+        "s|colprop|public.Folder.folderType.default"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|tbl|public.Folder",
+        "n|sch|public",
+        "n|col|public.Folder.folderType"
+      ],
+      "sqlHash": "c48737a725aa53a4"
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactInbox",
+        "personaId"
+      ],
+      "writes": [
+        "s|col|public.ContactInbox.personaId",
+        "n|col|public.ContactInbox.personaId",
+        "e|col|public.ContactInbox.personaId"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "AIAgent",
+        "isRichResponse"
+      ],
+      "writes": [
+        "s|col|public.AIAgent.isRichResponse",
+        "n|col|public.AIAgent.isRichResponse",
+        "e|col|public.AIAgent.isRichResponse"
+      ],
+      "reads": [
+        "n|tbl|public.AIAgent",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "fbCommentAutomationType"
+      ],
+      "writes": [
+        "s|enum|public.fbCommentAutomationType",
+        "n|enum|public.fbCommentAutomationType",
+        "e|enum|public.fbCommentAutomationType",
+        "n|type|public.fbCommentAutomationType"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactInbox",
+        "name": "firstInteractionAt",
+        "type": "timestamp (6) with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactInbox",
+        "name": "lastOutboundMessageAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactInbox",
+        "name": "referral",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactInbox",
+        "name": "lastCommentMessageId",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactInbox",
+        "name": "lastCommentMessageAt",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 6,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactInbox",
+        "name": "consecutiveFailedReply",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactInbox",
+        "name": "lastInputFailure",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactInbox",
+        "name": "lastErrorLog",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactInbox",
+        "name": "lastBtnTitle",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactInbox",
+        "name": "webchatParentUrl",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Conversation",
+        "name": "lastStep",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "Conversation",
+        "name": "currentStep",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"FBCommentAutomation\"]"
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"FBCommentAutomationReply\"]"
+    },
+    {
+      "op": "drop",
+      "key": "enums\u0000[\"public\",\"fbCommentAutomationType\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"AIAgent\",\"isRichResponse\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactInbox\",\"personaId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"FBCommentAutomation\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"FBCommentAutomation\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"FBCommentAutomation\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"FBCommentAutomation\",\"name\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"FBCommentAutomation\",\"workspaceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"FBCommentAutomation\",\"folderId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"FBCommentAutomation\",\"type\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"FBCommentAutomation\",\"isActive\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"FBCommentAutomation\",\"startTime\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"FBCommentAutomation\",\"endTime\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"FBCommentAutomation\",\"repliesCount\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"FBCommentAutomation\",\"post\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"FBCommentAutomation\",\"privateReply\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"FBCommentAutomation\",\"publicReply\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"FBCommentAutomation\",\"includeKeywords\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"FBCommentAutomation\",\"excludeKeywords\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"FBCommentAutomation\",\"options\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"FBCommentAutomation\",\"hideComments\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"FBCommentAutomation\",\"replyAfter\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"FBCommentAutomationReply\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"FBCommentAutomationReply\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"FBCommentAutomationReply\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"FBCommentAutomationReply\",\"automationId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"FBCommentAutomationReply\",\"contactId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"FBCommentAutomationReply\",\"postId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"FBCommentAutomationReply\",\"workspaceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"FBCommentAutomation_workspaceId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"FBCommentAutomation_folderId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"FBCommentAutomationReply_dedup_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"FBCommentAutomation\",\"FBCommentAutomation_workspaceId_Workspace_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"FBCommentAutomation\",\"FBCommentAutomation_folderId_Folder_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"FBCommentAutomationReply\",\"FBCommentAutomationReply_Q6yXIfuQcsD0_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"FBCommentAutomationReply\",\"FBCommentAutomationReply_contactId_Contact_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"FBCommentAutomationReply\",\"FBCommentAutomationReply_workspaceId_Workspace_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"FBCommentAutomation\",\"FBCommentAutomation_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"FBCommentAutomationReply\",\"FBCommentAutomationReply_pkey\"]"
+    },
+    {
+      "op": "alter",
+      "key": "enums\u0000[\"public\",\"folderType\"]",
+      "set": {
+        "values": [
+          "tag",
+          "flow",
+          "customField",
+          "automatedResponse",
+          "trigger",
+          "webhook",
+          "sequence",
+          "emailTopic"
+        ]
+      }
+    }
+  ]
+}

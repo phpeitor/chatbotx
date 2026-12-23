@@ -1,0 +1,158 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "e968e468-5978-4041-beb1-d80d960074d8",
+  "prevIds": [
+    "315e95fe-847b-49b9-a2fa-37da71790422"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "IntegrationInstagram",
+        "coexistAiReadsSyncedHistory"
+      ],
+      "writes": [
+        "s|col|public.IntegrationInstagram.coexistAiReadsSyncedHistory",
+        "n|col|public.IntegrationInstagram.coexistAiReadsSyncedHistory",
+        "e|col|public.IntegrationInstagram.coexistAiReadsSyncedHistory"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationInstagram",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "IntegrationMessenger",
+        "coexistAiReadsSyncedHistory"
+      ],
+      "writes": [
+        "s|col|public.IntegrationMessenger.coexistAiReadsSyncedHistory",
+        "n|col|public.IntegrationMessenger.coexistAiReadsSyncedHistory",
+        "e|col|public.IntegrationMessenger.coexistAiReadsSyncedHistory"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationMessenger",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "IntegrationWhatsapp",
+        "coexistAiReadsSyncedHistory"
+      ],
+      "writes": [
+        "s|col|public.IntegrationWhatsapp.coexistAiReadsSyncedHistory",
+        "n|col|public.IntegrationWhatsapp.coexistAiReadsSyncedHistory",
+        "e|col|public.IntegrationWhatsapp.coexistAiReadsSyncedHistory"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationWhatsapp",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Workspace",
+        "defaultReplyFrequency"
+      ],
+      "writes": [
+        "s|col|public.Workspace.defaultReplyFrequency",
+        "n|col|public.Workspace.defaultReplyFrequency",
+        "e|col|public.Workspace.defaultReplyFrequency"
+      ],
+      "reads": [
+        "n|tbl|public.Workspace",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "defaultReplyFrequency"
+      ],
+      "writes": [
+        "s|enum|public.defaultReplyFrequency",
+        "n|enum|public.defaultReplyFrequency",
+        "e|enum|public.defaultReplyFrequency",
+        "n|type|public.defaultReplyFrequency"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationInstagram",
+        "name": "coexistAiReadsSyncedHistory",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMessenger",
+        "name": "coexistAiReadsSyncedHistory",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationWhatsapp",
+        "name": "coexistAiReadsSyncedHistory",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "enums\u0000[\"public\",\"defaultReplyFrequency\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Workspace\",\"defaultReplyFrequency\"]"
+    }
+  ]
+}

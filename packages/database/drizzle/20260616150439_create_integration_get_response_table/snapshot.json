@@ -1,0 +1,3007 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "b96cdbd6-8f39-4625-aa36-1467e13e35ed",
+  "prevIds": [
+    "7034c172-b7f0-4688-9b72-9ab60d2885da"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationActiveCampaign"
+      ],
+      "writes": [
+        "s|tbl|public.IntegrationActiveCampaign",
+        "n|tbl|public.IntegrationActiveCampaign",
+        "e|tbl|public.IntegrationActiveCampaign",
+        "n|rel|public.IntegrationActiveCampaign",
+        "n|type|public.IntegrationActiveCampaign",
+        "n|rel|public.IntegrationActiveCampaign_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationDrip"
+      ],
+      "writes": [
+        "s|tbl|public.IntegrationDrip",
+        "n|tbl|public.IntegrationDrip",
+        "e|tbl|public.IntegrationDrip",
+        "n|rel|public.IntegrationDrip",
+        "n|type|public.IntegrationDrip",
+        "n|rel|public.IntegrationDrip_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationGetResponse"
+      ],
+      "writes": [
+        "s|tbl|public.IntegrationGetResponse",
+        "n|tbl|public.IntegrationGetResponse",
+        "e|tbl|public.IntegrationGetResponse",
+        "n|rel|public.IntegrationGetResponse",
+        "n|type|public.IntegrationGetResponse",
+        "n|rel|public.IntegrationGetResponse_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationKlaviyo"
+      ],
+      "writes": [
+        "s|tbl|public.IntegrationKlaviyo",
+        "n|tbl|public.IntegrationKlaviyo",
+        "e|tbl|public.IntegrationKlaviyo",
+        "n|rel|public.IntegrationKlaviyo",
+        "n|type|public.IntegrationKlaviyo",
+        "n|rel|public.IntegrationKlaviyo_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationMailerLite"
+      ],
+      "writes": [
+        "s|tbl|public.IntegrationMailerLite",
+        "n|tbl|public.IntegrationMailerLite",
+        "e|tbl|public.IntegrationMailerLite",
+        "n|rel|public.IntegrationMailerLite",
+        "n|type|public.IntegrationMailerLite",
+        "n|rel|public.IntegrationMailerLite_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationMoosend"
+      ],
+      "writes": [
+        "s|tbl|public.IntegrationMoosend",
+        "n|tbl|public.IntegrationMoosend",
+        "e|tbl|public.IntegrationMoosend",
+        "n|rel|public.IntegrationMoosend",
+        "n|type|public.IntegrationMoosend",
+        "n|rel|public.IntegrationMoosend_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationSendGrid"
+      ],
+      "writes": [
+        "s|tbl|public.IntegrationSendGrid",
+        "n|tbl|public.IntegrationSendGrid",
+        "e|tbl|public.IntegrationSendGrid",
+        "n|rel|public.IntegrationSendGrid",
+        "n|type|public.IntegrationSendGrid",
+        "n|rel|public.IntegrationSendGrid_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "SequenceDispatch"
+      ],
+      "writes": [
+        "s|fk|public.SequenceDispatch.SequenceDispatch_enrollmentId_ContactOnSequence_id_fkey",
+        "n|fk|public.SequenceDispatch.SequenceDispatch_enrollmentId_ContactOnSequence_id_fkey",
+        "e|fk|public.SequenceDispatch.SequenceDispatch_enrollmentId_ContactOnSequence_id_fkey",
+        "n|con|public.SequenceDispatch.SequenceDispatch_enrollmentId_ContactOnSequence_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.SequenceDispatch",
+        "n|sch|public",
+        "e|col|public.SequenceDispatch.enrollmentId"
+      ]
+    },
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "Account"
+      ],
+      "writes": [
+        "s|fk|public.Account.Account_tenantId_Tenant_id_fkey",
+        "n|fk|public.Account.Account_tenantId_Tenant_id_fkey",
+        "e|fk|public.Account.Account_tenantId_Tenant_id_fkey",
+        "n|con|public.Account.Account_tenantId_Tenant_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.Account",
+        "n|sch|public",
+        "e|col|public.Account.tenantId"
+      ]
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "MagicLinkStat",
+        "MagicLinkStat_workspaceId_linkId_occurredAt_idx"
+      ],
+      "writes": [
+        "s|idx|public.MagicLinkStat_workspaceId_linkId_occurredAt_idx",
+        "n|idx|public.MagicLinkStat_workspaceId_linkId_occurredAt_idx",
+        "e|idx|public.MagicLinkStat_workspaceId_linkId_occurredAt_idx",
+        "n|rel|public.MagicLinkStat_workspaceId_linkId_occurredAt_idx"
+      ],
+      "reads": [
+        "e|tbl|public.MagicLinkStat",
+        "n|sch|public",
+        "e|col|public.MagicLinkStat.workspaceId",
+        "e|col|public.MagicLinkStat.linkId",
+        "e|col|public.MagicLinkStat.occurredAt"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "RefLinkStat",
+        "RefLinkStat_workspaceId_linkId_occurredAt_idx"
+      ],
+      "writes": [
+        "s|idx|public.RefLinkStat_workspaceId_linkId_occurredAt_idx",
+        "n|idx|public.RefLinkStat_workspaceId_linkId_occurredAt_idx",
+        "e|idx|public.RefLinkStat_workspaceId_linkId_occurredAt_idx",
+        "n|rel|public.RefLinkStat_workspaceId_linkId_occurredAt_idx"
+      ],
+      "reads": [
+        "e|tbl|public.RefLinkStat",
+        "n|sch|public",
+        "e|col|public.RefLinkStat.workspaceId",
+        "e|col|public.RefLinkStat.linkId",
+        "e|col|public.RefLinkStat.occurredAt"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "SequenceDispatch",
+        "SequenceDispatch_enrollmentId_idx"
+      ],
+      "writes": [
+        "s|idx|public.SequenceDispatch_enrollmentId_idx",
+        "n|idx|public.SequenceDispatch_enrollmentId_idx",
+        "e|idx|public.SequenceDispatch_enrollmentId_idx",
+        "n|rel|public.SequenceDispatch_enrollmentId_idx"
+      ],
+      "reads": [
+        "e|tbl|public.SequenceDispatch",
+        "n|sch|public",
+        "e|col|public.SequenceDispatch.enrollmentId"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "Account",
+        "Account_providerId_accountId_tenantId_idx"
+      ],
+      "writes": [
+        "s|idx|public.Account_providerId_accountId_tenantId_idx",
+        "n|idx|public.Account_providerId_accountId_tenantId_idx",
+        "e|idx|public.Account_providerId_accountId_tenantId_idx",
+        "n|rel|public.Account_providerId_accountId_tenantId_idx"
+      ],
+      "reads": [
+        "e|tbl|public.Account",
+        "n|sch|public",
+        "e|col|public.Account.providerId",
+        "e|col|public.Account.accountId",
+        "e|col|public.Account.tenantId"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Account",
+        "tenantId"
+      ],
+      "writes": [
+        "s|col|public.Account.tenantId",
+        "n|col|public.Account.tenantId",
+        "e|col|public.Account.tenantId"
+      ],
+      "reads": [
+        "n|tbl|public.Account",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactOnBroadcast",
+        "delivered"
+      ],
+      "writes": [
+        "s|col|public.ContactOnBroadcast.delivered",
+        "n|col|public.ContactOnBroadcast.delivered",
+        "e|col|public.ContactOnBroadcast.delivered"
+      ],
+      "reads": [
+        "n|tbl|public.ContactOnBroadcast",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactOnBroadcast",
+        "seen"
+      ],
+      "writes": [
+        "s|col|public.ContactOnBroadcast.seen",
+        "n|col|public.ContactOnBroadcast.seen",
+        "e|col|public.ContactOnBroadcast.seen"
+      ],
+      "reads": [
+        "n|tbl|public.ContactOnBroadcast",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactOnBroadcast",
+        "clicked"
+      ],
+      "writes": [
+        "s|col|public.ContactOnBroadcast.clicked",
+        "n|col|public.ContactOnBroadcast.clicked",
+        "e|col|public.ContactOnBroadcast.clicked"
+      ],
+      "reads": [
+        "n|tbl|public.ContactOnBroadcast",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactOnBroadcast",
+        "failed"
+      ],
+      "writes": [
+        "s|col|public.ContactOnBroadcast.failed",
+        "n|col|public.ContactOnBroadcast.failed",
+        "e|col|public.ContactOnBroadcast.failed"
+      ],
+      "reads": [
+        "n|tbl|public.ContactOnBroadcast",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "ContactOnSequence",
+        "errorCount"
+      ],
+      "writes": [
+        "s|col|public.ContactOnSequence.errorCount",
+        "n|col|public.ContactOnSequence.errorCount",
+        "e|col|public.ContactOnSequence.errorCount"
+      ],
+      "reads": [
+        "n|tbl|public.ContactOnSequence",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Sequence",
+        "openRate"
+      ],
+      "writes": [
+        "s|col|public.Sequence.openRate",
+        "n|col|public.Sequence.openRate",
+        "e|col|public.Sequence.openRate"
+      ],
+      "reads": [
+        "n|tbl|public.Sequence",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "Sequence",
+        "ctr"
+      ],
+      "writes": [
+        "s|col|public.Sequence.ctr",
+        "n|col|public.Sequence.ctr",
+        "e|col|public.Sequence.ctr"
+      ],
+      "reads": [
+        "n|tbl|public.Sequence",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_pk",
+      "statementTarget": [
+        "table",
+        "public",
+        "ContactOnSequence"
+      ],
+      "writes": [
+        "s|pk|public.ContactOnSequence"
+      ],
+      "reads": [
+        "n|tbl|public.ContactOnSequence",
+        "n|sch|public",
+        "n|col|public.ContactOnSequence.id",
+        "n|col|public.ContactOnSequence.workspaceId"
+      ],
+      "sharedWrites": [
+        "e|uniqueness|public.ContactOnSequence.id"
+      ],
+      "sqlHash": "c475b91018265aa6"
+    },
+    {
+      "statementType": "alter_pk",
+      "statementTarget": [
+        "table",
+        "public",
+        "SequenceDispatch"
+      ],
+      "writes": [
+        "s|pk|public.SequenceDispatch"
+      ],
+      "reads": [
+        "n|tbl|public.SequenceDispatch",
+        "n|sch|public",
+        "n|col|public.SequenceDispatch.id",
+        "n|col|public.SequenceDispatch.workspaceId"
+      ],
+      "sharedWrites": [
+        "e|uniqueness|public.SequenceDispatch.id"
+      ],
+      "sqlHash": "c2073be8648af9cd"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "SequenceDispatch",
+        "status"
+      ],
+      "writes": [
+        "s|colprop|public.SequenceDispatch.status.notNull",
+        "s|colprop|public.SequenceDispatch.status.default"
+      ],
+      "reads": [
+        "n|tbl|public.SequenceDispatch",
+        "n|sch|public",
+        "n|col|public.SequenceDispatch.status"
+      ],
+      "sqlHash": "565414c048c9afd1"
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "IntegrationActiveCampaign",
+        "IntegrationActiveCampaign_integrationId_key"
+      ],
+      "writes": [
+        "s|idx|public.IntegrationActiveCampaign_integrationId_key",
+        "n|idx|public.IntegrationActiveCampaign_integrationId_key",
+        "e|idx|public.IntegrationActiveCampaign_integrationId_key",
+        "n|rel|public.IntegrationActiveCampaign_integrationId_key"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationActiveCampaign",
+        "n|sch|public",
+        "n|col|public.IntegrationActiveCampaign.integrationId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "IntegrationActiveCampaign",
+        "IntegrationActiveCampaign_workspaceId_key"
+      ],
+      "writes": [
+        "s|idx|public.IntegrationActiveCampaign_workspaceId_key",
+        "n|idx|public.IntegrationActiveCampaign_workspaceId_key",
+        "e|idx|public.IntegrationActiveCampaign_workspaceId_key",
+        "n|rel|public.IntegrationActiveCampaign_workspaceId_key"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationActiveCampaign",
+        "n|sch|public",
+        "n|col|public.IntegrationActiveCampaign.workspaceId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "IntegrationDrip",
+        "IntegrationDrip_integrationId_key"
+      ],
+      "writes": [
+        "s|idx|public.IntegrationDrip_integrationId_key",
+        "n|idx|public.IntegrationDrip_integrationId_key",
+        "e|idx|public.IntegrationDrip_integrationId_key",
+        "n|rel|public.IntegrationDrip_integrationId_key"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationDrip",
+        "n|sch|public",
+        "n|col|public.IntegrationDrip.integrationId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "IntegrationDrip",
+        "IntegrationDrip_workspaceId_key"
+      ],
+      "writes": [
+        "s|idx|public.IntegrationDrip_workspaceId_key",
+        "n|idx|public.IntegrationDrip_workspaceId_key",
+        "e|idx|public.IntegrationDrip_workspaceId_key",
+        "n|rel|public.IntegrationDrip_workspaceId_key"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationDrip",
+        "n|sch|public",
+        "n|col|public.IntegrationDrip.workspaceId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "IntegrationGetResponse",
+        "IntegrationGetResponse_integrationId_key"
+      ],
+      "writes": [
+        "s|idx|public.IntegrationGetResponse_integrationId_key",
+        "n|idx|public.IntegrationGetResponse_integrationId_key",
+        "e|idx|public.IntegrationGetResponse_integrationId_key",
+        "n|rel|public.IntegrationGetResponse_integrationId_key"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationGetResponse",
+        "n|sch|public",
+        "n|col|public.IntegrationGetResponse.integrationId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "IntegrationGetResponse",
+        "IntegrationGetResponse_workspaceId_key"
+      ],
+      "writes": [
+        "s|idx|public.IntegrationGetResponse_workspaceId_key",
+        "n|idx|public.IntegrationGetResponse_workspaceId_key",
+        "e|idx|public.IntegrationGetResponse_workspaceId_key",
+        "n|rel|public.IntegrationGetResponse_workspaceId_key"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationGetResponse",
+        "n|sch|public",
+        "n|col|public.IntegrationGetResponse.workspaceId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "IntegrationKlaviyo",
+        "IntegrationKlaviyo_workspaceId_key"
+      ],
+      "writes": [
+        "s|idx|public.IntegrationKlaviyo_workspaceId_key",
+        "n|idx|public.IntegrationKlaviyo_workspaceId_key",
+        "e|idx|public.IntegrationKlaviyo_workspaceId_key",
+        "n|rel|public.IntegrationKlaviyo_workspaceId_key"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationKlaviyo",
+        "n|sch|public",
+        "n|col|public.IntegrationKlaviyo.workspaceId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "IntegrationKlaviyo",
+        "IntegrationKlaviyo_integrationId_key"
+      ],
+      "writes": [
+        "s|idx|public.IntegrationKlaviyo_integrationId_key",
+        "n|idx|public.IntegrationKlaviyo_integrationId_key",
+        "e|idx|public.IntegrationKlaviyo_integrationId_key",
+        "n|rel|public.IntegrationKlaviyo_integrationId_key"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationKlaviyo",
+        "n|sch|public",
+        "n|col|public.IntegrationKlaviyo.integrationId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "IntegrationMailerLite",
+        "IntegrationMailerLite_workspaceId_key"
+      ],
+      "writes": [
+        "s|idx|public.IntegrationMailerLite_workspaceId_key",
+        "n|idx|public.IntegrationMailerLite_workspaceId_key",
+        "e|idx|public.IntegrationMailerLite_workspaceId_key",
+        "n|rel|public.IntegrationMailerLite_workspaceId_key"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationMailerLite",
+        "n|sch|public",
+        "n|col|public.IntegrationMailerLite.workspaceId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "IntegrationMailerLite",
+        "IntegrationMailerLite_integrationId_key"
+      ],
+      "writes": [
+        "s|idx|public.IntegrationMailerLite_integrationId_key",
+        "n|idx|public.IntegrationMailerLite_integrationId_key",
+        "e|idx|public.IntegrationMailerLite_integrationId_key",
+        "n|rel|public.IntegrationMailerLite_integrationId_key"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationMailerLite",
+        "n|sch|public",
+        "n|col|public.IntegrationMailerLite.integrationId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "IntegrationMoosend",
+        "IntegrationMoosend_workspaceId_key"
+      ],
+      "writes": [
+        "s|idx|public.IntegrationMoosend_workspaceId_key",
+        "n|idx|public.IntegrationMoosend_workspaceId_key",
+        "e|idx|public.IntegrationMoosend_workspaceId_key",
+        "n|rel|public.IntegrationMoosend_workspaceId_key"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationMoosend",
+        "n|sch|public",
+        "n|col|public.IntegrationMoosend.workspaceId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "IntegrationMoosend",
+        "IntegrationMoosend_integrationId_key"
+      ],
+      "writes": [
+        "s|idx|public.IntegrationMoosend_integrationId_key",
+        "n|idx|public.IntegrationMoosend_integrationId_key",
+        "e|idx|public.IntegrationMoosend_integrationId_key",
+        "n|rel|public.IntegrationMoosend_integrationId_key"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationMoosend",
+        "n|sch|public",
+        "n|col|public.IntegrationMoosend.integrationId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "IntegrationSendGrid",
+        "IntegrationSendGrid_integrationId_key"
+      ],
+      "writes": [
+        "s|idx|public.IntegrationSendGrid_integrationId_key",
+        "n|idx|public.IntegrationSendGrid_integrationId_key",
+        "e|idx|public.IntegrationSendGrid_integrationId_key",
+        "n|rel|public.IntegrationSendGrid_integrationId_key"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationSendGrid",
+        "n|sch|public",
+        "n|col|public.IntegrationSendGrid.integrationId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "IntegrationSendGrid",
+        "IntegrationSendGrid_workspaceId_key"
+      ],
+      "writes": [
+        "s|idx|public.IntegrationSendGrid_workspaceId_key",
+        "n|idx|public.IntegrationSendGrid_workspaceId_key",
+        "e|idx|public.IntegrationSendGrid_workspaceId_key",
+        "n|rel|public.IntegrationSendGrid_workspaceId_key"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationSendGrid",
+        "n|sch|public",
+        "n|col|public.IntegrationSendGrid.workspaceId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "MagicLinkStat",
+        "MagicLinkStat_workspaceId_linkId_occurredAt_contactInboxId_key"
+      ],
+      "writes": [
+        "s|idx|public.MagicLinkStat_workspaceId_linkId_occurredAt_contactInboxId_key",
+        "n|idx|public.MagicLinkStat_workspaceId_linkId_occurredAt_contactInboxId_key",
+        "e|idx|public.MagicLinkStat_workspaceId_linkId_occurredAt_contactInboxId_key",
+        "n|rel|public.MagicLinkStat_workspaceId_linkId_occurredAt_contactInboxId_key"
+      ],
+      "reads": [
+        "n|tbl|public.MagicLinkStat",
+        "n|sch|public",
+        "n|col|public.MagicLinkStat.workspaceId",
+        "n|col|public.MagicLinkStat.linkId",
+        "n|col|public.MagicLinkStat.occurredAt",
+        "n|col|public.MagicLinkStat.contactInboxId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "RefLinkStat",
+        "RefLinkStat_workspaceId_linkId_occurredAt_contactInboxId_key"
+      ],
+      "writes": [
+        "s|idx|public.RefLinkStat_workspaceId_linkId_occurredAt_contactInboxId_key",
+        "n|idx|public.RefLinkStat_workspaceId_linkId_occurredAt_contactInboxId_key",
+        "e|idx|public.RefLinkStat_workspaceId_linkId_occurredAt_contactInboxId_key",
+        "n|rel|public.RefLinkStat_workspaceId_linkId_occurredAt_contactInboxId_key"
+      ],
+      "reads": [
+        "n|tbl|public.RefLinkStat",
+        "n|sch|public",
+        "n|col|public.RefLinkStat.workspaceId",
+        "n|col|public.RefLinkStat.linkId",
+        "n|col|public.RefLinkStat.occurredAt",
+        "n|col|public.RefLinkStat.contactInboxId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "SequenceDispatch",
+        "SequenceDispatch_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.SequenceDispatch_id_idx",
+        "n|idx|public.SequenceDispatch_id_idx",
+        "e|idx|public.SequenceDispatch_id_idx",
+        "n|rel|public.SequenceDispatch_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.SequenceDispatch",
+        "n|sch|public",
+        "n|col|public.SequenceDispatch.id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "SequenceDispatch",
+        "SequenceDispatch_pending_runAtMs_idx"
+      ],
+      "writes": [
+        "s|idx|public.SequenceDispatch_pending_runAtMs_idx",
+        "n|idx|public.SequenceDispatch_pending_runAtMs_idx",
+        "e|idx|public.SequenceDispatch_pending_runAtMs_idx",
+        "n|rel|public.SequenceDispatch_pending_runAtMs_idx"
+      ],
+      "reads": [
+        "n|tbl|public.SequenceDispatch",
+        "n|sch|public",
+        "n|col|public.SequenceDispatch.runAtMs"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "SequenceDispatch",
+        "SequenceDispatch_pending_bucket_runAtMs_idx"
+      ],
+      "writes": [
+        "s|idx|public.SequenceDispatch_pending_bucket_runAtMs_idx",
+        "n|idx|public.SequenceDispatch_pending_bucket_runAtMs_idx",
+        "e|idx|public.SequenceDispatch_pending_bucket_runAtMs_idx",
+        "n|rel|public.SequenceDispatch_pending_bucket_runAtMs_idx"
+      ],
+      "reads": [
+        "n|tbl|public.SequenceDispatch",
+        "n|sch|public",
+        "n|col|public.SequenceDispatch.bucket",
+        "n|col|public.SequenceDispatch.runAtMs"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "SequenceDispatch",
+        "SequenceDispatch_enrollmentId_workspaceId_idx"
+      ],
+      "writes": [
+        "s|idx|public.SequenceDispatch_enrollmentId_workspaceId_idx",
+        "n|idx|public.SequenceDispatch_enrollmentId_workspaceId_idx",
+        "e|idx|public.SequenceDispatch_enrollmentId_workspaceId_idx",
+        "n|rel|public.SequenceDispatch_enrollmentId_workspaceId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.SequenceDispatch",
+        "n|sch|public",
+        "n|col|public.SequenceDispatch.enrollmentId",
+        "n|col|public.SequenceDispatch.workspaceId"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "SequenceDispatch",
+        "SequenceDispatch_terminal_updatedAt_idx"
+      ],
+      "writes": [
+        "s|idx|public.SequenceDispatch_terminal_updatedAt_idx",
+        "n|idx|public.SequenceDispatch_terminal_updatedAt_idx",
+        "e|idx|public.SequenceDispatch_terminal_updatedAt_idx",
+        "n|rel|public.SequenceDispatch_terminal_updatedAt_idx"
+      ],
+      "reads": [
+        "n|tbl|public.SequenceDispatch",
+        "n|sch|public",
+        "n|col|public.SequenceDispatch.updatedAt"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationActiveCampaign"
+      ],
+      "writes": [
+        "s|fk|public.IntegrationActiveCampaign.IntegrationActiveCampaign_workspaceId_Workspace_id_fkey",
+        "n|fk|public.IntegrationActiveCampaign.IntegrationActiveCampaign_workspaceId_Workspace_id_fkey",
+        "e|fk|public.IntegrationActiveCampaign.IntegrationActiveCampaign_workspaceId_Workspace_id_fkey",
+        "n|con|public.IntegrationActiveCampaign.IntegrationActiveCampaign_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationActiveCampaign",
+        "n|sch|public",
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.IntegrationActiveCampaign.workspaceId",
+        "n|col|public.Workspace.id",
+        "e|uniqueness|public.Workspace.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationActiveCampaign"
+      ],
+      "writes": [
+        "s|fk|public.IntegrationActiveCampaign.IntegrationActiveCampaign_integrationId_Integration_id_fkey",
+        "n|fk|public.IntegrationActiveCampaign.IntegrationActiveCampaign_integrationId_Integration_id_fkey",
+        "e|fk|public.IntegrationActiveCampaign.IntegrationActiveCampaign_integrationId_Integration_id_fkey",
+        "n|con|public.IntegrationActiveCampaign.IntegrationActiveCampaign_integrationId_Integration_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationActiveCampaign",
+        "n|sch|public",
+        "n|tbl|public.Integration",
+        "n|sch|public",
+        "n|col|public.IntegrationActiveCampaign.integrationId",
+        "n|col|public.Integration.id",
+        "e|uniqueness|public.Integration.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationDrip"
+      ],
+      "writes": [
+        "s|fk|public.IntegrationDrip.IntegrationDrip_workspaceId_Workspace_id_fkey",
+        "n|fk|public.IntegrationDrip.IntegrationDrip_workspaceId_Workspace_id_fkey",
+        "e|fk|public.IntegrationDrip.IntegrationDrip_workspaceId_Workspace_id_fkey",
+        "n|con|public.IntegrationDrip.IntegrationDrip_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationDrip",
+        "n|sch|public",
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.IntegrationDrip.workspaceId",
+        "n|col|public.Workspace.id",
+        "e|uniqueness|public.Workspace.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationDrip"
+      ],
+      "writes": [
+        "s|fk|public.IntegrationDrip.IntegrationDrip_integrationId_Integration_id_fkey",
+        "n|fk|public.IntegrationDrip.IntegrationDrip_integrationId_Integration_id_fkey",
+        "e|fk|public.IntegrationDrip.IntegrationDrip_integrationId_Integration_id_fkey",
+        "n|con|public.IntegrationDrip.IntegrationDrip_integrationId_Integration_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationDrip",
+        "n|sch|public",
+        "n|tbl|public.Integration",
+        "n|sch|public",
+        "n|col|public.IntegrationDrip.integrationId",
+        "n|col|public.Integration.id",
+        "e|uniqueness|public.Integration.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationGetResponse"
+      ],
+      "writes": [
+        "s|fk|public.IntegrationGetResponse.IntegrationGetResponse_workspaceId_Workspace_id_fkey",
+        "n|fk|public.IntegrationGetResponse.IntegrationGetResponse_workspaceId_Workspace_id_fkey",
+        "e|fk|public.IntegrationGetResponse.IntegrationGetResponse_workspaceId_Workspace_id_fkey",
+        "n|con|public.IntegrationGetResponse.IntegrationGetResponse_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationGetResponse",
+        "n|sch|public",
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.IntegrationGetResponse.workspaceId",
+        "n|col|public.Workspace.id",
+        "e|uniqueness|public.Workspace.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationGetResponse"
+      ],
+      "writes": [
+        "s|fk|public.IntegrationGetResponse.IntegrationGetResponse_integrationId_Integration_id_fkey",
+        "n|fk|public.IntegrationGetResponse.IntegrationGetResponse_integrationId_Integration_id_fkey",
+        "e|fk|public.IntegrationGetResponse.IntegrationGetResponse_integrationId_Integration_id_fkey",
+        "n|con|public.IntegrationGetResponse.IntegrationGetResponse_integrationId_Integration_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationGetResponse",
+        "n|sch|public",
+        "n|tbl|public.Integration",
+        "n|sch|public",
+        "n|col|public.IntegrationGetResponse.integrationId",
+        "n|col|public.Integration.id",
+        "e|uniqueness|public.Integration.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationKlaviyo"
+      ],
+      "writes": [
+        "s|fk|public.IntegrationKlaviyo.IntegrationKlaviyo_workspaceId_Workspace_id_fkey",
+        "n|fk|public.IntegrationKlaviyo.IntegrationKlaviyo_workspaceId_Workspace_id_fkey",
+        "e|fk|public.IntegrationKlaviyo.IntegrationKlaviyo_workspaceId_Workspace_id_fkey",
+        "n|con|public.IntegrationKlaviyo.IntegrationKlaviyo_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationKlaviyo",
+        "n|sch|public",
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.IntegrationKlaviyo.workspaceId",
+        "n|col|public.Workspace.id",
+        "e|uniqueness|public.Workspace.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationKlaviyo"
+      ],
+      "writes": [
+        "s|fk|public.IntegrationKlaviyo.IntegrationKlaviyo_integrationId_Integration_id_fkey",
+        "n|fk|public.IntegrationKlaviyo.IntegrationKlaviyo_integrationId_Integration_id_fkey",
+        "e|fk|public.IntegrationKlaviyo.IntegrationKlaviyo_integrationId_Integration_id_fkey",
+        "n|con|public.IntegrationKlaviyo.IntegrationKlaviyo_integrationId_Integration_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationKlaviyo",
+        "n|sch|public",
+        "n|tbl|public.Integration",
+        "n|sch|public",
+        "n|col|public.IntegrationKlaviyo.integrationId",
+        "n|col|public.Integration.id",
+        "e|uniqueness|public.Integration.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationMailerLite"
+      ],
+      "writes": [
+        "s|fk|public.IntegrationMailerLite.IntegrationMailerLite_workspaceId_Workspace_id_fkey",
+        "n|fk|public.IntegrationMailerLite.IntegrationMailerLite_workspaceId_Workspace_id_fkey",
+        "e|fk|public.IntegrationMailerLite.IntegrationMailerLite_workspaceId_Workspace_id_fkey",
+        "n|con|public.IntegrationMailerLite.IntegrationMailerLite_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationMailerLite",
+        "n|sch|public",
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.IntegrationMailerLite.workspaceId",
+        "n|col|public.Workspace.id",
+        "e|uniqueness|public.Workspace.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationMailerLite"
+      ],
+      "writes": [
+        "s|fk|public.IntegrationMailerLite.IntegrationMailerLite_integrationId_Integration_id_fkey",
+        "n|fk|public.IntegrationMailerLite.IntegrationMailerLite_integrationId_Integration_id_fkey",
+        "e|fk|public.IntegrationMailerLite.IntegrationMailerLite_integrationId_Integration_id_fkey",
+        "n|con|public.IntegrationMailerLite.IntegrationMailerLite_integrationId_Integration_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationMailerLite",
+        "n|sch|public",
+        "n|tbl|public.Integration",
+        "n|sch|public",
+        "n|col|public.IntegrationMailerLite.integrationId",
+        "n|col|public.Integration.id",
+        "e|uniqueness|public.Integration.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationMoosend"
+      ],
+      "writes": [
+        "s|fk|public.IntegrationMoosend.IntegrationMoosend_workspaceId_Workspace_id_fkey",
+        "n|fk|public.IntegrationMoosend.IntegrationMoosend_workspaceId_Workspace_id_fkey",
+        "e|fk|public.IntegrationMoosend.IntegrationMoosend_workspaceId_Workspace_id_fkey",
+        "n|con|public.IntegrationMoosend.IntegrationMoosend_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationMoosend",
+        "n|sch|public",
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.IntegrationMoosend.workspaceId",
+        "n|col|public.Workspace.id",
+        "e|uniqueness|public.Workspace.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationMoosend"
+      ],
+      "writes": [
+        "s|fk|public.IntegrationMoosend.IntegrationMoosend_integrationId_Integration_id_fkey",
+        "n|fk|public.IntegrationMoosend.IntegrationMoosend_integrationId_Integration_id_fkey",
+        "e|fk|public.IntegrationMoosend.IntegrationMoosend_integrationId_Integration_id_fkey",
+        "n|con|public.IntegrationMoosend.IntegrationMoosend_integrationId_Integration_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationMoosend",
+        "n|sch|public",
+        "n|tbl|public.Integration",
+        "n|sch|public",
+        "n|col|public.IntegrationMoosend.integrationId",
+        "n|col|public.Integration.id",
+        "e|uniqueness|public.Integration.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationSendGrid"
+      ],
+      "writes": [
+        "s|fk|public.IntegrationSendGrid.IntegrationSendGrid_workspaceId_Workspace_id_fkey",
+        "n|fk|public.IntegrationSendGrid.IntegrationSendGrid_workspaceId_Workspace_id_fkey",
+        "e|fk|public.IntegrationSendGrid.IntegrationSendGrid_workspaceId_Workspace_id_fkey",
+        "n|con|public.IntegrationSendGrid.IntegrationSendGrid_workspaceId_Workspace_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationSendGrid",
+        "n|sch|public",
+        "n|tbl|public.Workspace",
+        "n|sch|public",
+        "n|col|public.IntegrationSendGrid.workspaceId",
+        "n|col|public.Workspace.id",
+        "e|uniqueness|public.Workspace.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationSendGrid"
+      ],
+      "writes": [
+        "s|fk|public.IntegrationSendGrid.IntegrationSendGrid_integrationId_Integration_id_fkey",
+        "n|fk|public.IntegrationSendGrid.IntegrationSendGrid_integrationId_Integration_id_fkey",
+        "e|fk|public.IntegrationSendGrid.IntegrationSendGrid_integrationId_Integration_id_fkey",
+        "n|con|public.IntegrationSendGrid.IntegrationSendGrid_integrationId_Integration_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.IntegrationSendGrid",
+        "n|sch|public",
+        "n|tbl|public.Integration",
+        "n|sch|public",
+        "n|col|public.IntegrationSendGrid.integrationId",
+        "n|col|public.Integration.id",
+        "e|uniqueness|public.Integration.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "SequenceDispatch"
+      ],
+      "writes": [
+        "s|fk|public.SequenceDispatch.SequenceDispatch_enrollment_workspace_fkey",
+        "n|fk|public.SequenceDispatch.SequenceDispatch_enrollment_workspace_fkey",
+        "e|fk|public.SequenceDispatch.SequenceDispatch_enrollment_workspace_fkey",
+        "n|con|public.SequenceDispatch.SequenceDispatch_enrollment_workspace_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.SequenceDispatch",
+        "n|sch|public",
+        "n|tbl|public.ContactOnSequence",
+        "n|sch|public",
+        "n|col|public.SequenceDispatch.enrollmentId",
+        "n|col|public.SequenceDispatch.workspaceId",
+        "n|col|public.ContactOnSequence.id",
+        "n|col|public.ContactOnSequence.workspaceId",
+        "e|uniqueness|public.ContactOnSequence.id.workspaceId"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "IntegrationActiveCampaign",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "IntegrationDrip",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "IntegrationGetResponse",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "IntegrationKlaviyo",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "IntegrationMailerLite",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "IntegrationMoosend",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "IntegrationSendGrid",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationActiveCampaign",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationActiveCampaign",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationActiveCampaign",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationActiveCampaign",
+        "name": "workspaceId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationActiveCampaign",
+        "name": "integrationId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationActiveCampaign",
+        "name": "auth",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationDrip",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationDrip",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationDrip",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationDrip",
+        "name": "workspaceId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationDrip",
+        "name": "integrationId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationDrip",
+        "name": "auth",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationGetResponse",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationGetResponse",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationGetResponse",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationGetResponse",
+        "name": "workspaceId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationGetResponse",
+        "name": "integrationId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationGetResponse",
+        "name": "auth",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationKlaviyo",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationKlaviyo",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationKlaviyo",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationKlaviyo",
+        "name": "workspaceId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationKlaviyo",
+        "name": "integrationId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationKlaviyo",
+        "name": "auth",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMailerLite",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMailerLite",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMailerLite",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMailerLite",
+        "name": "workspaceId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMailerLite",
+        "name": "integrationId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMailerLite",
+        "name": "auth",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMoosend",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMoosend",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMoosend",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMoosend",
+        "name": "workspaceId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMoosend",
+        "name": "integrationId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMoosend",
+        "name": "auth",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationSendGrid",
+        "name": "id",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationSendGrid",
+        "name": "createdAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationSendGrid",
+        "name": "updatedAt",
+        "type": "timestamp(6) with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationSendGrid",
+        "name": "workspaceId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationSendGrid",
+        "name": "integrationId",
+        "type": "bigint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationSendGrid",
+        "name": "auth",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationActiveCampaign",
+        "name": "IntegrationActiveCampaign_integrationId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "integrationId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationActiveCampaign",
+        "name": "IntegrationActiveCampaign_workspaceId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationDrip",
+        "name": "IntegrationDrip_integrationId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "integrationId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationDrip",
+        "name": "IntegrationDrip_workspaceId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationGetResponse",
+        "name": "IntegrationGetResponse_integrationId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "integrationId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationGetResponse",
+        "name": "IntegrationGetResponse_workspaceId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationKlaviyo",
+        "name": "IntegrationKlaviyo_workspaceId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationKlaviyo",
+        "name": "IntegrationKlaviyo_integrationId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "integrationId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMailerLite",
+        "name": "IntegrationMailerLite_workspaceId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMailerLite",
+        "name": "IntegrationMailerLite_integrationId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "integrationId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMoosend",
+        "name": "IntegrationMoosend_workspaceId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMoosend",
+        "name": "IntegrationMoosend_integrationId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "integrationId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationSendGrid",
+        "name": "IntegrationSendGrid_integrationId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "integrationId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationSendGrid",
+        "name": "IntegrationSendGrid_workspaceId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "MagicLinkStat",
+        "name": "MagicLinkStat_workspaceId_linkId_occurredAt_contactInboxId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "linkId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "occurredAt",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "contactInboxId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "RefLinkStat",
+        "name": "RefLinkStat_workspaceId_linkId_occurredAt_contactInboxId_key",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "linkId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "occurredAt",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "contactInboxId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "SequenceDispatch",
+        "name": "SequenceDispatch_id_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "SequenceDispatch",
+        "name": "SequenceDispatch_pending_runAtMs_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "runAtMs",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": "\"status\" = 'pending'",
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "SequenceDispatch",
+        "name": "SequenceDispatch_pending_bucket_runAtMs_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "bucket",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "runAtMs",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": "\"status\" = 'pending'",
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "SequenceDispatch",
+        "name": "SequenceDispatch_enrollmentId_workspaceId_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "enrollmentId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "workspaceId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "SequenceDispatch",
+        "name": "SequenceDispatch_terminal_updatedAt_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "updatedAt",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": "\"status\" in ('completed', 'failed', 'canceled')",
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationActiveCampaign",
+        "name": "IntegrationActiveCampaign_workspaceId_Workspace_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspaceId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Workspace",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationActiveCampaign",
+        "name": "IntegrationActiveCampaign_integrationId_Integration_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "integrationId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Integration",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationDrip",
+        "name": "IntegrationDrip_workspaceId_Workspace_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspaceId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Workspace",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationDrip",
+        "name": "IntegrationDrip_integrationId_Integration_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "integrationId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Integration",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationGetResponse",
+        "name": "IntegrationGetResponse_workspaceId_Workspace_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspaceId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Workspace",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationGetResponse",
+        "name": "IntegrationGetResponse_integrationId_Integration_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "integrationId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Integration",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationKlaviyo",
+        "name": "IntegrationKlaviyo_workspaceId_Workspace_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspaceId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Workspace",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationKlaviyo",
+        "name": "IntegrationKlaviyo_integrationId_Integration_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "integrationId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Integration",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMailerLite",
+        "name": "IntegrationMailerLite_workspaceId_Workspace_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspaceId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Workspace",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMailerLite",
+        "name": "IntegrationMailerLite_integrationId_Integration_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "integrationId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Integration",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMoosend",
+        "name": "IntegrationMoosend_workspaceId_Workspace_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspaceId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Workspace",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMoosend",
+        "name": "IntegrationMoosend_integrationId_Integration_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "integrationId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Integration",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationSendGrid",
+        "name": "IntegrationSendGrid_workspaceId_Workspace_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "workspaceId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Workspace",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationSendGrid",
+        "name": "IntegrationSendGrid_integrationId_Integration_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "integrationId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "Integration",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "SequenceDispatch",
+        "name": "SequenceDispatch_enrollment_workspace_fkey",
+        "nameExplicit": true,
+        "columns": [
+          "enrollmentId",
+          "workspaceId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "ContactOnSequence",
+        "columnsTo": [
+          "id",
+          "workspaceId"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationActiveCampaign",
+        "name": "IntegrationActiveCampaign_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationDrip",
+        "name": "IntegrationDrip_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationGetResponse",
+        "name": "IntegrationGetResponse_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationKlaviyo",
+        "name": "IntegrationKlaviyo_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMailerLite",
+        "name": "IntegrationMailerLite_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationMoosend",
+        "name": "IntegrationMoosend_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "IntegrationSendGrid",
+        "name": "IntegrationSendGrid_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Account\",\"tenantId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactOnBroadcast\",\"delivered\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactOnBroadcast\",\"seen\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactOnBroadcast\",\"clicked\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactOnBroadcast\",\"failed\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"ContactOnSequence\",\"errorCount\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Sequence\",\"openRate\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"Sequence\",\"ctr\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"Account_providerId_accountId_tenantId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"MagicLinkStat_workspaceId_linkId_occurredAt_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"RefLinkStat_workspaceId_linkId_occurredAt_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"SequenceDispatch_enrollmentId_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"Account\",\"Account_tenantId_Tenant_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"SequenceDispatch\",\"SequenceDispatch_enrollmentId_ContactOnSequence_id_fkey\"]"
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"SequenceDispatch\",\"status\"]",
+      "set": {
+        "notNull": true,
+        "default": "'pending'"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "pks\u0000[\"public\",\"ContactOnSequence\",\"ContactOnSequence_pkey\"]",
+      "set": {
+        "columns": [
+          "id",
+          "workspaceId"
+        ],
+        "nameExplicit": true
+      }
+    },
+    {
+      "op": "alter",
+      "key": "pks\u0000[\"public\",\"SequenceDispatch\",\"SequenceDispatch_pkey\"]",
+      "set": {
+        "columns": [
+          "id",
+          "workspaceId"
+        ],
+        "nameExplicit": true
+      }
+    }
+  ]
+}

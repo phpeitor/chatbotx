@@ -1,0 +1,64 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "90a4bdde-003a-48da-b293-7d5ebc2bff26",
+  "prevIds": [
+    "87e2bf86-24db-4d3f-b2f0-25e5af4473b8"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "ContactInbox",
+        "ContactInbox_contactId_lastOutboundMessageAt_idx"
+      ],
+      "writes": [
+        "s|idx|public.ContactInbox_contactId_lastOutboundMessageAt_idx",
+        "n|idx|public.ContactInbox_contactId_lastOutboundMessageAt_idx",
+        "e|idx|public.ContactInbox_contactId_lastOutboundMessageAt_idx",
+        "n|rel|public.ContactInbox_contactId_lastOutboundMessageAt_idx"
+      ],
+      "reads": [
+        "n|tbl|public.ContactInbox",
+        "n|sch|public",
+        "n|col|public.ContactInbox.contactId",
+        "n|col|public.ContactInbox.lastOutboundMessageAt"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "ContactInbox",
+        "name": "ContactInbox_contactId_lastOutboundMessageAt_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "contactId",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "lastOutboundMessageAt",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    }
+  ]
+}

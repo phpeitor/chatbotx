@@ -1,0 +1,100 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "42a183eb-a770-4d7e-912b-81ce54d3aa5e",
+  "prevIds": [
+    "00ec001e-ef94-4702-afde-69c8fba361c5"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "IntegrationMailchimp"
+      ],
+      "writes": [
+        "s|tbl|public.IntegrationMailchimp",
+        "n|tbl|public.IntegrationMailchimp",
+        "e|tbl|public.IntegrationMailchimp",
+        "n|rel|public.IntegrationMailchimp",
+        "n|type|public.IntegrationMailchimp"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "File",
+        "workspaceId"
+      ],
+      "writes": [
+        "s|colprop|public.File.workspaceId.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.File",
+        "n|sch|public",
+        "n|col|public.File.workspaceId"
+      ],
+      "sqlHash": "e6bab265f4bc58b2"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"IntegrationMailchimp\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationMailchimp\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationMailchimp\",\"createdAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationMailchimp\",\"updatedAt\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationMailchimp\",\"workspaceId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationMailchimp\",\"integrationId\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"IntegrationMailchimp\",\"auth\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"IntegrationMailchimp_integrationId_key\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"IntegrationMailchimp\",\"IntegrationMailchimp_workspaceId_Workspace_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"IntegrationMailchimp\",\"IntegrationMailchimp_integrationId_Integration_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"IntegrationMailchimp\",\"IntegrationMailchimp_pkey\"]"
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"File\",\"workspaceId\"]",
+      "set": {
+        "notNull": false
+      }
+    }
+  ]
+}
