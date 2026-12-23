@@ -1,6 +1,7 @@
 import { isBillingEnabled } from "@chatbotx.io/business"
 import { UiProvider } from "@chatbotx.io/ui"
 import type { Metadata, Viewport } from "next"
+import { Inter, Plus_Jakarta_Sans } from "next/font/google"
 import { NextIntlClientProvider } from "next-intl"
 import { getLocale } from "next-intl/server"
 import type { ReactNode } from "react"
@@ -21,6 +22,19 @@ import { getUserTimezone } from "@/lib/timezone"
 import "./globals.css"
 import "./themes.css"
 import { DirectionProvider } from "@chatbotx.io/ui/components/ui/direction"
+
+// Tipografía del rediseño GEA: Inter para el texto y Plus Jakarta Sans para
+// los títulos. Se exponen como variables que lee `styles/default.css`.
+const fuenteTexto = Inter({
+  subsets: ["latin"],
+  variable: "--font-gea-sans",
+  display: "swap",
+})
+const fuenteTitulos = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-gea-display",
+  display: "swap",
+})
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -71,7 +85,12 @@ export default async function RootLayout({ children }: Props) {
   const pancakeChatPageId = env.NEXT_PUBLIC_PANCAKE_CHAT_PAGE_ID
 
   return (
-    <html dir={dir} lang={locale} suppressHydrationWarning>
+    <html
+      className={`${fuenteTexto.variable} ${fuenteTitulos.variable}`}
+      dir={dir}
+      lang={locale}
+      suppressHydrationWarning
+    >
       <head>
         <PublicEnvScript />
         {isBuilderDomain && pancakeChatPageId && (

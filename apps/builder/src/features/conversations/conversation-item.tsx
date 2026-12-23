@@ -281,7 +281,10 @@ export default function ConversationItem({
   const contactAvatar = useMemo(
     () => (
       <Avatar
-        className={cn("h-12 w-12", isUnread && "border-2 border-primary")}
+        className={cn(
+          "h-12 w-12 ring-2 ring-background",
+          isUnread && "border-2 border-primary",
+        )}
       >
         <AvatarImage
           alt={contactName ?? ""}
@@ -305,8 +308,10 @@ export default function ConversationItem({
     <div className="relative w-full">
       <Button
         className={cn(
-          "h-auto w-full justify-center px-3 py-2 font-normal hover:bg-zinc-200 hover:text-foreground dark:hover:bg-muted",
-          isActive ? "bg-zinc-200 dark:bg-muted!" : "",
+          "h-auto w-full justify-center rounded-xl px-3 py-2.5 font-normal shadow-none transition-colors hover:bg-accent/70 hover:text-foreground active:scale-100",
+          isActive
+            ? "bg-accent! shadow-[inset_3px_0_0_var(--primary)] rtl:shadow-[inset_-3px_0_0_var(--primary)]"
+            : "",
         )}
         onClick={() => {
           onSelect()

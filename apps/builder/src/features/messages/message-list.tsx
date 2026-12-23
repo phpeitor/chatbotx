@@ -371,7 +371,7 @@ export function MessageList() {
     // `min-h-0`: Virtuoso's scroller is `height: 100%`, so without it this item
     // is floored at the full list height and pushes the composer below the fold
     // instead of scrolling inside itself.
-    <div className="relative flex min-h-0 flex-1 flex-col px-3">
+    <div className="gea-hilo relative flex min-h-0 flex-1 flex-col px-3">
       {tiktokAd ? <TiktokAdCard ad={tiktokAd} /> : null}
       <Virtuoso
         alignToBottom={true}
