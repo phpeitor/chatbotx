@@ -100,7 +100,9 @@ services:
 
   builder:
     <<: *log
-    image: ghcr.io/chatbotxio/chatbotx-builder:${VERSION:?}
+    # Imagen propia con el rediseño GEA (la compila GitHub Actions desde este repo).
+    # Para volver a la oficial: ghcr.io/chatbotxio/chatbotx-builder:${VERSION:?}
+    image: ghcr.io/phpeitor/chatbotx-builder:sha-6db7ced
     networks: [main]
     environment:
       <<: *env
