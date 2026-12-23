@@ -64,3 +64,10 @@ docker compose down -v   # -v borra también las bases y archivos de la prueba
 - **Pendientes antes de producción:** ver `NOTAS-PRIVADAS.md` (no va a git).
 - **Almacén (2026-12-20):** `S3_ENDPOINT` es ahora la dirección pública, porque con ella se firman los enlaces que abre el navegador (imágenes de la bandeja, importar contactos, biblioteca). Las reglas de acceso del almacén están en `NOTAS-PRIVADAS.md`.
 - **Postgres (2026-12-22):** el ajuste automático lo dejó en 25 conexiones y ChatbotX abre más de 30: fallaban tareas con el error 53300. Subido con `ALTER SYSTEM` a `max_connections=100` y `work_mem=8MB` (queda en el volumen, en `postgresql.auto.conf`).
+
+## Rediseño GEA (desde 2026-12-22)
+- El servicio `builder` usa una **imagen propia**: `ghcr.io/phpeitor/chatbotx-builder:sha-<commit>`, con el rediseño del frontend. `worker`, `realtime` y `javascript-executor` siguen con las imágenes oficiales 2.0.0.
+- La imagen **no se compila en el VPS** (Next.js pide más de 9 GB de RAM). La compila GitHub Actions (`.github/workflows/compilar-imagen.yml`) en cada cambio a `main` o a ramas `feature/**`, en unos 15 minutos.
+- **Publicar una versión nueva:** cambiar la etiqueta `sha-…` en `docker-compose.yml` y aplicar con `docker compose pull builder && docker compose up -d builder`.
+- **Volver a la oficial:** poner `ghcr.io/chatbotxio/chatbotx-builder:${VERSION:?}` en `builder` y `docker compose up -d builder`. Hay respaldos del compose en `respaldos/`.
+- **Vista previa sin tocar el dominio:** `docker-compose.rediseno.yml` levanta una copia en el puerto 3124 (túnel SSH) con la misma base de datos. Se enciende solo para revisar una rama y luego se apaga.
