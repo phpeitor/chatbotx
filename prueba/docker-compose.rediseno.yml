@@ -1,4 +1,4 @@
-# Vista previa del REDISEÑO del frontend (imagen compilada desde este repo).
+# Vista previa del REDISEÑO del frontend (imagen que compila GitHub Actions desde este repo).
 # Corre al lado de la prueba y usa su misma base de datos, Redis y almacén;
 # no reemplaza nada: la prueba oficial sigue en el puerto 3123.
 #
@@ -14,7 +14,7 @@ x-log: &log
 services:
   builder-rediseno:
     <<: *log
-    image: gea/chatbotx-builder:rediseno
+    image: ghcr.io/phpeitor/chatbotx-builder:feature-rediseno-base-bandeja
     networks: [main]
     environment:
       TZ: America/Lima

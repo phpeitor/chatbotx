@@ -8,10 +8,6 @@
  */
 
 @layer base {
-  :root {
-    --gea-glow: 0 6px 16px -6px color-mix(in oklab, var(--primary) 55%, transparent);
-  }
-
   h1,
   h2,
   h3,
@@ -33,35 +29,26 @@
     scrollbar-color: color-mix(in oklab, var(--muted-foreground) 35%, transparent) transparent;
   }
 
-  /* Opción activa del menú lateral: barra de acento a la izquierda */
-  [data-slot="sidebar-menu-button"][data-active="true"] {
+  /* Opción activa del menú lateral: barra de acento a la izquierda.
+     Solo con el menú abierto: en modo de iconos la barra deforma el botón. */
+  [data-slot="sidebar"][data-state="expanded"]
+    [data-slot="sidebar-menu-button"][data-active="true"] {
     box-shadow: inset 3px 0 0 var(--sidebar-primary);
+  }
+  [data-slot="sidebar-menu-button"][data-active="true"] {
     font-weight: 600;
   }
-  [dir="rtl"] [data-slot="sidebar-menu-button"][data-active="true"] {
+  [dir="rtl"]
+    [data-slot="sidebar"][data-state="expanded"]
+    [data-slot="sidebar-menu-button"][data-active="true"] {
     box-shadow: inset -3px 0 0 var(--sidebar-primary);
   }
 }
 
 @layer components {
-  /* Botón principal: relieve y respuesta al pulsar */
+  /* Botones: respuesta al pulsar */
   .gea-btn:active:not(:disabled) {
     scale: 0.97;
-  }
-  .gea-btn-primary {
-    background-image: linear-gradient(
-      180deg,
-      color-mix(in oklab, var(--primary) 88%, white) 0%,
-      var(--primary) 100%
-    );
-    box-shadow:
-      inset 0 1px 0 oklch(1 0 0 / 18%),
-      0 1px 2px oklch(0.2 0.03 262 / 18%);
-  }
-  .gea-btn-primary:hover:not(:disabled) {
-    box-shadow:
-      inset 0 1px 0 oklch(1 0 0 / 18%),
-      var(--gea-glow);
   }
 
   /* ---- Bandeja ---- */
